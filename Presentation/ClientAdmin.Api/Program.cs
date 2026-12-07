@@ -229,6 +229,11 @@ if (string.IsNullOrWhiteSpace(uploadsPath) ||
 {
     uploadsPath = Path.Combine(Directory.GetCurrentDirectory(), "Uploads");
 }
+if (!Path.IsPathRooted(uploadsPath))
+{
+    uploadsPath = Path.Combine(Directory.GetCurrentDirectory(), uploadsPath);
+}
+uploadsPath = Path.GetFullPath(uploadsPath);
 Directory.CreateDirectory(uploadsPath);
 
 app.UseStaticFiles(new StaticFileOptions
