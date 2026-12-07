@@ -1,0 +1,14 @@
+{
+  "Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~",
+  "ApplicationDI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~",
+  "BusinessRule, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~",
+  "DapperDB, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~",
+  "DTOs, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~",
+  "Entities, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~",
+  "InfrastructureDI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~",
+  "Interfaces, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~",
+  "Mappings, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~",
+  "Repositories, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~",
+  "SerilogConfig, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~",
+  "Services, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "~"
+}
