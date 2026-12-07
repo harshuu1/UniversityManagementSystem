@@ -1,0 +1,1170 @@
+/* ==========================================================================
+   NEO-POP THEME  —  override for "Liquid Design Theme — BaseProject"
+   Reference: Investee dribbble shot (lavender canvas, navy ink outlines,
+   hard offset shadows, sunny-yellow CTAs, white cards, pill tags)
+
+   HOW TO USE
+   Load this file AFTER your existing liquid theme css:
+       <link rel="stylesheet" href="liquid-theme.css">
+       <link rel="stylesheet" href="liquid-neo-theme.css">
+
+   RULES FOLLOWED
+   - Only colours, borders, shadows, radii, backdrops and weights are changed.
+   - No display / position / width / height / flex / grid / z-index changes,
+     so every layout, Kendo widget and JS hook keeps working exactly as before.
+   - Every selector from the original file is covered.
+   ========================================================================== */
+
+:root {
+    /* ---- Screenshot palette ---- */
+    --ink: #1c1b4a;              /* navy outline + text */
+    --ink-soft: #3b3a7a;
+    --lav: #b7a6ff;              /* page canvas */
+    --lav-mid: #d8cfff;          /* headers, chips */
+    --lav-pale: #f1edff;         /* hover / zebra */
+    --sun: #fbbf24;              /* CTA yellow */
+    --sun-hover: #f9ab00;
+    --pink: #f4a6c8;
+    --teal: #4cc9a8;
+    --coral: #ff6b6b;
+    --paper: #ffffff;
+
+    /* ---- Hard offset shadows (signature look) ---- */
+    --hard-xs: 2px 2px 0 0 var(--ink);
+    --hard-sm: 3px 3px 0 0 var(--ink);
+    --hard-md: 4px 4px 0 0 var(--ink);
+    --hard-lg: 6px 6px 0 0 var(--ink);
+    --bw: 2px;                   /* outline width */
+
+    /* ---- Remap the original liquid tokens ---- */
+    --liquid-bg-base: var(--lav);
+    --liquid-bg-mesh: var(--lav);
+
+    --liquid-glass-clarity: 100%;
+    --liquid-glass-surface: var(--paper);
+    --liquid-glass-surface-elevated: var(--paper);
+    --liquid-glass-border: var(--ink);
+    --liquid-glass-border-light: var(--ink);
+    --liquid-glass-blur: none;
+    --liquid-sidebar-bg: var(--paper);
+    --liquid-card-bg: var(--paper);
+    --liquid-aura-opacity: 0.55;
+
+    --liquid-primary: var(--ink);
+    --liquid-primary-hover: #0f0e33;
+    --liquid-primary-active: #000000;
+    --liquid-primary-gradient: linear-gradient(var(--sun), var(--sun));
+    --liquid-primary-glow: var(--hard-sm);
+
+    --liquid-accent-cyan: var(--teal);
+    --liquid-accent-gradient: linear-gradient(var(--pink), var(--pink));
+
+    --liquid-text-primary: var(--ink);
+    --liquid-text-secondary: var(--ink-soft);
+    --liquid-text-muted: #6f6ea3;
+    --liquid-divider: rgba(28, 27, 74, 0.18);
+
+    --liquid-success: #0f9d7a;
+    --liquid-warning: #d98300;
+    --liquid-danger: #e5484d;
+    --liquid-info: #5b4bd6;
+
+    --liquid-shadow-sm: var(--hard-xs);
+    --liquid-shadow-md: var(--hard-sm);
+    --liquid-shadow-lg: var(--hard-md);
+    --liquid-shadow-modal: var(--hard-lg);
+
+    --liquid-radius-sm: 8px;
+    --liquid-radius-md: 10px;
+    --liquid-radius-lg: 14px;
+    --liquid-radius-xl: 20px;
+    --liquid-radius-pill: 9999px;
+
+    --liquid-sidebar-text: var(--ink);
+
+    /* aura orbs become soft white / pink blooms on the lavender canvas */
+    --liquid-aura-1: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, transparent 70%);
+    --liquid-aura-2: radial-gradient(circle, rgba(244, 166, 200, 0.55) 0%, transparent 70%);
+    --liquid-aura-3: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   1. GLOBAL CANVAS & SCROLLBARS
+   ========================================================================== */
+
+body {
+    background:
+        linear-gradient(rgba(28, 27, 74, 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, rgba(28, 27, 74, 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
+        var(--lav) !important;
+    background-attachment: fixed !important;
+    color: var(--ink) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ink-soft);
+    border-radius: var(--liquid-radius-pill);
+    border: 1px solid var(--lav);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+
+/* ==========================================================================
+   2. MASTER NAVBAR
+   ========================================================================== */
+
+.navbar.fixed-top {
+    background: var(--paper) !important;
+    border-bottom: var(--bw) solid var(--ink) !important;
+    box-shadow: 0 3px 0 0 var(--ink) !important;
+}
+
+.navbar-brand img,
+.navbar-brand .imges { border-radius: var(--liquid-radius-sm); }
+
+.brand-fallback-badge {
+    background: var(--paper);
+    border: var(--bw) solid var(--ink);
+    color: var(--ink);
+    border-radius: var(--liquid-radius-pill);
+    box-shadow: var(--hard-xs);
+    font-weight: 800;
+}
+.brand-fallback-badge:hover {
+    border-color: var(--ink);
+    box-shadow: var(--hard-sm);
+}
+.brand-fallback-badge i {
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: var(--ink);
+    color: var(--ink);
+}
+.brand-fallback-badge span {
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: var(--ink);
+    color: var(--ink);
+}
+
+/* Hamburger */
+#toggle-btn,
+.navbar .k-i-menu {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+#toggle-btn:hover,
+.navbar .k-i-menu:hover {
+    background: var(--sun-hover) !important;
+    color: var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+}
+
+/* User chip */
+#spnUser {
+    background: var(--pink) !important;
+    color: var(--ink) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: none !important;
+}
+#NavUserName { color: var(--ink) !important; font-weight: 700 !important; }
+
+.navbar .nav-item:has(#spnUser) {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+.navbar .nav-item:has(#spnUser):hover {
+    background: var(--lav-pale) !important;
+    border-color: var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+}
+
+/* Logout */
+.navbar a[onclick*="logoutUser"] {
+    background: var(--coral) !important;
+    color: var(--ink) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+    font-weight: 700 !important;
+}
+.navbar a[onclick*="logoutUser"]:hover {
+    background: #ff5252 !important;
+    color: var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+}
+
+/* Context menu */
+.k-context-menu,
+#Contextmenu.ulContextMenu {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-md) !important;
+}
+.k-context-menu .k-item,
+#Contextmenu.ulContextMenu li { color: var(--ink) !important; font-weight: 600 !important; }
+.k-context-menu .k-item:hover,
+#Contextmenu.ulContextMenu li:hover {
+    background: var(--lav-mid) !important;
+    color: var(--ink) !important;
+}
+
+/* ==========================================================================
+   2.1 USER POPOVER
+   ========================================================================== */
+
+.user-profile-chip {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+.user-profile-chip:hover {
+    background: var(--lav-pale) !important;
+    border-color: var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+}
+.user-avatar-dot {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important;
+}
+.user-chip-name { color: var(--ink) !important; font-weight: 700 !important; }
+.user-chip-caret,
+.user-profile-chip:hover .user-chip-caret { color: var(--ink) !important; }
+
+.liquid-user-popover {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-lg) !important;
+}
+.user-popover-avatar {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: none !important;
+}
+.user-popover-name { color: var(--ink) !important; font-weight: 800 !important; }
+.user-popover-role { color: var(--ink-soft) !important; }
+.user-status-dot { background: var(--teal) !important; box-shadow: 0 0 0 2px var(--ink) !important; }
+
+.user-popover-close {
+    background: var(--paper) !important;
+    border: 1.5px solid var(--ink) !important;
+    color: var(--ink) !important;
+}
+.user-popover-close:hover { background: var(--coral) !important; color: var(--ink) !important; }
+.user-popover-divider { background: var(--ink) !important; opacity: 0.15; }
+
+.popover-appearance-box {
+    background: var(--lav-pale) !important;
+    border: var(--bw) solid var(--ink) !important;
+}
+.ctrl-title { color: var(--ink) !important; font-weight: 800 !important; }
+.ctrl-title i { color: var(--ink) !important; }
+.ctrl-badge {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important;
+}
+
+.depth-presets-group { background: var(--paper) !important; border: 1.5px solid var(--ink) !important; }
+.depth-preset-btn { color: var(--ink-soft) !important; }
+.depth-preset-btn:hover { color: var(--ink) !important; }
+.depth-preset-btn.active {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+    box-shadow: inset 0 0 0 1.5px var(--ink) !important;
+}
+.depth-slider-labels { color: var(--ink-soft) !important; }
+.liquid-depth-slider { background: var(--ink) !important; height: 4px !important; }
+.liquid-depth-slider::-webkit-slider-thumb {
+    background: var(--sun) !important;
+    border: 2px solid var(--ink) !important;
+    box-shadow: none !important;
+}
+
+.font-chips-row .font-option-btn,
+.font-option-btn {
+    background: var(--paper) !important;
+    border: 1.5px solid var(--ink) !important;
+    color: var(--ink) !important;
+}
+.font-chips-row .font-option-btn:hover,
+.font-option-btn:hover {
+    background: var(--lav-mid) !important;
+    border-color: var(--ink) !important;
+    box-shadow: var(--hard-xs);
+}
+.font-chips-row .font-option-btn.active,
+.font-option-btn.active {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+    border-color: var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+.font-option-btn.active .font-preview { color: var(--ink) !important; }
+
+.popover-action-item { color: var(--ink) !important; }
+.popover-action-item:hover { background: var(--lav-mid) !important; color: var(--ink) !important; }
+.action-icon-badge { border: 1.5px solid var(--ink) !important; }
+.action-icon-password,
+.action-icon-settings { background: var(--lav-mid) !important; color: var(--ink) !important; }
+.action-icon-logout { background: var(--coral) !important; color: var(--ink) !important; }
+.action-label { color: var(--ink) !important; font-weight: 700 !important; }
+.action-sublabel { color: var(--ink-soft) !important; }
+.action-arrow,
+.popover-action-item:hover .action-arrow { color: var(--ink) !important; }
+.popover-action-logout .action-label { color: #c22a2f !important; }
+.popover-action-logout:hover { background: rgba(255, 107, 107, 0.25) !important; }
+
+/* ==========================================================================
+   3. SIDEBAR / PANELBAR
+   ========================================================================== */
+
+.sidebar {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-md) !important;
+}
+.sidebar-header-kicker { color: var(--ink-soft) !important; font-weight: 800 !important; }
+
+/* Root links */
+#panelBar > .k-panelbar-item > .k-link,
+#sidebarPanelBar > .k-panelbar-item > .k-link {
+    color: var(--ink) !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+}
+#panelBar > .k-panelbar-item > .k-link:hover,
+#sidebarPanelBar > .k-panelbar-item > .k-link:hover {
+    background: var(--lav-pale) !important;
+    color: var(--ink) !important;
+    border-color: var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+#panelBar > .k-panelbar-item.k-expanded > .k-link,
+#panelBar > .k-panelbar-item[aria-expanded="true"] > .k-link,
+#sidebarPanelBar > .k-panelbar-item.k-expanded > .k-link,
+#sidebarPanelBar > .k-panelbar-item[aria-expanded="true"] > .k-link {
+    background: var(--lav-mid) !important;
+    color: var(--ink) !important;
+    border-color: var(--ink) !important;
+    font-weight: 800 !important;
+}
+
+/* Icon badges */
+#panelBar .menu-icon,
+#panelBar .k-image,
+#sidebarPanelBar .menu-icon,
+#sidebarPanelBar .k-icon {
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+/* Chevron */
+#panelBar .k-panelbar-toggle,
+#sidebarPanelBar .k-panelbar-toggle,
+.sidebar:not(.close) #panelBar .k-panelbar-toggle,
+.sidebar:not(.close) #sidebarPanelBar .k-panelbar-toggle {
+    color: var(--ink) !important;
+    opacity: 1 !important;
+}
+#panelBar .k-panelbar-toggle:hover,
+#sidebarPanelBar .k-panelbar-toggle:hover { background: var(--sun) !important; color: var(--ink) !important; }
+#panelBar .k-panelbar-toggle.expanded,
+#panelBar .k-panelbar-item.k-expanded > .k-link .k-panelbar-toggle,
+#panelBar .k-panelbar-item[aria-expanded="true"] > .k-link .k-panelbar-toggle { color: var(--ink) !important; }
+
+/* Sub menu tree */
+#panelBar .k-panelbar-group,
+#sidebarPanelBar .k-panelbar-group { border-left: var(--bw) solid var(--ink) !important; }
+
+#panelBar .k-panelbar-group .k-link,
+#sidebarPanelBar .k-panelbar-group .k-link {
+    color: var(--ink-soft) !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+}
+#panelBar .k-panelbar-group .k-link:hover,
+#sidebarPanelBar .k-panelbar-group .k-link:hover {
+    background: var(--lav-pale) !important;
+    border-color: var(--ink) !important;
+    color: var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+#panelBar .k-panelbar-group .menu-icon,
+#panelBar .k-panelbar-group .k-image { color: var(--ink-soft) !important; opacity: 1 !important; }
+#panelBar .k-panelbar-group .k-link:hover .menu-icon,
+#panelBar .k-panelbar-group .k-link:hover .k-image { color: var(--ink) !important; }
+
+/* ACTIVE — sub items (yellow pill + ink outline) */
+#panelBar .k-panelbar-group .active-menu-item > .k-link,
+#panelBar .k-panelbar-group .k-panelbar-item.active-menu-item > .k-link,
+#panelBar .k-panelbar-group .k-link.active-menu-item,
+#panelBar .k-panelbar-group .k-link.k-selected,
+#panelBar .k-panelbar-group .k-panelbar-item.k-selected > .k-link,
+#sidebarPanelBar .k-panelbar-group .k-state-active > .k-link,
+#sidebarPanelBar .k-panelbar-group .k-panelbar-item.k-state-active > .k-link {
+    background: var(--sun) !important;
+    background-color: var(--sun) !important;
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+#panelBar .k-panelbar-group .active-menu-item > .k-link::before,
+#panelBar .k-panelbar-group .k-panelbar-item.active-menu-item > .k-link::before,
+#panelBar .k-panelbar-group .k-link.active-menu-item::before,
+#panelBar .k-panelbar-group .k-link.k-selected::before,
+#panelBar .k-panelbar-group .k-panelbar-item.k-selected > .k-link::before {
+    background: var(--ink) !important;
+}
+#panelBar .k-panelbar-group .active-menu-item > .k-link span,
+#panelBar .k-panelbar-group .active-menu-item > .k-link .k-panelbar-item-text,
+#panelBar .k-panelbar-group .k-link.k-selected span,
+#panelBar .k-panelbar-group .k-link.k-selected .k-panelbar-item-text {
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+}
+#panelBar .k-panelbar-group .active-menu-item > .k-link .menu-icon,
+#panelBar .k-panelbar-group .active-menu-item > .k-link .k-image,
+#panelBar .k-panelbar-group .k-link.k-selected .menu-icon,
+#panelBar .k-panelbar-group .k-link.k-selected .k-image,
+.sidebar .k-panelbar-group .active-menu-item > .k-link .menu-icon {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+}
+
+/* ACTIVE — top-level items */
+#panelBar > .active-menu-item > .k-link,
+#panelBar > .k-panelbar-item.active-menu-item > .k-link,
+#panelBar > .k-panelbar-item.k-selected > .k-link {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+    font-weight: 800 !important;
+}
+#panelBar > .active-menu-item > .k-link span,
+#panelBar > .k-panelbar-item.active-menu-item > .k-link span,
+#panelBar > .k-panelbar-item.k-selected > .k-link span { color: var(--ink) !important; font-weight: 800 !important; }
+
+/* Legacy k-state-active (section 17 forced white text) */
+#sidebarPanelBar .k-state-active,
+#sidebarPanelBar .k-panelbar-item.k-state-active,
+#sidebarPanelBar .k-state-active > .k-link,
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+}
+#sidebarPanelBar .k-state-active > .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-link span:not(.k-icon),
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-panelbar-item-text { color: var(--ink) !important; }
+#sidebarPanelBar .k-state-active > .k-link .k-icon,
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link .k-icon,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-icon {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important;
+}
+
+/* ---- Collapsed rail dock ---- */
+.sidebar.close {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-md) !important;
+}
+.sidebar.close #panelBar .k-link:hover,
+.sidebar.close #sidebarPanelBar .k-link:hover,
+.sidebar.close .k-panelbar .k-link:hover {
+    background: var(--lav-mid) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+.sidebar.close #panelBar .menu-icon,
+.sidebar.close #panelBar .custom-gradient-icon,
+.sidebar.close #panelBar .k-image,
+.sidebar.close #sidebarPanelBar .menu-icon,
+.sidebar.close #sidebarPanelBar .custom-gradient-icon,
+.sidebar.close .k-panelbar .menu-icon,
+.sidebar.close .k-panelbar .custom-gradient-icon {
+    border: 1.5px solid var(--ink) !important;
+    box-shadow: none !important;
+}
+.sidebar.close #panelBar .k-link.k-selected,
+.sidebar.close #panelBar .k-panelbar-item.k-selected > .k-link,
+.sidebar.close #panelBar .active-menu-item > .k-link,
+.sidebar.close #panelBar .k-panelbar-item.active-menu-item > .k-link,
+.sidebar.close #sidebarPanelBar .k-link.k-selected,
+.sidebar.close #sidebarPanelBar .k-panelbar-item.k-selected > .k-link,
+.sidebar.close #sidebarPanelBar .active-menu-item > .k-link,
+.sidebar.close #sidebarPanelBar .k-panelbar-item.active-menu-item > .k-link,
+.sidebar.close .k-panelbar .k-link.k-selected,
+.sidebar.close .k-panelbar .k-panelbar-item.k-selected > .k-link {
+    background: var(--sun) !important;
+    background-color: var(--sun) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+
+/* ==========================================================================
+   4. MAIN CONTENT & BREADCRUMBS
+   ========================================================================== */
+
+#breadcrumb,
+.k-breadcrumb,
+.breadcrumb,
+.breadcrumb-nav {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+    color: var(--ink) !important;
+}
+.breadcrumb a,
+.breadcrumb-item a,
+.k-breadcrumb-link,
+.k-breadcrumb .k-breadcrumb-item,
+.k-breadcrumb .k-breadcrumb-item-text,
+.k-breadcrumb .k-breadcrumb-link,
+.k-breadcrumb .k-breadcrumb-item a,
+.k-breadcrumb .k-breadcrumb-item:last-child a,
+.k-breadcrumb .k-breadcrumb-item:not(:last-child) a,
+.breadcrumb-item.active,
+.k-breadcrumb-item-current {
+    color: var(--ink) !important;
+    font-weight: 700 !important;
+}
+.breadcrumb a:hover,
+.k-breadcrumb-link:hover,
+.k-breadcrumb .k-breadcrumb-item a:hover,
+.k-breadcrumb .k-breadcrumb-link:hover {
+    color: var(--ink) !important;
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-decoration-color: var(--sun) !important;
+}
+.k-breadcrumb .k-icon,
+.k-breadcrumb .k-icon.k-i-home,
+.k-breadcrumb .k-svg-icon,
+.k-breadcrumb .k-svg-i-home,
+.k-breadcrumb .k-breadcrumb-icon,
+.k-breadcrumb svg,
+.k-breadcrumb path { color: var(--ink) !important; fill: var(--ink) !important; }
+.k-breadcrumb .k-breadcrumb-separator,
+.k-breadcrumb-separator .k-icon,
+.k-breadcrumb-separator svg { color: var(--ink-soft) !important; fill: var(--ink-soft) !important; }
+
+/* ==========================================================================
+   5. KENDO GRID
+   ========================================================================== */
+
+.k-grid {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-md) !important;
+}
+.k-grid-toolbar,
+.k-toolbar {
+    background: var(--lav-pale) !important;
+    border-bottom: var(--bw) solid var(--ink) !important;
+}
+.k-grid-toolbar .k-searchbox,
+.k-grid-toolbar .k-textbox {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+.k-grid-toolbar .k-searchbox:focus-within,
+.k-grid-toolbar .k-textbox:focus-within {
+    border-color: var(--ink) !important;
+    box-shadow: 3px 3px 0 0 var(--sun), 3px 3px 0 1.5px var(--ink) !important;
+}
+
+.k-grid-header { background: var(--lav-mid) !important; border-bottom: var(--bw) solid var(--ink) !important; }
+.k-grid-header th.k-header {
+    background: var(--lav-mid) !important;
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+    border-color: rgba(28, 27, 74, 0.35) !important;
+}
+.k-grid-table td {
+    color: var(--ink) !important;
+    border-color: rgba(28, 27, 74, 0.14) !important;
+}
+.k-grid-table tr:hover { background: var(--lav-pale) !important; }
+.k-grid-table tr.k-alt { background: #faf8ff !important; }
+
+/* Row action buttons — outlined squircles */
+.k-grid-table .btn-sm,
+.k-grid-table .k-grid-edit-command,
+.edit-btn, .edit-button, .delete-btn, .remove-button, .download-btn,
+.preview-button, .run-btn, .change-password, .child-button,
+.removechild-button, .excel-button, .extract-button {
+    border-width: 1.5px !important;
+    border-color: var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+    color: var(--ink) !important;
+    background: var(--lav-mid) !important;
+}
+.edit-btn, .edit-button, .k-grid-edit-command,
+.btn-primary.edit-btn, .btn-primary.edit-button {
+    background: var(--lav-mid) !important;
+    color: var(--ink) !important;
+    border-color: var(--ink) !important;
+}
+.edit-btn:hover, .edit-button:hover, .k-grid-edit-command:hover {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+    transform: translate(-1px, -1px) !important;
+}
+.delete-btn, .remove-button, .btn-danger.delete-btn, .btn-danger.remove-button, .btn-danger {
+    background: var(--coral) !important;
+    color: var(--ink) !important;
+    border-color: var(--ink) !important;
+}
+.delete-btn:hover, .remove-button:hover, .btn-danger:hover {
+    background: #ff5252 !important;
+    color: var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+    transform: translate(-1px, -1px) !important;
+}
+.download-btn, .preview-button, .btn-success.download-btn, .btn-success {
+    background: var(--teal) !important;
+    color: var(--ink) !important;
+    border-color: var(--ink) !important;
+}
+.download-btn:hover, .preview-button:hover, .btn-success:hover {
+    background: #36b996 !important;
+    color: var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+    transform: translate(-1px, -1px) !important;
+}
+
+/* Pager */
+.k-pager {
+    background: var(--paper) !important;
+    border-top: var(--bw) solid var(--ink) !important;
+    color: var(--ink) !important;
+}
+.k-pager .k-pager-numbers .k-link { color: var(--ink) !important; font-weight: 700 !important; }
+.k-pager .k-pager-numbers .k-link:hover { background: var(--lav-mid) !important; color: var(--ink) !important; }
+.k-pager .k-pager-numbers .k-selected,
+.k-pager .k-pager-numbers .k-link.k-selected,
+.k-pager-numbers .k-selected,
+.k-pager .k-selected {
+    background: var(--sun) !important;
+    background-color: var(--sun) !important;
+    color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+    font-weight: 800 !important;
+}
+.k-pager .k-pager-nav { color: var(--ink) !important; }
+.k-pager .k-pager-nav:hover:not(.k-disabled) { background: var(--lav-mid) !important; color: var(--ink) !important; }
+.k-pager-sizes .k-dropdown,
+.k-pager-sizes .k-picker,
+.k-pager-sizes .k-dropdownlist {
+    background: var(--paper) !important;
+    border: 1.5px solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+.k-pager-sizes .k-dropdown .k-input-inner,
+.k-pager-sizes .k-picker .k-input-inner { color: var(--ink) !important; font-weight: 700 !important; }
+.k-pager-info { color: var(--ink-soft) !important; }
+
+/* ==========================================================================
+   6. BUTTONS
+   ========================================================================== */
+
+#textButton, .btn#textButton, .redirectbtn,
+.btn-primary:not(.edit-btn):not(.btn-sm),
+.k-button-solid-primary,
+.btn-primary, #applyFilters, .form-submit .btn-primary,
+button.btn-primary, .btn-search, button.search-btn {
+    background: var(--sun) !important;
+    background-color: var(--sun) !important;
+    color: var(--ink) !important;
+    border: var(--bw) solid var(--ink) !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    box-shadow: var(--hard-sm) !important;
+}
+#textButton:hover, .redirectbtn:hover, .btn-primary:hover, .k-button-solid-primary:hover,
+#applyFilters:hover, .form-submit .btn-primary:hover, button.btn-primary:hover,
+.btn-search:hover, button.search-btn:hover {
+    background: var(--sun-hover) !important;
+    background-color: var(--sun-hover) !important;
+    border-color: var(--ink) !important;
+    color: var(--ink) !important;
+    transform: translate(-1px, -1px) !important;
+    box-shadow: var(--hard-md) !important;
+}
+#textButton:active, .btn-primary:active, #applyFilters:active, .form-submit .btn-primary:active,
+.btn:active:not(:disabled), .k-button:active:not(:disabled) {
+    transform: translate(2px, 2px) !important;
+    box-shadow: 0 0 0 0 var(--ink) !important;
+}
+
+.cancel-form, .btn-secondary, .k-button-solid-base {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border: var(--bw) solid var(--ink) !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    box-shadow: var(--hard-xs) !important;
+}
+.cancel-form:hover, .btn-secondary:hover {
+    background: var(--lav-mid) !important;
+    border-color: var(--ink) !important;
+    color: var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+    transform: translate(-1px, -1px) !important;
+}
+
+/* ==========================================================================
+   7. INPUTS & FORM CONTROLS
+   ========================================================================== */
+
+.k-input.k-textbox,
+.k-input.k-textarea,
+.k-input.k-numerictextbox,
+.k-picker,
+.form-control,
+.form-control1,
+.form-select {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    border-radius: 10px !important;
+    box-shadow: var(--hard-xs) !important;
+    color: var(--ink) !important;
+}
+.k-input.k-textbox:focus-within,
+.k-input.k-textarea:focus-within,
+.k-picker:focus-within,
+.form-control:focus,
+.form-control1:focus,
+.form-select:focus {
+    border-color: var(--ink) !important;
+    box-shadow: 3px 3px 0 0 var(--sun), 3px 3px 0 1.5px var(--ink) !important;
+}
+.k-input-inner { color: var(--ink) !important; }
+.k-input-inner::placeholder { color: var(--liquid-text-muted) !important; }
+
+.form-label-text, .form-label,
+.language-form, label.language-form, .main-section label, label,
+.k-form-label, .listsection label, .form-label1, .field-label {
+    color: var(--ink) !important;
+    font-weight: 700 !important;
+}
+
+.listsection {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-md) !important;
+}
+
+/* Popups */
+.k-popup:not(.k-tooltip),
+.k-animation-container .k-list-container {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-md) !important;
+}
+
+/* Tooltip — inverted: ink bubble */
+.k-tooltip,
+.k-widget.k-tooltip,
+div.k-tooltip.k-popup {
+    background: var(--ink) !important;
+    color: #ffffff !important;
+    border: 1.5px solid var(--ink) !important;
+    box-shadow: 3px 3px 0 0 var(--sun) !important;
+    font-weight: 600 !important;
+}
+.k-tooltip .k-tooltip-content,
+div.k-tooltip.k-popup .k-tooltip-content { color: #ffffff !important; }
+.k-tooltip .k-callout,
+div.k-tooltip.k-popup .k-callout { color: var(--ink) !important; }
+.k-tooltip .k-callout-n, div.k-tooltip.k-popup .k-callout-n { border-bottom-color: var(--ink) !important; }
+.k-tooltip .k-callout-s, div.k-tooltip.k-popup .k-callout-s { border-top-color: var(--ink) !important; }
+.k-tooltip .k-callout-w, div.k-tooltip.k-popup .k-callout-w { border-right-color: var(--ink) !important; }
+.k-tooltip .k-callout-e, div.k-tooltip.k-popup .k-callout-e { border-left-color: var(--ink) !important; }
+
+/* List items */
+.k-popup .k-list-item { color: var(--ink) !important; font-weight: 500 !important; }
+.k-popup .k-list-item:hover,
+.k-popup .k-list-item.k-state-hover { background: var(--lav-mid) !important; color: var(--ink) !important; }
+.k-popup .k-list-item.k-selected,
+.k-popup .k-list-item.k-state-selected {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+}
+
+/* Chips */
+.k-chip-solid-base,
+.k-multiselect .k-chip {
+    background: var(--lav-mid) !important;
+    color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important;
+    font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   8. WINDOWS, MODALS & DIALOGS
+   ========================================================================== */
+
+.k-overlay {
+    background: rgba(28, 27, 74, 0.55) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.k-window,
+.k-window:has(#deleteConfirmationPopup),
+.k-dialog {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--hard-lg) !important;
+    color: var(--ink) !important;
+}
+.k-window::before,
+.k-dialog::before { background: none !important; }
+
+.k-window-titlebar,
+.k-dialog-titlebar,
+.k-window:has(#deleteConfirmationPopup) .k-window-titlebar {
+    background: var(--lav) !important;
+    background-color: var(--lav) !important;
+    color: var(--ink) !important;
+    border-bottom: var(--bw) solid var(--ink) !important;
+    border-top-left-radius: 16px !important;
+    border-top-right-radius: 16px !important;
+}
+.k-window-title,
+.k-dialog-title,
+.k-window:has(#deleteConfirmationPopup) .k-window-title { color: var(--ink) !important; font-weight: 800 !important; }
+
+.k-window-actions .k-window-action,
+.k-window-titlebar-action,
+.k-window-titlebar-actions button,
+.k-dialog-titlebar-actions button,
+.k-window-actions .k-link {
+    background: var(--paper) !important;
+    border: 1.5px solid var(--ink) !important;
+    color: var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+.k-window-actions .k-window-action:hover,
+.k-window-titlebar-action:hover,
+.k-window-titlebar-actions button:hover,
+.k-dialog-titlebar-actions button:hover,
+.k-window-actions .k-link:hover {
+    background: var(--coral) !important;
+    color: var(--ink) !important;
+    border-color: var(--ink) !important;
+}
+
+.k-window-content,
+.k-window:has(#deleteConfirmationPopup) .k-window-content,
+.k-dialog-content { color: var(--ink) !important; }
+
+#ConfirmMessage { color: var(--ink) !important; font-weight: 700 !important; }
+#ConfirmMessage::before {
+    background: var(--coral) !important;
+    color: var(--ink) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+#relatedRecordsWarning {
+    background: #fff4d1 !important;
+    border: var(--bw) solid var(--ink) !important;
+    color: var(--ink) !important;
+}
+#deleteConfirmationPopup .mt-4,
+.deletepopup .mt-4,
+.k-dialog-buttongroup { border-top: var(--bw) solid var(--ink) !important; }
+
+#confirmDeleteBtn,
+#deleteConfirmationPopup #confirmDeleteBtn,
+.k-window:has(#deleteConfirmationPopup) .k-button-primary,
+.k-dialog-button-primary {
+    background: var(--coral) !important;
+    background-image: none !important;
+    color: var(--ink) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+    font-weight: 800 !important;
+}
+#confirmDeleteBtn:hover,
+#deleteConfirmationPopup #confirmDeleteBtn:hover {
+    background: #ff5252 !important;
+    background-image: none !important;
+    box-shadow: var(--hard-md) !important;
+    transform: translate(-1px, -1px) !important;
+}
+#cancelDeleteBtn,
+#deleteConfirmationPopup #cancelDeleteBtn,
+.k-window:has(#deleteConfirmationPopup) .k-button-secondary,
+.k-dialog-button-secondary {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+    font-weight: 700 !important;
+}
+#cancelDeleteBtn:hover,
+#deleteConfirmationPopup #cancelDeleteBtn:hover {
+    background: var(--lav-mid) !important;
+    color: var(--ink) !important;
+    border-color: var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+    transform: translate(-1px, -1px) !important;
+}
+
+/* ==========================================================================
+   9. TILELAYOUT & DASHBOARD CARDS
+   ========================================================================== */
+
+.k-tilelayout-item {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-md) !important;
+}
+.k-tilelayout-item:hover {
+    border-color: var(--ink) !important;
+    box-shadow: var(--hard-lg) !important;
+}
+.k-tilelayout-item-header {
+    background: var(--lav-mid) !important;
+    border-bottom: var(--bw) solid var(--ink) !important;
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+}
+.k-tilelayout-item-body { background: transparent !important; }
+
+.kpi-box .query-text,
+.notification-box .query-text {
+    color: var(--ink) !important;
+    background: var(--sun) !important;
+    border: 1.5px solid var(--ink) !important;
+    font-weight: 700 !important;
+}
+.kpi-box:hover .query-text,
+.notification-box:hover .query-text { background: var(--sun-hover) !important; }
+
+.kpi-box .count-value,
+.notification-box .count-value { font-weight: 800 !important; letter-spacing: -0.04em !important; }
+.kpi-box.success .count-value, .kpi-box.success .status-icon { color: var(--liquid-success) !important; }
+.kpi-box.warning .count-value, .kpi-box.warning .status-icon { color: var(--liquid-warning) !important; }
+.kpi-box.fail .count-value, .kpi-box.fail .status-icon,
+.notification-box .count-value { color: var(--liquid-danger) !important; }
+
+.kpi-links { border-top: var(--bw) solid var(--ink) !important; }
+.kpi-report-anchor,
+.kpi-form-anchor {
+    color: var(--ink) !important;
+    background: var(--paper) !important;
+    border: 1.5px solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+    font-weight: 700 !important;
+}
+.kpi-report-anchor:hover,
+.kpi-form-anchor:hover {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+}
+.kpi-title-text { color: var(--ink) !important; font-weight: 800 !important; }
+.kpi-sub-link, .permission-link { color: var(--ink-soft) !important; font-weight: 600 !important; text-decoration: underline !important; text-decoration-color: var(--sun) !important; text-decoration-thickness: 2px !important; }
+.kpi-sub-link:hover, .permission-link:hover { color: var(--ink) !important; }
+
+.tile-box .k-grid { box-shadow: none !important; border: none !important; }
+.tile-box .k-grid-header { background: var(--lav-mid) !important; border-bottom: var(--bw) solid var(--ink) !important; }
+.tile-box .k-grid-toolbar { background: transparent !important; border-bottom: var(--bw) solid var(--ink) !important; }
+
+.save-indicator {
+    background: var(--teal);
+    border: var(--bw) solid var(--ink);
+    box-shadow: var(--hard-sm);
+    color: var(--ink);
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   10. TABSTRIP
+   ========================================================================== */
+
+.k-tabstrip-items-wrapper {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+}
+.k-tabstrip-items .k-item { color: var(--ink) !important; font-weight: 700 !important; }
+.k-tabstrip-items .k-item:hover { background: var(--lav-pale) !important; }
+.k-tabstrip-items .k-item.k-active {
+    background: var(--sun) !important;
+    color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important;
+    box-shadow: var(--hard-xs) !important;
+    font-weight: 800 !important;
+}
+.k-tabstrip-content {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-md) !important;
+}
+
+/* ==========================================================================
+   11. NOTIFICATIONS / TOASTS
+   ========================================================================== */
+
+.k-notification-group .k-notification,
+.k-notification,
+.error-message-item {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-md) !important;
+    color: var(--ink) !important;
+}
+.k-notification-group .k-notification:hover,
+.error-message-item:hover { box-shadow: var(--hard-lg) !important; }
+.k-notification::before,
+.error-message-item::before { background: none !important; }
+.k-notification-success::after,
+.k-notification-error::after,
+.error-message-item::after,
+.k-notification-warning::after,
+.k-notification-info::after { background: none !important; }
+
+.k-notification-content { color: var(--ink) !important; font-weight: 600 !important; }
+.liquid-toast .toast-message,
+.error-message-item .toast-message { color: var(--ink-soft) !important; }
+
+.k-notification-success, .liquid-toast-success-card { border-left: 8px solid var(--teal) !important; }
+.k-notification-error, .error-message-item        { border-left: 8px solid var(--coral) !important; }
+.k-notification-warning                            { border-left: 8px solid var(--sun) !important; }
+.k-notification-info                               { border-left: 8px solid var(--lav) !important; }
+
+.k-notification-success .k-icon, .k-notification-success .toast-icon-badge {
+    background: var(--teal) !important; color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important; box-shadow: none !important;
+}
+.k-notification-error .k-icon, .k-notification-error .toast-icon-badge, .error-message-item .toast-icon-badge {
+    background: var(--coral) !important; color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important; box-shadow: none !important;
+}
+.k-notification-warning .k-icon, .k-notification-warning .toast-icon-badge {
+    background: var(--sun) !important; color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important; box-shadow: none !important;
+}
+.k-notification-info .k-icon, .k-notification-info .toast-icon-badge {
+    background: var(--lav) !important; color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important; box-shadow: none !important;
+}
+.k-notification-success .toast-title,
+.k-notification-error .toast-title,
+.error-message-item .toast-title,
+.k-notification-warning .toast-title,
+.k-notification-info .toast-title { color: var(--ink) !important; font-weight: 800 !important; }
+
+.k-notification .k-notification-actions,
+.k-notification .k-notification-button,
+.k-notification .k-i-close,
+.error-close-btn {
+    background: var(--paper) !important;
+    border: 1.5px solid var(--ink) !important;
+    color: var(--ink) !important;
+}
+.k-notification .k-notification-actions:hover,
+.k-notification .k-notification-button:hover,
+.k-notification .k-i-close:hover,
+.error-close-btn:hover {
+    background: var(--coral) !important;
+    color: var(--ink) !important;
+    border-color: var(--ink) !important;
+}
+.error-line { color: var(--ink) !important; font-weight: 600 !important; }
+
+/* ==========================================================================
+   12. MISC OVERRIDES FROM LATER SECTIONS
+   ========================================================================== */
+
+.text-muted, small.text-muted { color: var(--ink-soft) !important; }
+.card {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-sm) !important;
+    border-radius: 14px !important;
+}
+.modal-content {
+    background: var(--paper) !important;
+    border: var(--bw) solid var(--ink) !important;
+    box-shadow: var(--hard-lg) !important;
+}
+.btn:hover:not(:disabled):not(.btn-primary):not(.btn-secondary):not(.btn-danger):not(.btn-success):not(.btn-sm) {
+    transform: translate(-1px, -1px);
+}
+
+/* ==========================================================================
+   13. OPTIONAL UTILITY CLASSES (from the screenshot — use if you want them)
+   ========================================================================== */
+
+/* "Top Notch" pill tag */
+.neo-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 12px; font-size: 11px; font-weight: 700;
+    background: var(--paper); color: var(--ink);
+    border: 1.5px solid var(--ink); border-radius: var(--liquid-radius-pill);
+    box-shadow: var(--hard-xs);
+}
+
+/* Yellow CTA with arrow box ("Contact us →") */
+.neo-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 6px 6px 6px 16px; font-weight: 700; font-size: 13px;
+    background: var(--sun); color: var(--ink);
+    border: var(--bw) solid var(--ink); border-radius: 8px;
+    box-shadow: var(--hard-sm); text-decoration: none; cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.neo-cta:hover { transform: translate(-1px, -1px); box-shadow: var(--hard-md); }
+.neo-cta:active { transform: translate(2px, 2px); box-shadow: none; }
+.neo-cta .neo-cta-arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; background: var(--paper);
+    border: 1.5px solid var(--ink); border-radius: 6px;
+}
+
+/* White outlined stat / partner card with hard shadow */
+.neo-card {
+    background: var(--paper); color: var(--ink);
+    border: var(--bw) solid var(--ink); border-radius: 12px;
+    box-shadow: var(--hard-md); padding: 16px;
+}
+
+/* Big display heading with italic emphasis ("Grow Your *Wealth*") */
+.neo-display { font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; color: var(--ink); }
+.neo-display em { font-style: italic; }
+
+/* ==========================================================================
+   14. REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

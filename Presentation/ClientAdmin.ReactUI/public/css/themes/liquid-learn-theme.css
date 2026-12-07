@@ -1,0 +1,1135 @@
+/* ==========================================================================
+   LEARN THEME  —  override for "Liquid Design Theme — BaseProject"
+   Reference: e-learning mobile app UI (periwinkle-purple header, sky-blue
+   cards, white rounded sheets, teal accent tiles, pill "Buy Now" button,
+   flat friendly illustration style, soft coloured shadows)
+
+   HOW TO USE
+   Load AFTER your original liquid theme css (and after Kendo theme css):
+       <link rel="stylesheet" href="liquid-theme.css">
+       <link rel="stylesheet" href="liquid-learn-theme.css">
+
+   RULES FOLLOWED
+   - Only colours, borders, shadows, radii, backdrops and weights change.
+   - No display / position / width / height / flex / grid / z-index changes
+     on existing elements, so layouts, Kendo widgets and JS hooks keep
+     working exactly as before.
+   - Every selector group from the original file is covered.
+   - Use this file INSTEAD of the other theme files, not together with them.
+   ========================================================================== */
+
+:root {
+    /* ---- Screenshot palette ---- */
+    --indigo: #7b84e2;               /* periwinkle header / primary */
+    --indigo-hover: #6a74d8;
+    --indigo-deep: #5560c8;
+    --indigo-grad: linear-gradient(160deg, #8a92ea 0%, #7b84e2 55%, #6f78d8 100%);
+    --navy: #2c2f6b;                 /* headings / body text */
+    --navy-soft: #4d5190;
+    --muted: #7f84b8;
+
+    --sky: #93d5f5;                  /* card blue */
+    --sky-soft: #d7effc;
+    --sky-pale: #eef8fe;
+    --teal: #6fcfc8;                 /* accent tile */
+    --teal-soft: #d8f4f1;
+
+    --canvas-top: #e6e9fc;
+    --canvas-bottom: #d2d8f6;
+    --white: #ffffff;
+    --edge: #e1e5fa;                 /* hairline on white */
+    --edge-strong: #c9cff2;
+
+    --ok: #2fb89a;
+    --warn: #f5a524;
+    --bad: #f0626f;
+
+    /* ---- Soft coloured shadows ---- */
+    --shadow-xs: 0 1px 3px rgba(85, 96, 200, 0.12);
+    --shadow-sm: 0 6px 14px -6px rgba(85, 96, 200, 0.28);
+    --shadow-md: 0 14px 30px -12px rgba(85, 96, 200, 0.34);
+    --shadow-lg: 0 24px 50px -16px rgba(62, 68, 153, 0.42);
+    --glow-indigo: 0 10px 22px -8px rgba(95, 105, 207, 0.65);
+    --ring: 0 0 0 4px rgba(123, 132, 226, 0.22);
+
+    /* ---- Remap original liquid tokens ---- */
+    --liquid-bg-base: var(--canvas-top);
+    --liquid-bg-mesh: var(--canvas-top);
+
+    --liquid-glass-clarity: 100%;
+    --liquid-glass-surface: var(--white);
+    --liquid-glass-surface-elevated: var(--white);
+    --liquid-glass-border: var(--edge);
+    --liquid-glass-border-light: var(--edge);
+    --liquid-glass-blur: none;
+    --liquid-sidebar-bg: var(--indigo);
+    --liquid-card-bg: var(--white);
+    --liquid-aura-opacity: 0.9;
+
+    --liquid-primary: var(--indigo);
+    --liquid-primary-hover: var(--indigo-hover);
+    --liquid-primary-active: var(--indigo-deep);
+    --liquid-primary-gradient: var(--indigo-grad);
+    --liquid-primary-glow: var(--glow-indigo);
+
+    --liquid-accent-cyan: var(--sky);
+    --liquid-accent-gradient: linear-gradient(135deg, var(--sky), var(--indigo));
+
+    --liquid-text-primary: var(--navy);
+    --liquid-text-secondary: var(--navy-soft);
+    --liquid-text-muted: var(--muted);
+    --liquid-divider: var(--edge);
+
+    --liquid-success: var(--ok);
+    --liquid-warning: var(--warn);
+    --liquid-danger: var(--bad);
+    --liquid-info: var(--indigo);
+
+    --liquid-shadow-sm: var(--shadow-sm);
+    --liquid-shadow-md: var(--shadow-md);
+    --liquid-shadow-lg: var(--shadow-lg);
+    --liquid-shadow-modal: 0 30px 64px -20px rgba(62, 68, 153, 0.55);
+
+    --liquid-radius-sm: 10px;
+    --liquid-radius-md: 14px;
+    --liquid-radius-lg: 20px;
+    --liquid-radius-xl: 28px;
+    --liquid-radius-pill: 9999px;
+
+    --liquid-sidebar-text: #ffffff;
+
+    /* Aura orbs -> soft sky / periwinkle clouds */
+    --liquid-aura-1: radial-gradient(circle, rgba(147, 213, 245, 0.7) 0%, transparent 70%);
+    --liquid-aura-2: radial-gradient(circle, rgba(123, 132, 226, 0.45) 0%, transparent 70%);
+    --liquid-aura-3: radial-gradient(circle, rgba(111, 207, 200, 0.4) 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   1. GLOBAL CANVAS & SCROLLBARS
+   ========================================================================== */
+
+body {
+    background:
+        radial-gradient(640px 420px at 100% 0%, rgba(147, 213, 245, 0.55), transparent 70%),
+        linear-gradient(180deg, var(--canvas-top) 0%, var(--canvas-bottom) 100%) !important;
+    background-attachment: fixed !important;
+    color: var(--navy) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--navy) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(123, 132, 226, 0.45);
+    border-radius: var(--liquid-radius-pill);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--indigo); }
+
+/* ==========================================================================
+   2. MASTER NAVBAR
+   ========================================================================== */
+
+.navbar.fixed-top {
+    background: var(--white) !important;
+    border-bottom: 1px solid var(--edge) !important;
+    box-shadow: 0 8px 22px -14px rgba(85, 96, 200, 0.4) !important;
+}
+
+.brand-fallback-badge {
+    background: var(--sky-soft);
+    border: 1px solid var(--sky);
+    color: var(--navy);
+    border-radius: var(--liquid-radius-pill);
+    font-weight: 700;
+}
+.brand-fallback-badge:hover { border-color: var(--indigo); box-shadow: var(--shadow-sm); }
+.brand-fallback-badge i {
+    background: var(--indigo-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.brand-fallback-badge span {
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: var(--navy);
+    color: var(--navy);
+}
+
+/* Hamburger */
+#toggle-btn,
+.navbar .k-i-menu {
+    background: var(--indigo) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: var(--glow-indigo) !important;
+}
+#toggle-btn:hover,
+.navbar .k-i-menu:hover {
+    background: var(--indigo-hover) !important;
+    color: #ffffff !important;
+    box-shadow: var(--glow-indigo) !important;
+}
+
+/* User chip */
+#spnUser {
+    background: var(--indigo-grad) !important;
+    color: #ffffff !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+#NavUserName { color: var(--navy) !important; font-weight: 600 !important; }
+.navbar .nav-item:has(#spnUser) {
+    background: var(--sky-pale) !important;
+    border: 1px solid var(--edge) !important;
+    box-shadow: var(--shadow-xs) !important;
+}
+.navbar .nav-item:has(#spnUser):hover {
+    background: var(--sky-soft) !important;
+    border-color: var(--sky) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* Logout */
+.navbar a[onclick*="logoutUser"] {
+    background: #ffeef0 !important;
+    color: #d6485a !important;
+    border: 1px solid #ffd3d8 !important;
+    font-weight: 600 !important;
+}
+.navbar a[onclick*="logoutUser"]:hover {
+    background: var(--bad) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 18px -6px rgba(240, 98, 111, 0.6) !important;
+}
+
+/* Context menu */
+.k-context-menu,
+#Contextmenu.ulContextMenu {
+    background: var(--white) !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+.k-context-menu .k-item,
+#Contextmenu.ulContextMenu li { color: var(--navy) !important; font-weight: 500 !important; }
+.k-context-menu .k-item:hover,
+#Contextmenu.ulContextMenu li:hover {
+    background: var(--sky-soft) !important;
+    color: var(--indigo-deep) !important;
+}
+
+/* ==========================================================================
+   2.1 USER POPOVER
+   ========================================================================== */
+
+.user-profile-chip {
+    background: var(--white) !important;
+    border: 1px solid var(--edge) !important;
+    box-shadow: var(--shadow-xs) !important;
+}
+.user-profile-chip:hover {
+    background: var(--sky-pale) !important;
+    border-color: var(--sky) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+.user-avatar-dot { background: var(--indigo-grad) !important; color: #ffffff !important; }
+.user-chip-name { color: var(--navy) !important; font-weight: 600 !important; }
+.user-chip-caret,
+.user-profile-chip:hover .user-chip-caret { color: var(--indigo) !important; }
+
+.liquid-user-popover {
+    background: var(--white) !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+.user-popover-avatar {
+    background: var(--indigo-grad) !important;
+    color: #ffffff !important;
+    box-shadow: var(--glow-indigo) !important;
+}
+.user-popover-name { color: var(--navy) !important; font-weight: 700 !important; }
+.user-popover-role { color: var(--muted) !important; }
+.user-status-dot { background: var(--teal) !important; box-shadow: 0 0 8px var(--teal) !important; }
+
+.user-popover-close { background: var(--sky-pale) !important; color: var(--indigo) !important; }
+.user-popover-close:hover { background: var(--indigo) !important; color: #ffffff !important; }
+.user-popover-divider { background: var(--edge) !important; }
+
+.popover-appearance-box {
+    background: var(--sky-pale) !important;
+    border: 1px solid var(--sky-soft) !important;
+    border-radius: 18px !important;
+}
+.ctrl-title { color: var(--navy) !important; font-weight: 700 !important; }
+.ctrl-title i { color: var(--indigo) !important; }
+.ctrl-badge { background: var(--indigo) !important; color: #ffffff !important; }
+
+.depth-presets-group { background: var(--sky-soft) !important; }
+.depth-preset-btn { color: var(--navy-soft) !important; }
+.depth-preset-btn:hover { color: var(--navy) !important; }
+.depth-preset-btn.active {
+    background: var(--indigo) !important;
+    color: #ffffff !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+.depth-slider-labels { color: var(--navy-soft) !important; }
+.liquid-depth-slider { background: var(--sky) !important; }
+.liquid-depth-slider::-webkit-slider-thumb {
+    background: var(--indigo) !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 2px 6px rgba(85, 96, 200, 0.55) !important;
+}
+
+.font-chips-row .font-option-btn,
+.font-option-btn {
+    background: var(--white) !important;
+    border: 1px solid var(--edge-strong) !important;
+    color: var(--navy-soft) !important;
+}
+.font-chips-row .font-option-btn:hover,
+.font-option-btn:hover {
+    background: var(--sky-soft) !important;
+    border-color: var(--sky) !important;
+    color: var(--navy) !important;
+}
+.font-chips-row .font-option-btn.active,
+.font-option-btn.active {
+    background: var(--indigo) !important;
+    color: #ffffff !important;
+    border-color: var(--indigo) !important;
+    box-shadow: var(--glow-indigo) !important;
+}
+.font-option-btn.active .font-preview { color: #ffffff !important; }
+
+.popover-action-item { color: var(--navy) !important; }
+.popover-action-item:hover { background: var(--sky-pale) !important; color: var(--navy) !important; }
+.action-icon-password,
+.action-icon-settings { background: var(--sky-soft) !important; color: var(--indigo-deep) !important; }
+.action-icon-logout { background: #ffeef0 !important; color: var(--bad) !important; }
+.action-label { color: var(--navy) !important; font-weight: 600 !important; }
+.action-sublabel { color: var(--muted) !important; }
+.action-arrow { color: var(--muted) !important; }
+.popover-action-item:hover .action-arrow { color: var(--indigo) !important; }
+.popover-action-logout .action-label { color: #d6485a !important; }
+.popover-action-logout:hover { background: #ffeef0 !important; }
+
+/* ==========================================================================
+   3. SIDEBAR / PANELBAR  (periwinkle panel, white pill for active item)
+   ========================================================================== */
+
+.sidebar {
+    background: var(--indigo-grad) !important;
+    border: none !important;
+    border-radius: 26px !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+.sidebar-header-kicker { color: rgba(255, 255, 255, 0.72) !important; font-weight: 700 !important; letter-spacing: 0.14em !important; }
+
+/* Root links */
+#panelBar > .k-panelbar-item > .k-link,
+#sidebarPanelBar > .k-panelbar-item > .k-link {
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    border-radius: 14px !important;
+}
+#panelBar > .k-panelbar-item > .k-link:hover,
+#sidebarPanelBar > .k-panelbar-item > .k-link:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+    box-shadow: none !important;
+}
+#panelBar > .k-panelbar-item.k-expanded > .k-link,
+#panelBar > .k-panelbar-item[aria-expanded="true"] > .k-link,
+#sidebarPanelBar > .k-panelbar-item.k-expanded > .k-link,
+#sidebarPanelBar > .k-panelbar-item[aria-expanded="true"] > .k-link {
+    background: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    font-weight: 700 !important;
+}
+
+/* Icon badges */
+#panelBar .menu-icon,
+#panelBar .k-image,
+#sidebarPanelBar .menu-icon,
+#sidebarPanelBar .k-icon {
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+/* Chevron */
+#panelBar .k-panelbar-toggle,
+#sidebarPanelBar .k-panelbar-toggle,
+.sidebar:not(.close) #panelBar .k-panelbar-toggle,
+.sidebar:not(.close) #sidebarPanelBar .k-panelbar-toggle {
+    color: #ffffff !important;
+    opacity: 0.9 !important;
+}
+#panelBar .k-panelbar-toggle:hover,
+#sidebarPanelBar .k-panelbar-toggle:hover { background: rgba(255, 255, 255, 0.25) !important; color: #ffffff !important; }
+#panelBar .k-panelbar-toggle.expanded,
+#panelBar .k-panelbar-item.k-expanded > .k-link .k-panelbar-toggle,
+#panelBar .k-panelbar-item[aria-expanded="true"] > .k-link .k-panelbar-toggle { color: #ffffff !important; }
+
+/* Sub-menu tree */
+#panelBar .k-panelbar-group,
+#sidebarPanelBar .k-panelbar-group { border-left: 2px solid rgba(255, 255, 255, 0.35) !important; }
+
+#panelBar .k-panelbar-group .k-link,
+#sidebarPanelBar .k-panelbar-group .k-link {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-weight: 500 !important;
+    border-radius: 12px !important;
+}
+#panelBar .k-panelbar-group .k-link:hover,
+#sidebarPanelBar .k-panelbar-group .k-link:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+#panelBar .k-panelbar-group .menu-icon,
+#panelBar .k-panelbar-group .k-image { color: rgba(255, 255, 255, 0.8) !important; opacity: 1 !important; }
+#panelBar .k-panelbar-group .k-link:hover .menu-icon,
+#panelBar .k-panelbar-group .k-link:hover .k-image { color: #ffffff !important; }
+
+/* ACTIVE — sub items (white pill, indigo text) */
+#panelBar .k-panelbar-group .active-menu-item > .k-link,
+#panelBar .k-panelbar-group .k-panelbar-item.active-menu-item > .k-link,
+#panelBar .k-panelbar-group .k-link.active-menu-item,
+#panelBar .k-panelbar-group .k-link.k-selected,
+#panelBar .k-panelbar-group .k-panelbar-item.k-selected > .k-link,
+#sidebarPanelBar .k-panelbar-group .k-state-active > .k-link,
+#sidebarPanelBar .k-panelbar-group .k-panelbar-item.k-state-active > .k-link {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: var(--indigo-deep) !important;
+    font-weight: 700 !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: 0 8px 16px -8px rgba(62, 68, 153, 0.55) !important;
+}
+#panelBar .k-panelbar-group .active-menu-item > .k-link::before,
+#panelBar .k-panelbar-group .k-panelbar-item.active-menu-item > .k-link::before,
+#panelBar .k-panelbar-group .k-link.active-menu-item::before,
+#panelBar .k-panelbar-group .k-link.k-selected::before,
+#panelBar .k-panelbar-group .k-panelbar-item.k-selected > .k-link::before {
+    background: var(--sky) !important;
+}
+#panelBar .k-panelbar-group .active-menu-item > .k-link span,
+#panelBar .k-panelbar-group .active-menu-item > .k-link .k-panelbar-item-text,
+#panelBar .k-panelbar-group .k-link.k-selected span,
+#panelBar .k-panelbar-group .k-link.k-selected .k-panelbar-item-text {
+    color: var(--indigo-deep) !important;
+    font-weight: 700 !important;
+}
+#panelBar .k-panelbar-group .active-menu-item > .k-link .menu-icon,
+#panelBar .k-panelbar-group .active-menu-item > .k-link .k-image,
+#panelBar .k-panelbar-group .k-link.k-selected .menu-icon,
+#panelBar .k-panelbar-group .k-link.k-selected .k-image,
+.sidebar .k-panelbar-group .active-menu-item > .k-link .menu-icon {
+    background: var(--sky-soft) !important;
+    color: var(--indigo-deep) !important;
+}
+
+/* ACTIVE — top-level items */
+#panelBar > .active-menu-item > .k-link,
+#panelBar > .k-panelbar-item.active-menu-item > .k-link,
+#panelBar > .k-panelbar-item.k-selected > .k-link {
+    background: #ffffff !important;
+    color: var(--indigo-deep) !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: 0 10px 20px -10px rgba(62, 68, 153, 0.6) !important;
+    font-weight: 700 !important;
+}
+#panelBar > .active-menu-item > .k-link span,
+#panelBar > .k-panelbar-item.active-menu-item > .k-link span,
+#panelBar > .k-panelbar-item.k-selected > .k-link span { color: var(--indigo-deep) !important; font-weight: 700 !important; }
+
+/* Legacy k-state-active */
+#sidebarPanelBar .k-state-active,
+#sidebarPanelBar .k-panelbar-item.k-state-active,
+#sidebarPanelBar .k-state-active > .k-link,
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link {
+    background: #ffffff !important;
+    color: var(--indigo-deep) !important;
+}
+#sidebarPanelBar .k-state-active > .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-link span:not(.k-icon),
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-panelbar-item-text { color: var(--indigo-deep) !important; }
+#sidebarPanelBar .k-state-active > .k-link .k-icon,
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link .k-icon,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-icon {
+    background: var(--sky-soft) !important;
+    color: var(--indigo-deep) !important;
+    border: 1px solid var(--sky) !important;
+}
+
+/* ---- Collapsed rail dock ---- */
+.sidebar.close {
+    background: var(--indigo-grad) !important;
+    border: none !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+.sidebar.close #panelBar .k-link:hover,
+.sidebar.close #sidebarPanelBar .k-link:hover,
+.sidebar.close .k-panelbar .k-link:hover {
+    background: rgba(255, 255, 255, 0.22) !important;
+    box-shadow: none !important;
+}
+.sidebar.close #panelBar .menu-icon,
+.sidebar.close #panelBar .custom-gradient-icon,
+.sidebar.close #panelBar .k-image,
+.sidebar.close #sidebarPanelBar .menu-icon,
+.sidebar.close #sidebarPanelBar .custom-gradient-icon,
+.sidebar.close .k-panelbar .menu-icon,
+.sidebar.close .k-panelbar .custom-gradient-icon { box-shadow: var(--shadow-xs) !important; }
+.sidebar.close #panelBar .k-link.k-selected,
+.sidebar.close #panelBar .k-panelbar-item.k-selected > .k-link,
+.sidebar.close #panelBar .active-menu-item > .k-link,
+.sidebar.close #panelBar .k-panelbar-item.active-menu-item > .k-link,
+.sidebar.close #sidebarPanelBar .k-link.k-selected,
+.sidebar.close #sidebarPanelBar .k-panelbar-item.k-selected > .k-link,
+.sidebar.close #sidebarPanelBar .active-menu-item > .k-link,
+.sidebar.close #sidebarPanelBar .k-panelbar-item.active-menu-item > .k-link,
+.sidebar.close .k-panelbar .k-link.k-selected,
+.sidebar.close .k-panelbar .k-panelbar-item.k-selected > .k-link {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1.5px solid #ffffff !important;
+    box-shadow: 0 10px 20px -8px rgba(62, 68, 153, 0.6) !important;
+}
+
+/* ==========================================================================
+   4. MAIN CONTENT & BREADCRUMBS
+   ========================================================================== */
+
+#breadcrumb,
+.k-breadcrumb,
+.breadcrumb,
+.breadcrumb-nav {
+    background: var(--white) !important;
+    border: 1px solid var(--edge) !important;
+    box-shadow: var(--shadow-sm) !important;
+    color: var(--navy) !important;
+}
+.breadcrumb a,
+.breadcrumb-item a,
+.k-breadcrumb-link,
+.k-breadcrumb .k-breadcrumb-item,
+.k-breadcrumb .k-breadcrumb-item-text,
+.k-breadcrumb .k-breadcrumb-link,
+.k-breadcrumb .k-breadcrumb-item a,
+.k-breadcrumb .k-breadcrumb-item:last-child a,
+.k-breadcrumb .k-breadcrumb-item:not(:last-child) a,
+.breadcrumb-item.active,
+.k-breadcrumb-item-current {
+    color: var(--navy) !important;
+    font-weight: 600 !important;
+}
+.breadcrumb a:hover,
+.k-breadcrumb-link:hover,
+.k-breadcrumb .k-breadcrumb-item a:hover,
+.k-breadcrumb .k-breadcrumb-link:hover {
+    color: var(--indigo-deep) !important;
+    text-decoration: none !important;
+}
+.k-breadcrumb .k-icon,
+.k-breadcrumb .k-icon.k-i-home,
+.k-breadcrumb .k-svg-icon,
+.k-breadcrumb .k-svg-i-home,
+.k-breadcrumb .k-breadcrumb-icon,
+.k-breadcrumb svg,
+.k-breadcrumb path { color: var(--indigo) !important; fill: var(--indigo) !important; }
+.k-breadcrumb .k-breadcrumb-separator,
+.k-breadcrumb-separator .k-icon,
+.k-breadcrumb-separator svg { color: var(--edge-strong) !important; fill: var(--edge-strong) !important; }
+
+/* ==========================================================================
+   5. KENDO GRID
+   ========================================================================== */
+
+.k-grid {
+    background: var(--white) !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--shadow-md) !important;
+}
+.k-grid-toolbar,
+.k-toolbar {
+    background: var(--sky-pale) !important;
+    border-bottom: 1px solid var(--edge) !important;
+}
+.k-grid-toolbar .k-searchbox,
+.k-grid-toolbar .k-textbox {
+    background: var(--white) !important;
+    border: 1px solid var(--edge-strong) !important;
+    box-shadow: var(--shadow-xs) !important;
+}
+.k-grid-toolbar .k-searchbox:focus-within,
+.k-grid-toolbar .k-textbox:focus-within {
+    border-color: var(--indigo) !important;
+    box-shadow: var(--ring) !important;
+}
+
+/* Header = sky-blue band like the course cards */
+.k-grid-header { background: var(--sky-soft) !important; border-bottom: 1px solid var(--sky) !important; }
+.k-grid-header th.k-header {
+    background: var(--sky-soft) !important;
+    color: var(--navy) !important;
+    font-weight: 700 !important;
+    border-color: rgba(147, 213, 245, 0.55) !important;
+}
+.k-grid-table td {
+    color: var(--navy) !important;
+    border-color: var(--edge) !important;
+}
+.k-grid-table tr:hover { background: var(--sky-pale) !important; }
+.k-grid-table tr.k-alt { background: #f7f9ff !important; }
+
+/* Row action buttons — flat tinted squircles */
+.k-grid-table .btn-sm,
+.k-grid-table .k-grid-edit-command,
+.edit-btn, .edit-button, .delete-btn, .remove-button, .download-btn,
+.preview-button, .run-btn, .change-password, .child-button,
+.removechild-button, .excel-button, .extract-button {
+    border-color: transparent !important;
+    box-shadow: var(--shadow-xs) !important;
+}
+.edit-btn, .edit-button, .k-grid-edit-command,
+.btn-primary.edit-btn, .btn-primary.edit-button {
+    background: var(--sky-soft) !important;
+    color: var(--indigo-deep) !important;
+}
+.edit-btn:hover, .edit-button:hover, .k-grid-edit-command:hover {
+    background: var(--indigo) !important;
+    color: #ffffff !important;
+    box-shadow: var(--glow-indigo) !important;
+}
+.delete-btn, .remove-button, .btn-danger.delete-btn, .btn-danger.remove-button, .btn-danger {
+    background: #ffeef0 !important;
+    color: #d6485a !important;
+}
+.delete-btn:hover, .remove-button:hover, .btn-danger:hover {
+    background: var(--bad) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 18px -6px rgba(240, 98, 111, 0.6) !important;
+}
+.download-btn, .preview-button, .btn-success.download-btn, .btn-success {
+    background: var(--teal-soft) !important;
+    color: #1f9c8f !important;
+}
+.download-btn:hover, .preview-button:hover, .btn-success:hover {
+    background: var(--teal) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 18px -6px rgba(111, 207, 200, 0.7) !important;
+}
+
+/* Pager */
+.k-pager {
+    background: var(--white) !important;
+    border-top: 1px solid var(--edge) !important;
+    color: var(--navy-soft) !important;
+}
+.k-pager .k-pager-numbers .k-link { color: var(--navy-soft) !important; font-weight: 600 !important; }
+.k-pager .k-pager-numbers .k-link:hover { background: var(--sky-soft) !important; color: var(--indigo-deep) !important; }
+.k-pager .k-pager-numbers .k-selected,
+.k-pager .k-pager-numbers .k-link.k-selected,
+.k-pager-numbers .k-selected,
+.k-pager .k-selected {
+    background: var(--indigo) !important;
+    background-color: var(--indigo) !important;
+    color: #ffffff !important;
+    border-color: var(--indigo) !important;
+    box-shadow: var(--glow-indigo) !important;
+    font-weight: 700 !important;
+}
+.k-pager .k-pager-nav { color: var(--muted) !important; }
+.k-pager .k-pager-nav:hover:not(.k-disabled) { background: var(--sky-soft) !important; color: var(--indigo-deep) !important; }
+.k-pager-sizes .k-dropdown,
+.k-pager-sizes .k-picker,
+.k-pager-sizes .k-dropdownlist {
+    background: var(--white) !important;
+    border: 1px solid var(--edge-strong) !important;
+    box-shadow: var(--shadow-xs) !important;
+}
+.k-pager-sizes .k-dropdown .k-input-inner,
+.k-pager-sizes .k-picker .k-input-inner { color: var(--navy) !important; font-weight: 600 !important; }
+.k-pager-info { color: var(--muted) !important; }
+
+/* ==========================================================================
+   6. BUTTONS
+   ========================================================================== */
+
+/* Primary = the purple "Buy Now" pill */
+#textButton, .btn#textButton, .redirectbtn,
+.btn-primary:not(.edit-btn):not(.btn-sm),
+.k-button-solid-primary,
+.btn-primary, #applyFilters, .form-submit .btn-primary,
+button.btn-primary, .btn-search, button.search-btn {
+    background: var(--indigo) !important;
+    background-color: var(--indigo) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    box-shadow: var(--glow-indigo) !important;
+}
+#textButton:hover, .redirectbtn:hover, .btn-primary:hover, .k-button-solid-primary:hover,
+#applyFilters:hover, .form-submit .btn-primary:hover, button.btn-primary:hover,
+.btn-search:hover, button.search-btn:hover {
+    background: var(--indigo-hover) !important;
+    background-color: var(--indigo-hover) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 16px 28px -10px rgba(95, 105, 207, 0.75) !important;
+}
+
+/* Secondary = sky-blue pill */
+.cancel-form, .btn-secondary, .k-button-solid-base {
+    background: var(--sky-soft) !important;
+    color: var(--indigo-deep) !important;
+    border: 1px solid var(--sky) !important;
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+.cancel-form:hover, .btn-secondary:hover {
+    background: var(--sky) !important;
+    border-color: var(--sky) !important;
+    color: var(--navy) !important;
+}
+
+/* ==========================================================================
+   7. INPUTS & FORM CONTROLS
+   ========================================================================== */
+
+.k-input.k-textbox,
+.k-input.k-textarea,
+.k-input.k-numerictextbox,
+.k-picker,
+.form-control,
+.form-control1,
+.form-select {
+    background: var(--white) !important;
+    border: 1px solid var(--edge-strong) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-xs) !important;
+    color: var(--navy) !important;
+}
+.k-input.k-textbox:focus-within,
+.k-input.k-textarea:focus-within,
+.k-picker:focus-within,
+.form-control:focus,
+.form-control1:focus,
+.form-select:focus {
+    border-color: var(--indigo) !important;
+    box-shadow: var(--ring) !important;
+}
+.k-input-inner { color: var(--navy) !important; }
+.k-input-inner::placeholder { color: var(--muted) !important; }
+
+.form-label-text, .form-label,
+.language-form, label.language-form, .main-section label, label,
+.k-form-label, .listsection label, .form-label1, .field-label {
+    color: var(--navy) !important;
+    font-weight: 600 !important;
+}
+
+.listsection {
+    background: var(--white) !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+/* Popups */
+.k-popup:not(.k-tooltip),
+.k-animation-container .k-list-container {
+    background: var(--white) !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+/* Tooltip — deep indigo bubble */
+.k-tooltip,
+.k-widget.k-tooltip,
+div.k-tooltip.k-popup {
+    background: var(--navy) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--navy) !important;
+    box-shadow: var(--shadow-md) !important;
+    font-weight: 500 !important;
+}
+.k-tooltip .k-tooltip-content,
+div.k-tooltip.k-popup .k-tooltip-content { color: #ffffff !important; }
+.k-tooltip .k-callout,
+div.k-tooltip.k-popup .k-callout { color: var(--navy) !important; }
+.k-tooltip .k-callout-n, div.k-tooltip.k-popup .k-callout-n { border-bottom-color: var(--navy) !important; }
+.k-tooltip .k-callout-s, div.k-tooltip.k-popup .k-callout-s { border-top-color: var(--navy) !important; }
+.k-tooltip .k-callout-w, div.k-tooltip.k-popup .k-callout-w { border-right-color: var(--navy) !important; }
+.k-tooltip .k-callout-e, div.k-tooltip.k-popup .k-callout-e { border-left-color: var(--navy) !important; }
+
+/* List items */
+.k-popup .k-list-item { color: var(--navy) !important; font-weight: 500 !important; border-radius: 12px !important; }
+.k-popup .k-list-item:hover,
+.k-popup .k-list-item.k-state-hover { background: var(--sky-soft) !important; color: var(--indigo-deep) !important; }
+.k-popup .k-list-item.k-selected,
+.k-popup .k-list-item.k-state-selected {
+    background: var(--indigo) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Chips */
+.k-chip-solid-base,
+.k-multiselect .k-chip {
+    background: var(--sky-soft) !important;
+    color: var(--indigo-deep) !important;
+    border: 1px solid var(--sky) !important;
+    font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   8. WINDOWS, MODALS & DIALOGS  (purple header + white sheet)
+   ========================================================================== */
+
+.k-overlay {
+    background: rgba(62, 68, 153, 0.48) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+}
+
+.k-window,
+.k-window:has(#deleteConfirmationPopup),
+.k-dialog {
+    background: var(--white) !important;
+    border: none !important;
+    border-radius: 28px !important;
+    box-shadow: var(--liquid-shadow-modal) !important;
+    color: var(--navy) !important;
+}
+.k-window::before,
+.k-dialog::before { background: none !important; }
+
+.k-window-titlebar,
+.k-dialog-titlebar,
+.k-window:has(#deleteConfirmationPopup) .k-window-titlebar {
+    background: var(--indigo-grad) !important;
+    background-color: var(--indigo) !important;
+    color: #ffffff !important;
+    border-bottom: none !important;
+    border-top-left-radius: 28px !important;
+    border-top-right-radius: 28px !important;
+}
+.k-window-title,
+.k-dialog-title,
+.k-window:has(#deleteConfirmationPopup) .k-window-title { color: #ffffff !important; font-weight: 700 !important; }
+
+.k-window-actions .k-window-action,
+.k-window-titlebar-action,
+.k-window-titlebar-actions button,
+.k-dialog-titlebar-actions button,
+.k-window-actions .k-link {
+    background: rgba(255, 255, 255, 0.22) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    color: #ffffff !important;
+}
+.k-window-actions .k-window-action:hover,
+.k-window-titlebar-action:hover,
+.k-window-titlebar-actions button:hover,
+.k-dialog-titlebar-actions button:hover,
+.k-window-actions .k-link:hover {
+    background: #ffffff !important;
+    color: var(--indigo-deep) !important;
+    border-color: #ffffff !important;
+}
+
+.k-window-content,
+.k-window:has(#deleteConfirmationPopup) .k-window-content,
+.k-dialog-content { color: var(--navy) !important; }
+
+#ConfirmMessage { color: var(--navy) !important; font-weight: 600 !important; }
+#ConfirmMessage::before {
+    background: #ffeef0 !important;
+    color: var(--bad) !important;
+    border: 1px solid #ffd3d8 !important;
+    box-shadow: none !important;
+}
+#relatedRecordsWarning {
+    background: #fff4de !important;
+    border: 1px solid #ffe0a3 !important;
+    color: #8a5a00 !important;
+}
+#deleteConfirmationPopup .mt-4,
+.deletepopup .mt-4,
+.k-dialog-buttongroup { border-top: 1px solid var(--edge) !important; }
+
+#confirmDeleteBtn,
+#deleteConfirmationPopup #confirmDeleteBtn,
+.k-window:has(#deleteConfirmationPopup) .k-button-primary,
+.k-dialog-button-primary {
+    background: var(--bad) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 10px 22px -8px rgba(240, 98, 111, 0.65) !important;
+    font-weight: 600 !important;
+}
+#confirmDeleteBtn:hover,
+#deleteConfirmationPopup #confirmDeleteBtn:hover {
+    background: #e44c5a !important;
+    background-image: none !important;
+    box-shadow: 0 14px 26px -8px rgba(240, 98, 111, 0.75) !important;
+}
+#cancelDeleteBtn,
+#deleteConfirmationPopup #cancelDeleteBtn,
+.k-window:has(#deleteConfirmationPopup) .k-button-secondary,
+.k-dialog-button-secondary {
+    background: var(--sky-soft) !important;
+    color: var(--indigo-deep) !important;
+    border: 1px solid var(--sky) !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+}
+#cancelDeleteBtn:hover,
+#deleteConfirmationPopup #cancelDeleteBtn:hover {
+    background: var(--sky) !important;
+    color: var(--navy) !important;
+    border-color: var(--sky) !important;
+}
+
+/* ==========================================================================
+   9. TILELAYOUT & DASHBOARD CARDS  (sky-blue course-card feel)
+   ========================================================================== */
+
+.k-tilelayout-item {
+    background: var(--white) !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--shadow-md) !important;
+}
+.k-tilelayout-item:hover {
+    border-color: var(--sky) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+.k-tilelayout-item-header {
+    background: var(--sky) !important;
+    border-bottom: none !important;
+    color: var(--navy) !important;
+    font-weight: 700 !important;
+}
+.k-tilelayout-item-body { background: transparent !important; }
+
+.kpi-box .query-text,
+.notification-box .query-text {
+    color: var(--indigo-deep) !important;
+    background: var(--sky-soft) !important;
+    border: 1px solid var(--sky) !important;
+    font-weight: 600 !important;
+}
+.kpi-box:hover .query-text,
+.notification-box:hover .query-text { background: var(--sky) !important; color: var(--navy) !important; }
+
+.kpi-box .count-value,
+.notification-box .count-value { font-weight: 700 !important; letter-spacing: -0.04em !important; }
+.kpi-box.success .count-value, .kpi-box.success .status-icon { color: var(--ok) !important; }
+.kpi-box.warning .count-value, .kpi-box.warning .status-icon { color: var(--warn) !important; }
+.kpi-box.fail .count-value, .kpi-box.fail .status-icon,
+.notification-box .count-value { color: var(--bad) !important; }
+
+.kpi-links { border-top: 1px solid var(--edge) !important; }
+.kpi-report-anchor,
+.kpi-form-anchor {
+    color: var(--indigo-deep) !important;
+    background: var(--sky-soft) !important;
+    border: 1px solid var(--sky) !important;
+    font-weight: 600 !important;
+}
+.kpi-report-anchor:hover,
+.kpi-form-anchor:hover {
+    background: var(--indigo) !important;
+    border-color: var(--indigo) !important;
+    color: #ffffff !important;
+}
+.kpi-title-text { color: var(--navy) !important; font-weight: 700 !important; }
+.kpi-sub-link, .permission-link { color: var(--indigo-deep) !important; font-weight: 600 !important; }
+.kpi-sub-link:hover, .permission-link:hover { color: var(--navy) !important; }
+
+.tile-box .k-grid { box-shadow: none !important; border: none !important; }
+.tile-box .k-grid-header { background: var(--sky-soft) !important; border-bottom: 1px solid var(--sky) !important; }
+.tile-box .k-grid-toolbar { background: transparent !important; border-bottom: 1px solid var(--edge) !important; }
+
+.save-indicator {
+    background: var(--teal-soft);
+    border: 1px solid var(--teal);
+    box-shadow: var(--shadow-md);
+    color: #1f9c8f;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   10. TABSTRIP
+   ========================================================================== */
+
+.k-tabstrip-items-wrapper {
+    background: var(--sky-soft) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.k-tabstrip-items .k-item { color: var(--navy-soft) !important; font-weight: 600 !important; }
+.k-tabstrip-items .k-item:hover { background: rgba(255, 255, 255, 0.7) !important; color: var(--navy) !important; }
+.k-tabstrip-items .k-item.k-active {
+    background: var(--indigo) !important;
+    color: #ffffff !important;
+    box-shadow: var(--glow-indigo) !important;
+    font-weight: 700 !important;
+}
+.k-tabstrip-content {
+    background: var(--white) !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+/* ==========================================================================
+   11. NOTIFICATIONS / TOASTS
+   ========================================================================== */
+
+.k-notification-group .k-notification,
+.k-notification,
+.error-message-item {
+    background: var(--white) !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--shadow-lg) !important;
+    color: var(--navy) !important;
+}
+.k-notification-group .k-notification:hover,
+.error-message-item:hover { box-shadow: 0 28px 56px -18px rgba(62, 68, 153, 0.5) !important; }
+.k-notification::before,
+.error-message-item::before { background: none !important; }
+
+.k-notification-content { color: var(--navy) !important; font-weight: 500 !important; }
+.liquid-toast .toast-message,
+.error-message-item .toast-message { color: var(--navy-soft) !important; }
+
+.k-notification-success, .liquid-toast-success-card { border-left: 5px solid var(--teal) !important; }
+.k-notification-error, .error-message-item        { border-left: 5px solid var(--bad) !important; }
+.k-notification-warning                            { border-left: 5px solid var(--warn) !important; }
+.k-notification-info                               { border-left: 5px solid var(--indigo) !important; }
+
+.k-notification-success::after { background: radial-gradient(circle at left, rgba(111, 207, 200, 0.22), transparent 70%) !important; }
+.k-notification-error::after,
+.error-message-item::after     { background: radial-gradient(circle at left, rgba(240, 98, 111, 0.16), transparent 70%) !important; }
+.k-notification-warning::after { background: radial-gradient(circle at left, rgba(245, 165, 36, 0.2), transparent 70%) !important; }
+.k-notification-info::after    { background: radial-gradient(circle at left, rgba(123, 132, 226, 0.2), transparent 70%) !important; }
+
+.k-notification-success .k-icon, .k-notification-success .toast-icon-badge {
+    background: var(--teal-soft) !important; color: #1f9c8f !important;
+    border: 1px solid var(--teal) !important; box-shadow: none !important;
+}
+.k-notification-error .k-icon, .k-notification-error .toast-icon-badge, .error-message-item .toast-icon-badge {
+    background: #ffeef0 !important; color: #d6485a !important;
+    border: 1px solid #ffd3d8 !important; box-shadow: none !important;
+}
+.k-notification-warning .k-icon, .k-notification-warning .toast-icon-badge {
+    background: #fff4de !important; color: #b87400 !important;
+    border: 1px solid #ffe0a3 !important; box-shadow: none !important;
+}
+.k-notification-info .k-icon, .k-notification-info .toast-icon-badge {
+    background: var(--sky-soft) !important; color: var(--indigo-deep) !important;
+    border: 1px solid var(--sky) !important; box-shadow: none !important;
+}
+.k-notification-success .toast-title { color: #1b8a7e !important; font-weight: 700 !important; }
+.k-notification-error .toast-title,
+.error-message-item .toast-title     { color: #cc4054 !important; font-weight: 700 !important; }
+.k-notification-warning .toast-title { color: #9a6200 !important; font-weight: 700 !important; }
+.k-notification-info .toast-title    { color: var(--indigo-deep) !important; font-weight: 700 !important; }
+
+.k-notification .k-notification-actions,
+.k-notification .k-notification-button,
+.k-notification .k-i-close,
+.error-close-btn {
+    background: var(--sky-pale) !important;
+    border: 1px solid var(--edge) !important;
+    color: var(--indigo) !important;
+}
+.k-notification .k-notification-actions:hover,
+.k-notification .k-notification-button:hover,
+.k-notification .k-i-close:hover,
+.error-close-btn:hover {
+    background: var(--indigo) !important;
+    color: #ffffff !important;
+    border-color: var(--indigo) !important;
+}
+.error-line { color: #cc4054 !important; font-weight: 500 !important; }
+
+/* ==========================================================================
+   12. MISC OVERRIDES FROM LATER SECTIONS
+   ========================================================================== */
+
+.text-muted, small.text-muted { color: var(--muted) !important; }
+.card {
+    background: var(--white) !important;
+    border: 1px solid var(--edge) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--shadow-md) !important;
+}
+.modal-content {
+    background: var(--white) !important;
+    border: none !important;
+    border-radius: 28px !important;
+    box-shadow: var(--liquid-shadow-modal) !important;
+}
+
+/* ==========================================================================
+   13. OPTIONAL UTILITY CLASSES (from the screenshot — use if you want them)
+   ========================================================================== */
+
+/* Sky-blue course card ("Digital Design") */
+.learn-tile {
+    background: var(--sky); color: var(--navy);
+    border-radius: 20px; padding: 16px; box-shadow: var(--shadow-sm);
+}
+.learn-tile h4, .learn-tile .title { color: #ffffff !important; }
+
+/* Square category tile (Design / Marketing / UX) */
+.learn-category {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 14px 12px; min-width: 76px; text-align: center;
+    background: var(--sky); color: #ffffff; font-size: 12px; font-weight: 600;
+    border-radius: 18px; box-shadow: var(--shadow-sm);
+}
+.learn-category.is-teal { background: var(--teal); }
+
+/* White bottom-sheet look: big rounded top corners */
+.learn-sheet {
+    background: var(--white); color: var(--navy);
+    border-radius: 32px 32px 0 0; box-shadow: 0 -12px 30px -16px rgba(85, 96, 200, 0.35);
+    padding: 20px;
+}
+
+/* Purple play-square (lesson list) */
+.learn-play {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; background: var(--indigo); color: #ffffff;
+    border-radius: 12px; box-shadow: var(--glow-indigo);
+}
+
+/* ==========================================================================
+   14. REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

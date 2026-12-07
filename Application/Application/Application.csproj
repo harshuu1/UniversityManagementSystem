@@ -1,0 +1,52 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="16.1.1" />
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="MediatR" Version="13.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Abstractions" Version="2.3.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.0" />
+    <PackageReference Include="RazorLight" Version="2.3.1" />
+    <PackageReference Include="Selenium.WebDriver" Version="4.39.0" />
+	  <!--<PackageReference Include="Telerik.Licensing" Version="1.6.9" />
+		<PackageReference Include="Telerik.Reporting" Version="19.1.25.716" />
+		<PackageReference Include="Telerik.Reporting.OpenXmlRendering" Version="19.1.25.716" />-->
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ClientTools\SerilogConfig\SerilogConfig.csproj" />
+    <ProjectReference Include="..\..\Domain\Entities\Entities.csproj" />
+    <ProjectReference Include="..\..\Domain\Interfaces\Interfaces.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\BusinessRule\BusinessRule.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\DapperDB\DapperDB.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Services\Services.csproj" />
+    <ProjectReference Include="..\DTOs\DTOs.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Telerik.Documents.Spreadsheet">
+      <HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Spreadsheet.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Documents.Spreadsheet.FormatProviders.OpenXml">
+      <HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Spreadsheet.FormatProviders.OpenXml.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+	<ItemGroup>	
+		<Reference Include="Telerik.Documents.Spreadsheet">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Spreadsheet.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Documents.Spreadsheet.FormatProviders.OpenXml">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Spreadsheet.FormatProviders.OpenXml.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Documents.Spreadsheet.FormatProviders.Xls">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Spreadsheet.FormatProviders.Xls.dll</HintPath>
+		</Reference>
+		
+	</ItemGroup>
+</Project>

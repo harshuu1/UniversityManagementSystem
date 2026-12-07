@@ -1,0 +1,649 @@
+/* ==========================================================================
+   LIME MINIMAL THEME for BaseProject
+   Load AFTER the existing Liquid theme CSS, INSTEAD OF the violet theme.
+   CSS only. Remove the <link> to roll back.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Ubuntu:wght@500;700&display=swap');
+
+:root {
+    --zen-heading-font: 'Ubuntu', 'Segoe UI', sans-serif;
+    --zen-mono-font: 'DM Mono', Consolas, monospace;
+}
+
+/* 0. TOKENS (no !important, so inline values set by JS still win) */
+:root {
+    --zen-500: #141414;
+    --zen-600: #141414;
+    --zen-700: #000000;
+    --zen-50: #f4fbd0;
+    --zen-100: #eaf8a0;
+    --zen-line: #e8e8e4;
+    --zen-field: #f6f6f4;
+    --zen-gradient: #dcf45a;
+    --zen-glow: none;
+    --zen-ring: 0 0 0 3px rgba(220, 244, 90, 0.75);
+    --zen-card-shadow: 0 1px 3px rgba(20, 20, 20, 0.05);
+    --zen-pink: #141414;
+
+    --liquid-bg-base: #f3f3f1;
+    --liquid-bg-mesh: #f3f3f1;
+    --liquid-glass-surface: rgba(255, 255, 255, 0.97);
+    --liquid-glass-surface-elevated: rgba(255, 255, 255, 0.99);
+    --liquid-glass-border: #e8e8e4;
+    --liquid-glass-border-light: #ffffff;
+    --liquid-sidebar-bg: rgba(255, 255, 255, 0.97);
+    --liquid-card-bg: rgba(255, 255, 255, 0.97);
+    --liquid-aura-opacity: 0;
+
+    --liquid-primary: #141414;
+    --liquid-primary-hover: #000000;
+    --liquid-primary-active: #000000;
+    --liquid-primary-gradient: linear-gradient(#141414, #141414);
+    --liquid-primary-glow: var(--zen-glow);
+    --liquid-accent-cyan: #141414;
+    --liquid-accent-gradient: var(--liquid-primary-gradient);
+
+    --liquid-text-primary: #141414;
+    --liquid-text-secondary: #404040;
+    --liquid-text-muted: #8a8a85;
+    --liquid-divider: #e8e8e4;
+    --liquid-sidebar-text: #4a4a46;
+
+    --liquid-success: #22b98a;
+    --liquid-warning: #f2b522;
+    --liquid-danger: #f4556b;
+    --liquid-info: #141414;
+
+    --liquid-shadow-sm: 0 3px 10px -4px rgba(20, 20, 20, 0.12);
+    --liquid-shadow-md: var(--zen-card-shadow);
+    --liquid-shadow-lg: 0 16px 34px -12px rgba(20, 20, 20, 0.22);
+    --liquid-shadow-modal: 0 28px 60px -18px rgba(20, 20, 20, 0.32);
+
+    --liquid-radius-sm: 8px;
+    --liquid-radius-md: 10px;
+    --liquid-radius-lg: 18px;
+    --liquid-card-radius: 18px;
+}
+
+/* 1. SCROLLBAR */
+::-webkit-scrollbar-thumb { background: rgba(20, 20, 20, 0.22); }
+::-webkit-scrollbar-thumb:hover { background: rgba(20, 20, 20, 0.5); }
+
+/* 2. NAVBAR */
+.navbar.fixed-top {
+    border-bottom: none !important;
+    box-shadow: var(--zen-card-shadow) !important;
+}
+
+.brand-fallback-badge {
+    background: var(--zen-50);
+    border-color: var(--zen-100);
+}
+.brand-fallback-badge span { background: var(--liquid-primary-gradient); -webkit-background-clip: text; }
+
+#toggle-btn,
+.navbar .k-i-menu {
+    background: var(--zen-50) !important;
+    color: var(--zen-600) !important;
+    border-color: var(--zen-100) !important;
+}
+#toggle-btn:hover,
+.navbar .k-i-menu:hover {
+    background: var(--zen-gradient) !important;
+    color: #141414 !important;
+    box-shadow: var(--zen-glow) !important;
+}
+
+#spnUser { box-shadow: var(--zen-glow) !important; }
+.navbar .nav-item:has(#spnUser):hover { border-color: #c9e038 !important; box-shadow: var(--zen-card-shadow) !important; }
+
+.navbar a[onclick*="logoutUser"] { border-radius: 999px !important; }
+
+/* 3. USER CHIP, POPOVER, CONTEXT MENU */
+.user-profile-chip { border-color: var(--zen-line) !important; }
+.user-profile-chip:hover { border-color: #c9e038 !important; box-shadow: var(--zen-card-shadow) !important; }
+.user-avatar-dot,
+.user-popover-avatar { background: #141414 !important; box-shadow: var(--zen-glow) !important; }
+.user-popover-avatar { border-radius: 50% !important; }
+.user-chip-name,
+.user-popover-name { color: var(--liquid-text-primary) !important; }
+.user-profile-chip:hover .user-chip-caret { color: var(--zen-600) !important; }
+
+.liquid-user-popover { border-radius: 14px !important; box-shadow: var(--liquid-shadow-modal) !important; }
+.user-popover-divider { background: var(--zen-line) !important; }
+.user-popover-close:hover { background: var(--zen-100) !important; color: var(--zen-700) !important; }
+
+.popover-appearance-box { background: var(--zen-50) !important; border-color: var(--zen-100) !important; }
+.ctrl-title i { color: var(--zen-600) !important; }
+.ctrl-badge { background: var(--zen-100) !important; color: var(--zen-700) !important; }
+.depth-presets-group { background: var(--zen-100) !important; }
+.depth-preset-btn.active { color: var(--zen-700) !important; }
+.liquid-depth-slider { background: #dcdcd6 !important; }
+.liquid-depth-slider::-webkit-slider-thumb { background: var(--zen-600) !important; }
+
+.font-chips-row .font-option-btn.active,
+.font-option-btn.active {
+    background: var(--zen-gradient) !important;
+    border-color: transparent !important;
+    color: #141414 !important;
+    box-shadow: var(--zen-glow) !important;
+}
+.font-chips-row .font-option-btn:hover { border-color: #141414 !important; }
+
+.popover-action-item:not(.popover-action-logout):hover { background: var(--zen-50) !important; color: var(--zen-700) !important; }
+.action-icon-password,
+.action-icon-settings { background: var(--zen-100) !important; color: var(--zen-600) !important; }
+.popover-action-item:hover .action-arrow { color: var(--zen-600) !important; }
+
+.k-context-menu .k-item:hover,
+#Contextmenu.ulContextMenu li:hover { background: var(--zen-50) !important; color: var(--zen-700) !important; }
+
+/* 4. SIDEBAR (expanded) */
+.sidebar {
+    background: var(--liquid-sidebar-bg) !important;
+    border: none !important;
+    border-radius: 14px !important;
+    box-shadow: var(--zen-card-shadow) !important;
+}
+.sidebar-header-kicker { color: var(--liquid-text-muted) !important; }
+
+#panelBar > .k-panelbar-item > .k-link:hover,
+#sidebarPanelBar > .k-panelbar-item > .k-link:hover,
+#panelBar .k-panelbar-group .k-link:hover,
+#sidebarPanelBar .k-panelbar-group .k-link:hover {
+    background: var(--zen-50) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--zen-600) !important;
+}
+
+#panelBar > .k-panelbar-item.k-expanded > .k-link,
+#panelBar > .k-panelbar-item[aria-expanded="true"] > .k-link,
+#sidebarPanelBar > .k-panelbar-item.k-expanded > .k-link,
+#sidebarPanelBar > .k-panelbar-item[aria-expanded="true"] > .k-link {
+    background: var(--zen-50) !important;
+    border-color: transparent !important;
+    color: var(--zen-700) !important;
+}
+
+#panelBar .k-panelbar-group,
+#sidebarPanelBar .k-panelbar-group { border-left-color: var(--zen-line) !important; }
+
+/* Active item: dark text on lime */
+#panelBar > .active-menu-item > .k-link,
+#panelBar > .k-panelbar-item.active-menu-item > .k-link,
+#panelBar > .k-panelbar-item.k-selected > .k-link,
+#panelBar .k-panelbar-group .active-menu-item > .k-link,
+#panelBar .k-panelbar-group .k-panelbar-item.active-menu-item > .k-link,
+#panelBar .k-panelbar-group .k-link.active-menu-item,
+#panelBar .k-panelbar-group .k-link.k-selected,
+#panelBar .k-panelbar-group .k-panelbar-item.k-selected > .k-link,
+#sidebarPanelBar .k-panelbar-group .k-state-active > .k-link,
+#sidebarPanelBar .k-panelbar-group .k-panelbar-item.k-state-active > .k-link,
+#sidebarPanelBar > .k-panelbar-item.k-state-active > .k-link,
+#sidebarPanelBar .k-state-active > .k-link {
+    background: var(--zen-50) !important;
+    color: var(--zen-600) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+#panelBar .k-panelbar-group .active-menu-item > .k-link::before,
+#panelBar .k-panelbar-group .k-panelbar-item.active-menu-item > .k-link::before,
+#panelBar .k-panelbar-group .k-link.active-menu-item::before,
+#panelBar .k-panelbar-group .k-link.k-selected::before,
+#panelBar .k-panelbar-group .k-panelbar-item.k-selected > .k-link::before { display: none !important; }
+
+#panelBar > .active-menu-item > .k-link span,
+#panelBar > .k-panelbar-item.active-menu-item > .k-link span,
+#panelBar > .k-panelbar-item.k-selected > .k-link span,
+#panelBar .k-panelbar-group .active-menu-item > .k-link span,
+#panelBar .k-panelbar-group .active-menu-item > .k-link .k-panelbar-item-text,
+#panelBar .k-panelbar-group .k-link.k-selected span,
+#panelBar .k-panelbar-group .k-link.k-selected .k-panelbar-item-text,
+#sidebarPanelBar .k-state-active > .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-link span:not(.k-icon),
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-panelbar-item-text { color: var(--zen-600) !important; }
+
+#sidebarPanelBar .k-state-active > .k-link .k-icon,
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link .k-icon,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-icon {
+    background: var(--zen-100) !important;
+    border-color: transparent !important;
+    color: var(--zen-600) !important;
+}
+
+#panelBar .k-panelbar-toggle.expanded,
+#panelBar .k-panelbar-item.k-expanded > .k-link .k-panelbar-toggle,
+#panelBar .k-panelbar-item[aria-expanded="true"] > .k-link .k-panelbar-toggle { color: var(--zen-600) !important; }
+
+/* 5. SIDEBAR (collapsed rail) */
+.sidebar.close {
+    border-radius: 18px !important;
+    border: none !important;
+    box-shadow: var(--zen-card-shadow) !important;
+}
+.sidebar.close #panelBar .k-link:hover,
+.sidebar.close #sidebarPanelBar .k-link:hover,
+.sidebar.close .k-panelbar .k-link:hover { background: var(--zen-50) !important; box-shadow: var(--zen-card-shadow) !important; }
+
+.sidebar.close #panelBar .k-link.k-selected,
+.sidebar.close #panelBar .k-panelbar-item.k-selected > .k-link,
+.sidebar.close #panelBar .active-menu-item > .k-link,
+.sidebar.close #panelBar .k-panelbar-item.active-menu-item > .k-link,
+.sidebar.close #sidebarPanelBar .k-link.k-selected,
+.sidebar.close #sidebarPanelBar .k-panelbar-item.k-selected > .k-link,
+.sidebar.close #sidebarPanelBar .active-menu-item > .k-link,
+.sidebar.close #sidebarPanelBar .k-panelbar-item.active-menu-item > .k-link,
+.sidebar.close .k-panelbar .k-link.k-selected,
+.sidebar.close .k-panelbar .k-panelbar-item.k-selected > .k-link {
+    background: var(--zen-100) !important;
+    border-color: #c9e038 !important;
+    box-shadow: var(--zen-glow) !important;
+}
+
+/* 6. BREADCRUMB */
+#breadcrumb,
+.k-breadcrumb,
+.breadcrumb,
+.breadcrumb-nav {
+    background: var(--liquid-glass-surface) !important;
+    border: none !important;
+    box-shadow: var(--zen-card-shadow) !important;
+    color: var(--liquid-text-primary) !important;
+}
+.k-breadcrumb .k-breadcrumb-item,
+.k-breadcrumb .k-breadcrumb-item-text,
+.k-breadcrumb .k-breadcrumb-link,
+.k-breadcrumb .k-breadcrumb-item a,
+.k-breadcrumb .k-breadcrumb-item:last-child a,
+.k-breadcrumb .k-breadcrumb-item:not(:last-child) a,
+.breadcrumb a,
+.breadcrumb-item a { color: var(--liquid-text-secondary) !important; }
+.k-breadcrumb .k-breadcrumb-item:last-child a,
+.k-breadcrumb-item-current,
+.breadcrumb-item.active,
+.k-breadcrumb .k-breadcrumb-link:hover,
+.breadcrumb a:hover { color: var(--zen-600) !important; }
+.k-breadcrumb .k-icon,
+.k-breadcrumb .k-icon.k-i-home,
+.k-breadcrumb .k-svg-icon,
+.k-breadcrumb .k-svg-i-home,
+.k-breadcrumb .k-breadcrumb-icon,
+.k-breadcrumb svg,
+.k-breadcrumb path { color: var(--zen-600) !important; fill: var(--zen-600) !important; }
+
+/* 7. CARDS, FORM SECTIONS, LABELS */
+.card,
+.listsection,
+.k-grid,
+.k-tilelayout-item,
+.k-tabstrip-content {
+    border: 1px solid transparent !important;
+    border-radius: var(--liquid-card-radius, 18px) !important;
+    box-shadow: var(--zen-card-shadow) !important;
+}
+
+.language-form,
+label.language-form,
+.main-section label,
+.form-label,
+.form-label-text,
+label,
+.k-form-label,
+.listsection label,
+.form-label1,
+.field-label { color: var(--liquid-text-primary) !important; }
+
+/* 8. BUTTONS: gradient pill = primary, white pill = secondary */
+#textButton,
+.redirectbtn,
+.btn-primary,
+#applyFilters,
+.form-submit .btn-primary,
+button.btn-primary,
+.k-button-solid-primary,
+.btn-search,
+button.search-btn {
+    background: var(--zen-gradient) !important;
+    border-color: transparent !important;
+    color: #141414 !important;
+    border-radius: 999px !important;
+    box-shadow: var(--zen-glow) !important;
+}
+#textButton:hover,
+.redirectbtn:hover,
+.btn-primary:hover,
+#applyFilters:hover,
+.form-submit .btn-primary:hover,
+button.btn-primary:hover,
+.k-button-solid-primary:hover,
+.btn-search:hover,
+button.search-btn:hover {
+    background: #cde63a !important;
+    border-color: transparent !important;
+    color: #141414 !important;
+    box-shadow: none !important;
+}
+
+.cancel-form,
+.btn-secondary,
+.k-button-solid-base {
+    background: #fff !important;
+    color: var(--zen-600) !important;
+    border: 1px solid var(--zen-line) !important;
+    border-radius: 999px !important;
+    box-shadow: var(--liquid-shadow-sm) !important;
+}
+.cancel-form:hover,
+.btn-secondary:hover,
+.k-button-solid-base:hover {
+    background: var(--zen-50) !important;
+    border-color: #c9e038 !important;
+    color: var(--zen-700) !important;
+}
+
+/* 9. GRID ROW ACTION BUTTONS */
+.edit-btn,
+.edit-button,
+.k-grid-edit-command,
+.btn-primary.edit-btn,
+.btn-primary.edit-button {
+    background: var(--zen-100) !important;
+    color: var(--zen-600) !important;
+    border-color: #cde63a !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+}
+.edit-btn:hover,
+.edit-button:hover,
+.k-grid-edit-command:hover,
+.btn-primary.edit-btn:hover,
+.btn-primary.edit-button:hover {
+    background: var(--zen-gradient) !important;
+    color: #141414 !important;
+    box-shadow: var(--zen-glow) !important;
+}
+.delete-btn,
+.remove-button,
+.download-btn,
+.preview-button,
+.run-btn,
+.change-password,
+.child-button,
+.removechild-button,
+.excel-button,
+.extract-button { border-radius: 50% !important; }
+
+/* 10. INPUTS, SEARCH, CHECKBOX, RADIO */
+.k-input.k-textbox,
+.k-input.k-textarea,
+.k-input.k-numerictextbox,
+.k-picker,
+.form-control,
+.form-control1,
+.form-select {
+    background: var(--zen-field) !important;
+    border: 1px solid var(--zen-line) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+.k-input.k-textbox:focus-within,
+.k-input.k-textarea:focus-within,
+.k-input.k-numerictextbox:focus-within,
+.k-picker:focus-within,
+.form-control:focus,
+.form-control1:focus,
+.form-select:focus {
+    background: #fff !important;
+    border-color: var(--zen-500) !important;
+    box-shadow: var(--zen-ring) !important;
+}
+/* Keep Kendo validation visible */
+.k-invalid,
+.k-input.k-invalid,
+.k-picker.k-invalid,
+.form-control.is-invalid { border-color: var(--liquid-danger) !important; }
+
+.k-grid-toolbar .k-searchbox,
+.k-grid-toolbar .k-textbox {
+    border: 1px solid var(--zen-line) !important;
+    border-radius: 999px !important;
+    box-shadow: var(--zen-card-shadow) !important;
+}
+.k-grid-toolbar .k-searchbox:focus-within,
+.k-grid-toolbar .k-textbox:focus-within { border-color: var(--zen-500) !important; box-shadow: var(--zen-ring) !important; }
+.k-searchbox .k-icon,
+.k-searchbox .k-svg-icon { color: var(--zen-600) !important; }
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] { accent-color: var(--zen-600); }
+.k-checkbox:checked,
+.k-checkbox.k-checked,
+.k-radio:checked,
+.k-radio.k-checked { background-color: var(--zen-600) !important; border-color: var(--zen-600) !important; }
+.k-switch-on .k-switch-track { background: var(--zen-gradient) !important; border-color: transparent !important; }
+
+/* 11. DROPDOWNS, MULTISELECT, POPUPS */
+.k-popup:not(.k-tooltip),
+.k-animation-container .k-list-container {
+    border-radius: 12px !important;
+    box-shadow: var(--liquid-shadow-lg) !important;
+}
+.k-popup .k-list-item:hover,
+.k-popup .k-list-item.k-state-hover { background: var(--zen-50) !important; color: var(--zen-700) !important; }
+.k-popup .k-list-item.k-selected,
+.k-popup .k-list-item.k-state-selected { background: var(--zen-gradient) !important; color: #141414 !important; }
+.k-chip-solid-base,
+.k-multiselect .k-chip { background: var(--zen-100) !important; color: var(--zen-700) !important; border-color: #cde63a !important; }
+
+/* 12. CALENDAR / SCHEDULE (lime for selected day) */
+.k-calendar { border-radius: 14px !important; border-color: var(--zen-line) !important; }
+.k-calendar .k-calendar-td.k-selected .k-calendar-cell-inner,
+.k-calendar .k-calendar-td.k-selected .k-link,
+.k-calendar td.k-state-selected .k-link {
+    background: var(--zen-gradient) !important;
+    color: #141414 !important;
+    border-radius: 10px !important;
+    box-shadow: var(--zen-glow) !important;
+}
+.k-calendar .k-calendar-td.k-today:not(.k-selected) .k-link { color: var(--zen-600) !important; font-weight: 700 !important; }
+.k-calendar .k-calendar-nav-today { color: var(--zen-600) !important; }
+
+/* 13. PROGRESS, SLIDER, RATING, LOADER */
+.k-progressbar,
+.progress { background: var(--zen-100) !important; border-radius: 999px !important; }
+.k-progressbar .k-selected,
+.k-progressbar .k-progressbar-value,
+.progress-bar { background: var(--zen-gradient) !important; border-color: transparent !important; border-radius: 999px !important; }
+.k-slider-selection { background: var(--zen-600) !important; }
+.k-slider .k-draghandle { background: var(--zen-600) !important; border-color: #fff !important; }
+.k-rating-item.k-selected { color: var(--zen-500) !important; }
+.k-loading-image,
+.k-loader { color: var(--zen-600) !important; }
+
+/* 14. GRID AND PAGER */
+.k-grid-toolbar,
+.k-toolbar { background: #fff !important; border-bottom-color: var(--zen-line) !important; }
+.k-grid-header,
+.k-grid-header th.k-header,
+.tile-box .k-grid-header { background: var(--zen-50) !important; border-color: var(--zen-line) !important; }
+.k-grid-header th.k-header,
+.k-grid-header th.k-header .k-link { color: var(--zen-700) !important; }
+.k-grid-table td { border-color: #eeeeea !important; }
+.k-grid-table tr.k-alt { background: #fcfcfb !important; }
+.k-grid-table tr:hover { background: var(--zen-50) !important; }
+.k-grid-table tr.k-selected > td { background: var(--zen-100) !important; }
+
+.k-pager { background: #fff !important; border-top-color: var(--zen-line) !important; }
+.k-pager .k-pager-numbers .k-link,
+.k-pager .k-pager-nav { border-radius: 50% !important; }
+.k-pager .k-pager-numbers .k-link:hover,
+.k-pager .k-pager-nav:hover:not(.k-disabled) { background: var(--zen-100) !important; color: var(--zen-700) !important; }
+.k-pager .k-pager-numbers .k-selected,
+.k-pager .k-pager-numbers .k-link.k-selected,
+.k-pager-numbers .k-selected,
+.k-pager .k-selected {
+    background: var(--zen-gradient) !important;
+    border-color: transparent !important;
+    color: #141414 !important;
+    border-radius: 50% !important;
+    box-shadow: var(--zen-glow) !important;
+}
+
+/* 15. DASHBOARD TILES, KPI, LINKS */
+.k-tilelayout-item:hover { border-color: #cde63a !important; box-shadow: var(--liquid-shadow-lg) !important; }
+.k-tilelayout-item-header { background: #fff !important; border-bottom-color: var(--zen-line) !important; }
+
+.kpi-box .query-text,
+.notification-box .query-text { color: var(--zen-700) !important; background: var(--zen-50) !important; border-color: var(--zen-100) !important; }
+.kpi-box:hover .query-text,
+.notification-box:hover .query-text { background: var(--zen-100) !important; }
+.notification-box .count-value { color: var(--zen-pink) !important; }
+.kpi-links { border-top-color: var(--zen-line) !important; }
+
+.kpi-report-anchor,
+.kpi-form-anchor { color: var(--zen-600) !important; background: var(--zen-50) !important; border-color: var(--zen-100) !important; }
+.kpi-report-anchor:hover,
+.kpi-form-anchor:hover { background: var(--zen-100) !important; color: var(--zen-700) !important; }
+.kpi-sub-link,
+.permission-link { color: var(--zen-600) !important; }
+.kpi-sub-link:hover,
+.permission-link:hover { color: var(--zen-700) !important; }
+
+/* 16. TABSTRIP */
+.k-tabstrip-items-wrapper { border-color: transparent !important; box-shadow: var(--zen-card-shadow) !important; }
+.k-tabstrip-items .k-item:hover:not(.k-active) { background: var(--zen-50) !important; color: var(--zen-700) !important; }
+.k-tabstrip-items .k-item.k-active,
+.k-tabstrip-items .k-item.k-active .k-link { color: #141414 !important; }
+
+/* 17. WINDOWS, DIALOGS, DELETE CONFIRMATION */
+.k-overlay { background: rgba(20, 20, 20, 0.38) !important; }
+.k-window,
+.k-window:has(#deleteConfirmationPopup),
+.k-dialog { border-radius: 18px !important; border-color: var(--zen-line) !important; box-shadow: var(--liquid-shadow-modal) !important; }
+.k-window-titlebar,
+.k-dialog-titlebar,
+.k-window:has(#deleteConfirmationPopup) .k-window-titlebar {
+    background: #fff !important;
+    border-bottom-color: var(--zen-line) !important;
+    border-top-left-radius: 18px !important;
+    border-top-right-radius: 18px !important;
+}
+.k-window-title,
+.k-dialog-title,
+.k-window:has(#deleteConfirmationPopup) .k-window-title { color: var(--zen-700) !important; }
+.k-window-actions .k-window-action:hover,
+.k-window-titlebar-action:hover,
+.k-window-titlebar-actions button:hover,
+.k-dialog-titlebar-actions button:hover,
+.k-window-actions .k-link:hover { background: var(--zen-100) !important; color: var(--zen-700) !important; }
+
+/* 18. TOOLTIP */
+.k-tooltip,
+.k-widget.k-tooltip,
+div.k-tooltip.k-popup { background: #141414 !important; border-color: transparent !important; box-shadow: var(--zen-glow) !important; }
+.k-tooltip .k-callout,
+div.k-tooltip.k-popup .k-callout { color: #141414 !important; }
+.k-tooltip .k-callout-n, div.k-tooltip.k-popup .k-callout-n { border-bottom-color: #141414 !important; }
+.k-tooltip .k-callout-s, div.k-tooltip.k-popup .k-callout-s { border-top-color: #141414 !important; }
+.k-tooltip .k-callout-w, div.k-tooltip.k-popup .k-callout-w { border-right-color: #141414 !important; }
+.k-tooltip .k-callout-e, div.k-tooltip.k-popup .k-callout-e { border-left-color: #141414 !important; }
+
+/* 19. TOASTS AND SAVE INDICATOR (status colors kept) */
+.k-notification-group .k-notification,
+.k-notification,
+.error-message-item { border-radius: 14px !important; }
+.k-notification-info { border-left-color: var(--zen-500) !important; }
+.k-notification-info .k-icon,
+.k-notification-info .toast-icon-badge { background: var(--zen-100) !important; color: var(--zen-600) !important; border-color: #cde63a !important; box-shadow: none !important; }
+.k-notification-info .toast-title { color: var(--zen-700) !important; }
+.save-indicator { box-shadow: var(--liquid-shadow-lg); }
+
+/* 20. KEYBOARD FOCUS */
+.btn:focus-visible,
+.k-button:focus-visible,
+.popover-action-item:focus-visible,
+#panelBar .k-link:focus-visible { outline: 2px solid var(--zen-500) !important; outline-offset: 2px !important; }
+
+/* 21. LIME LOOK: type, flat surfaces, black accents */
+
+/* Headings and titles */
+h1, h2, h3, h4, h5, h6,
+.k-window-title, .k-dialog-title,
+.k-tilelayout-item-header,
+.user-popover-name,
+.brand-fallback-badge span,
+.kpi-box .count-value,
+.notification-box .count-value { font-family: var(--zen-heading-font) !important; }
+
+/* Small mono text. Body, grid and input text keep your selected font */
+.sidebar-header-kicker, .action-sublabel, .user-popover-role,
+.breadcrumb a, .k-breadcrumb-link,
+.btn-primary, .btn-secondary, .cancel-form, #textButton, .redirectbtn,
+.k-button-solid-primary, .k-button-solid-base,
+.kpi-box .query-text, .notification-box .query-text,
+.kpi-report-anchor, .kpi-form-anchor { font-family: var(--zen-mono-font) !important; }
+.btn-primary span, .btn-secondary span, .k-button-solid-primary .k-button-text,
+.k-button-solid-base .k-button-text, .kpi-link-label { font-family: inherit !important; }
+
+/* Flat navbar and sidebar */
+.navbar.fixed-top { box-shadow: none !important; border-bottom: 1px solid #e8e8e4 !important; }
+
+/* Rounded-rectangle buttons instead of pills */
+#textButton, .redirectbtn, .btn-primary:not(.edit-btn):not(.edit-button), #applyFilters,
+.k-button-solid-primary, .btn-search, button.search-btn,
+.cancel-form, .btn-secondary, .k-button-solid-base,
+.navbar a[onclick*="logoutUser"] { border-radius: 10px !important; }
+.cancel-form, .btn-secondary, .k-button-solid-base { border-color: #141414 !important; box-shadow: none !important; }
+
+/* Row actions: small rounded squares */
+.edit-btn, .edit-button, .k-grid-edit-command, .btn-primary.edit-btn, .btn-primary.edit-button,
+.delete-btn, .remove-button, .download-btn, .preview-button, .run-btn, .change-password,
+.child-button, .removechild-button, .excel-button, .extract-button { border-radius: 9px !important; }
+.edit-btn:hover, .edit-button:hover, .k-grid-edit-command:hover,
+.btn-primary.edit-btn:hover, .btn-primary.edit-button:hover { background: #dcf45a !important; color: #141414 !important; }
+.k-pager .k-pager-numbers .k-link, .k-pager .k-pager-nav,
+.k-pager .k-pager-numbers .k-selected, .k-pager .k-selected { border-radius: 9px !important; }
+
+/* Active menu item and tabs: solid lime */
+#panelBar > .active-menu-item > .k-link,
+#panelBar > .k-panelbar-item.active-menu-item > .k-link,
+#panelBar > .k-panelbar-item.k-selected > .k-link,
+#panelBar .k-panelbar-group .active-menu-item > .k-link,
+#panelBar .k-panelbar-group .k-link.active-menu-item,
+#panelBar .k-panelbar-group .k-link.k-selected,
+#sidebarPanelBar .k-state-active > .k-link { background: #dcf45a !important; }
+.k-tabstrip-items .k-item.k-active { background: #dcf45a !important; box-shadow: none !important; }
+.k-tabstrip-items .k-item.k-active,
+.k-tabstrip-items .k-item.k-active .k-link { color: #141414 !important; }
+
+/* Section header chip, like the outlined tags in the reference */
+.sidebar-header-kicker { color: #141414 !important; }
+.kpi-box .query-text, .notification-box .query-text {
+    background: transparent !important;
+    border: 1px solid #141414 !important;
+    border-radius: 8px !important;
+    color: #141414 !important;
+}
+
+/* Highlight tile: notification tiles become the lime feature card */
+.k-tilelayout-item:has(.notification-box) { background: #dcf45a !important; }
+.k-tilelayout-item:has(.notification-box) .k-tilelayout-item-header { background: transparent !important; border-bottom-color: rgba(20,20,20,0.12) !important; }
+
+/* Expanders: FAQ-style rows */
+.k-expander { background: #fff !important; border-color: #e8e8e4 !important; }
+.k-expander.k-expanded { background: #fafaf8 !important; }
+.k-expander-title { font-family: var(--zen-heading-font) !important; color: #141414 !important; }
+.k-expander-indicator { background: #dcf45a; border-radius: 6px; padding: 3px; color: #141414; }
+
+/* Black progress, controls and switch */
+.k-progressbar .k-selected, .k-progressbar .k-progressbar-value, .progress-bar,
+.k-switch-on .k-switch-track { background: #141414 !important; }
+.k-tooltip, .k-widget.k-tooltip, div.k-tooltip.k-popup { box-shadow: none !important; }
+
+/* Shape overrides at matching specificity */
+button.btn-primary, button.search-btn, .form-submit .btn-primary, .k-pager .k-pager-numbers .k-link.k-selected, .k-pager-numbers .k-selected { border-radius: 10px !important; }

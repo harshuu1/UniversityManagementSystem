@@ -1,0 +1,412 @@
+/* ==========================================================================
+   iOS / APPLE-INSPIRED MOTION & PERFORMANCE SYSTEM (Generated Applications)
+   Centralized motion tokens, GPU-only transitions, directional navigation,
+   bottom-sheet overlays, dashboard stagger, and skeleton loaders.
+   ========================================================================== */
+
+:root {
+    --ios-dur-press: 140ms;
+    --ios-dur-feedback: 160ms;
+    --ios-dur-dropdown: 200ms;
+    --ios-dur-tab: 220ms;
+    --ios-dur-modal: 260ms;
+    --ios-dur-expand: 280ms;
+    --ios-dur-page: 240ms;
+
+    --ios-ease-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
+    --ios-ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+    --ios-ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --ios-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. Zero-Flicker Sidebar Pre-Render Hydration
+   -------------------------------------------------------------------------- */
+html.sidebar-collapsed .sidebar {
+    width: var(--sidebar-collapsed-width, 72px) !important;
+    min-width: var(--sidebar-collapsed-width, 72px) !important;
+    max-width: var(--sidebar-collapsed-width, 72px) !important;
+}
+
+html.sidebar-collapsed .main-content,
+html.sidebar-collapsed .dashboard-content {
+    margin-left: calc(var(--sidebar-collapsed-width, 72px) + 28px) !important;
+    width: calc(100% - var(--sidebar-collapsed-width, 72px) - 44px) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Layout & Scroll Containment
+   -------------------------------------------------------------------------- */
+.dashboard-content {
+    contain: layout style;
+}
+
+.k-grid-content,
+.k-treelist .k-grid-content,
+.table-responsive {
+    contain: layout style;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --------------------------------------------------------------------------
+   3. Directional iOS Screen Transitions (Non-Blocking)
+   -------------------------------------------------------------------------- */
+html[data-nav-dir="forward"] .dashboard-content > *:not(.modal):not(.k-window) {
+    animation: iosPushForward var(--ios-dur-page) var(--ios-ease-decelerate) both;
+}
+
+html[data-nav-dir="back"] .dashboard-content > *:not(.modal):not(.k-window) {
+    animation: iosPushBack var(--ios-dur-page) var(--ios-ease-decelerate) both;
+}
+
+html[data-nav-dir="tab"] .dashboard-content > *:not(.modal):not(.k-window),
+.dashboard-content > *:not(.modal):not(.k-window) {
+    animation: iosSettleIn 200ms var(--ios-ease-decelerate) both;
+}
+
+@keyframes iosPushForward {
+    from {
+        opacity: 0.01;
+        transform: translate3d(14px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes iosPushBack {
+    from {
+        opacity: 0.01;
+        transform: translate3d(-12px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes iosSettleIn {
+    from {
+        opacity: 0.88;
+        transform: translate3d(0, 6px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. Shared Interactive Controls — Tactile iOS Feedback
+   -------------------------------------------------------------------------- */
+.btn,
+button,
+.k-button,
+.nav-link,
+.popover-action-item,
+.page-link {
+    transition:
+        transform var(--ios-dur-press) var(--ios-ease-spring),
+        background-color var(--ios-dur-feedback) var(--ios-ease-standard),
+        border-color var(--ios-dur-feedback) var(--ios-ease-standard),
+        color var(--ios-dur-press) var(--ios-ease-standard),
+        opacity var(--ios-dur-feedback) var(--ios-ease-standard) !important;
+}
+
+.btn:active:not(:disabled):not(.disabled),
+.k-button:active:not(:disabled):not(.k-disabled),
+.popover-action-item:active {
+    transform: scale(0.97) !important;
+}
+
+/* Form Inputs, Selects & Kendo Editors — Instant typing, smooth focus ring */
+.form-control,
+.form-select,
+textarea,
+.k-input,
+.k-textbox,
+.k-picker,
+.k-dropdownlist,
+.k-combobox,
+.k-multiselect,
+.k-multicolumncombobox,
+.k-dropdowntree,
+.k-numerictextbox,
+.k-datepicker,
+.k-datetimepicker,
+.k-daterangepicker,
+.k-timepicker {
+    transition:
+        border-color var(--ios-dur-feedback) var(--ios-ease-standard),
+        box-shadow var(--ios-dur-feedback) var(--ios-ease-standard),
+        background-color var(--ios-dur-feedback) var(--ios-ease-standard) !important;
+}
+
+/* Switches, Checkboxes & Radios */
+.form-check-input,
+.k-checkbox,
+.k-radio,
+.k-switch,
+.k-switch-track {
+    transition:
+        background-color var(--ios-dur-feedback) var(--ios-ease-standard),
+        border-color var(--ios-dur-feedback) var(--ios-ease-standard) !important;
+}
+
+.k-switch-thumb {
+    transition: transform var(--ios-dur-tab) var(--ios-ease-spring) !important;
+}
+
+.form-check-input:checked,
+.k-checkbox:checked {
+    animation: iosCheckPop 180ms var(--ios-ease-spring);
+}
+
+@keyframes iosCheckPop {
+    0% { transform: scale(0.86); }
+    100% { transform: scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   5. Dashboard Cards, TileLayout & Staggered Reveal
+   -------------------------------------------------------------------------- */
+.card,
+.kpi-box,
+.tile-box {
+    transition:
+        transform var(--ios-dur-feedback) var(--ios-ease-decelerate),
+        box-shadow var(--ios-dur-tab) var(--ios-ease-standard),
+        border-color var(--ios-dur-feedback) var(--ios-ease-standard) !important;
+}
+
+/* Avoid transform transitions/fill-mode on TileLayout items so drag & edge-resize coordinates stay exact */
+.k-tilelayout-item {
+    transition:
+        box-shadow var(--ios-dur-tab) var(--ios-ease-standard),
+        border-color var(--ios-dur-feedback) var(--ios-ease-standard) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Data Grids & Tables — Zero-Lag 60/120fps Hover & Selection
+   -------------------------------------------------------------------------- */
+.k-grid tbody tr,
+.k-treelist tbody tr,
+.table tbody tr {
+    transition: background-color 110ms var(--ios-ease-standard) !important;
+}
+
+.k-grid td,
+.k-grid th,
+.table td,
+.table th {
+    transition: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Tabs & Accordions
+   -------------------------------------------------------------------------- */
+.k-tabstrip-items .k-item,
+.nav-tabs .nav-link,
+.nav-pills .nav-link {
+    transition:
+        background-color var(--ios-dur-tab) var(--ios-ease-standard),
+        color var(--ios-dur-tab) var(--ios-ease-standard),
+        border-color var(--ios-dur-tab) var(--ios-ease-standard) !important;
+}
+
+.k-tabstrip-content.k-state-active,
+.tab-pane.active.show {
+    animation: iosTabContentIn var(--ios-dur-tab) var(--ios-ease-decelerate) both;
+}
+
+@keyframes iosTabContentIn {
+    from {
+        opacity: 0.5;
+        transform: translate3d(0, 4px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   8. Modals, Dialogs, Popovers, Dropdowns & Mobile Bottom Sheets
+   -------------------------------------------------------------------------- */
+.modal.fade .modal-dialog {
+    transition: transform var(--ios-dur-modal) var(--ios-ease-decelerate), opacity var(--ios-dur-dropdown) var(--ios-ease-standard) !important;
+    transform: translate3d(0, 8px, 0) scale(0.96) !important;
+}
+
+.modal.show .modal-dialog {
+    transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+.dropdown-menu.show,
+.k-animation-container > .k-popup,
+.k-context-menu {
+    animation: iosOverlayIn var(--ios-dur-dropdown) var(--ios-ease-spring) both;
+}
+
+.k-window,
+.k-dialog {
+    animation: iosModalIn var(--ios-dur-modal) var(--ios-ease-decelerate) both;
+}
+
+.liquid-user-popover.open,
+.liquid-user-popover.is-open {
+    display: block !important;
+    animation: iosOverlayIn var(--ios-dur-dropdown) var(--ios-ease-spring) both;
+}
+
+@keyframes iosOverlayIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -4px, 0) scale(0.975);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes iosModalIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@media (max-width: 767px) {
+    .modal.fade .modal-dialog {
+        margin: 0 !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        max-width: 100% !important;
+        transform: translate3d(0, 100%, 0) !important;
+    }
+    .modal.show .modal-dialog {
+        transform: translate3d(0, 0, 0) !important;
+    }
+    .modal-content,
+    .k-window,
+    .k-dialog {
+        border-radius: 20px 20px 0 0 !important;
+    }
+    .k-window,
+    .k-dialog {
+        top: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        animation: iosBottomSheetIn var(--ios-dur-modal) var(--ios-ease-decelerate) both !important;
+    }
+    #liquidUserPopover.open,
+    #liquidUserPopover.is-open {
+        position: fixed !important;
+        top: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 20px 20px 0 0 !important;
+        animation: iosBottomSheetIn var(--ios-dur-modal) var(--ios-ease-decelerate) both !important;
+    }
+}
+
+@keyframes iosBottomSheetIn {
+    from {
+        opacity: 0.4;
+        transform: translate3d(0, 100%, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   9. Skeleton Loaders (GPU-Only Shimmer)
+   -------------------------------------------------------------------------- */
+.apple-skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 8px 0;
+}
+
+.apple-skeleton-card {
+    background: var(--liquid-card-bg, rgba(255, 255, 255, 0.8));
+    border: 1px solid var(--liquid-glass-border, rgba(226, 232, 240, 0.8));
+    border-radius: var(--liquid-card-radius, 16px);
+    padding: 20px;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.apple-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: rgba(148, 163, 184, 0.16);
+    border-radius: 8px;
+}
+
+.apple-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    animation: appleShimmer 1.25s infinite linear;
+}
+
+.apple-skeleton-title { height: 18px; width: 55%; }
+.apple-skeleton-line { height: 12px; width: 85%; }
+.apple-skeleton-block { flex: 1; width: 100%; border-radius: 10px; }
+
+@keyframes appleShimmer {
+    100% { transform: translateX(100%); }
+}
+
+/* --------------------------------------------------------------------------
+   10. Accessibility: Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   11. Live UI Settings Theme Propagation (Global Colors, Glass & Accent)
+   -------------------------------------------------------------------------- */
+.text-primary { color: var(--liquid-primary, #007aff) !important; }
+.bg-primary { background-color: var(--liquid-primary, #007aff) !important; }
+.btn-primary, .k-button-solid-primary {
+    background-color: var(--liquid-primary, #007aff) !important;
+    border-color: var(--liquid-primary, #007aff) !important;
+}
+.card {
+    background: var(--liquid-card-bg, rgba(255, 255, 255, 0.80)) !important;
+    backdrop-filter: var(--liquid-glass-blur, blur(20px) saturate(190%)) !important;
+    -webkit-backdrop-filter: var(--liquid-glass-blur, blur(20px) saturate(190%)) !important;
+    border: 1px solid var(--liquid-glass-border, rgba(255, 255, 255, 0.65)) !important;
+}
+h1, h2, h3, h4, h5, h6, .card-title, .form-label {
+    color: var(--liquid-text-primary, #0f172a) !important;
+}

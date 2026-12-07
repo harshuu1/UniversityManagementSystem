@@ -1,0 +1,108 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>1591</NoWarn>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="16.1.1" />
+		<PackageReference Include="ClosedXML" Version="0.105.0" />
+		<PackageReference Include="ComponentSpace.Saml2" Version="6.0.0" />
+		<PackageReference Include="EPPlus" Version="8.1.0" />
+		<PackageReference Include="ExcelDataReader" Version="3.8.0" />
+		<PackageReference Include="FluentAssertions" Version="8.5.0" />
+		<PackageReference Include="MediatR" Version="13.0.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.2" />
+		<PackageReference Include="Microsoft.AspNetCore.Hosting.Abstractions" Version="2.3.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.14" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.0" />
+		<PackageReference Include="Serilog" Version="4.3.0" />
+		<PackageReference Include="SSH.NET" Version="2025.1.0" />
+		<PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+		<PackageReference Include="Serilog.Enrichers.Thread" Version="4.0.0" />
+		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+		<PackageReference Include="System.Drawing.Common" Version="9.0.8" />
+
+		<!--<PackageReference Include="Telerik.Licensing" Version="1.6.9" />
+		<PackageReference Include="Telerik.Reporting" Version="19.1.25.716" />
+		<PackageReference Include="Telerik.Reporting.OpenXmlRendering" Version="19.1.25.716" />
+		<PackageReference Include="Telerik.Reporting.Services.AspNetCore" Version="19.1.25.716" />
+		<PackageReference Include="Telerik.WebReportDesigner.Services" Version="19.1.25.716" />-->
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Event\" />
+		<Folder Include="Logs\" />
+	</ItemGroup>
+
+	<Target Name="CopyEmailTemplates" AfterTargets="Publish">
+		<ItemGroup>
+			<EmailTemplateFiles Include="EmailTemplates\**\*.*" />
+		</ItemGroup>
+
+		<Copy
+		  SourceFiles="@(EmailTemplateFiles)"
+		  DestinationFolder="$(PublishDir)EmailTemplates\%(RecursiveDir)"
+		  SkipUnchangedFiles="true" />
+	</Target>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Application\ApplicationDI\ApplicationDI.csproj" />
+		<ProjectReference Include="..\..\Application\Application\Application.csproj" />
+		<ProjectReference Include="..\..\Application\DTOs\DTOs.csproj" />
+		<ProjectReference Include="..\..\ClientTools\SerilogConfig\SerilogConfig.csproj" />
+		<ProjectReference Include="..\..\Domain\Entities\Entities.csproj" />
+		<ProjectReference Include="..\..\Domain\Interfaces\Interfaces.csproj" />
+		<ProjectReference Include="..\..\Infrastructure\BusinessRule\BusinessRule.csproj" />
+		<ProjectReference Include="..\..\Infrastructure\InfrastructureDI\InfrastructureDI.csproj" />
+		<ProjectReference Include="..\..\Infrastructure\Repositories\Repositories.csproj" />
+		<ProjectReference Include="..\..\Infrastructure\Services\Services.csproj" />
+	</ItemGroup>
+
+	<!--<ItemGroup>
+		<Reference Include="Telerik.Documents.Core">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Core.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Documents.Spreadsheet">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Spreadsheet.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Documents.Spreadsheet.FormatProviders.OpenXml">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Spreadsheet.FormatProviders.OpenXml.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Documents.Spreadsheet.FormatProviders.Xls">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Spreadsheet.FormatProviders.Xls.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Documents.SpreadsheetStreaming">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.SpreadsheetStreaming.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Licensing.Runtime">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Licensing.Runtime.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting">
+			<HintPath>wwwroot\Packages\Telerik.Reporting.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting.Cache.Database">
+			<HintPath>wwwroot\Packages\Telerik.Reporting.Cache.Database.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting.Data.Schema">
+			<HintPath>wwwroot\Packages\Telerik.Reporting.Data.Schema.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting.OpenXmlRendering">
+			<HintPath>wwwroot\Packages\Telerik.Reporting.OpenXmlRendering.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting.Services.AspNetCore">
+			<HintPath>wwwroot\Packages\Telerik.Reporting.Services.AspNetCore.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting.XpsRendering">
+			<HintPath>wwwroot\Packages\Telerik.Reporting.XpsRendering.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.WebReportDesigner.Services">
+			<HintPath>wwwroot\Packages\Telerik.WebReportDesigner.Services.dll</HintPath>
+		</Reference>
+	</ItemGroup>-->
+</Project>

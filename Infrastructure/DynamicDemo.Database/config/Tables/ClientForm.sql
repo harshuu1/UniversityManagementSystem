@@ -1,0 +1,27 @@
+﻿CREATE TABLE [config].[ClientForm] (
+    [ID]                INT            NOT NULL,
+    [Name]              NVARCHAR (255) NOT NULL,
+    [TableId]           INT            NULL,
+    [ClientId]          INT            NULL,
+    [ProjectId]         INT            NULL,
+    [CreatedBy]         NVARCHAR (100) NULL,
+    [CreatedDate]       DATETIME       CONSTRAINT [DF_dbo_ClientForm_CreatedDate] DEFAULT (getutcdate()) NULL,
+    [ModifiedBy]        NVARCHAR (100) NULL,
+    [ModifiedDate]      DATETIME       NULL,
+    [DetailTableId]     INT            NULL,
+    [ParentId]          INT            NULL,
+    [ListProfileId]     INT            NULL,
+    [CardViewProfileId] INT            NULL,
+    [SaveReuse]         BIT            NULL,
+    [IsDocumentEnabled] BIT            NULL,
+    [SaveContinue]      BIT            NULL,
+    [IsAddToList]       BIT            NULL,
+    [IsBarcodePrinting] BIT            NULL,
+    [Delimiter]         CHAR (1)       NULL,
+    [DisplayName]       VARCHAR (128)  NULL,
+    [ListLabel]         NVARCHAR (255) NULL,
+    [CardviewLabel]     NVARCHAR (255) NULL,
+    [SearchProfileId]   INT            NULL,
+    PRIMARY KEY CLUSTERED ([ID] ASC)
+);
+

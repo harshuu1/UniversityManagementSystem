@@ -1,0 +1,9 @@
+{
+  "apiBaseUrl": "https://localhost:7292",
+  "projectName": "UniversityManagementSystem",
+  "projectLogo": "istockphoto-1475335566-612x612.png",
+  "alignmentType": 1,
+  "twoFactorType": 2,
+  "isMultilingual": false,
+  "databaseName": "UNIVERSITYMANAGEMENTSYSTEM_HARSHAWARDHANJADHAV"
+}

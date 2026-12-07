@@ -1,0 +1,25 @@
+﻿CREATE TABLE [admin].[TileLayout] (
+    [Id]                   INT      IDENTITY (1, 1) NOT NULL,
+    [DashboardProfileId]   INT      NULL,
+    [ChartConfigurationId] INT      NULL,
+    [Row]                  INT      NULL,
+    [Col]                  INT      NULL,
+    [RowSpan]              INT      NULL,
+    [ColSpan]              INT      NULL,
+    [DisplayOrder]         INT      NULL,
+    [UserId]               INT      NULL,
+    [NotificationId]       INT      NULL,
+    [KpiId]                INT      NULL,
+    [IsNotificationGrid]   BIT      NULL,
+    [IsKpiGrid]            BIT      NULL,
+    [RoleId]               INT      NULL,
+    [OriginalTileId]       INT      NULL,
+    [LinkId]               INT      NULL,
+    [CreatedBy]            INT      NULL,
+    [CreatedDate]          DATETIME CONSTRAINT [DF_dbo_TileLayout_CreatedDate] DEFAULT (getutcdate()) NULL,
+    [ModifiedBy]           INT      NULL,
+    [ModifiedDate]         DATETIME NULL,
+    CONSTRAINT [PK__TileLayo__3214EC0782B639BD] PRIMARY KEY CLUSTERED ([Id] ASC),
+    CONSTRAINT [FK_TileLayout_OriginalTile] FOREIGN KEY ([OriginalTileId]) REFERENCES [admin].[TileLayout] ([Id])
+);
+

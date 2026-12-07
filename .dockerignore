@@ -1,0 +1,13 @@
+.git
+.vs
+**/bin
+**/obj
+**/Logs
+**/Uploads
+**/node_modules
+**/dist
+Presentation/ClientAdmin.ReactUI
+**/*.user
+**/*.suo
+**/*.dbmdl
+**/*.jfm

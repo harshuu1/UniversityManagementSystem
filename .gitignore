@@ -1,0 +1,32 @@
+# Visual Studio / .NET build artifacts
+.vs/
+*.user
+*.suo
+*.dbmdl
+*.jfm
+**/[Bb]in/
+**/[Oo]bj/
+**/[Dd]ebug/
+**/[Rr]elease/
+TestResults/
+
+# Logs & runtime storage
+Logs/
+**/Logs/
+Uploads/
+**/Uploads/
+wwwroot/Reports/
+
+# Secrets & local overrides
+Presentation/ClientAdmin.Api/appsettings.Development.json
+Presentation/ClientAdmin.ReactUI/.env
+Presentation/ClientAdmin.ReactUI/.env.local
+
+# React / Node
+**/node_modules/
+Presentation/ClientAdmin.ReactUI/dist/
+
+# Local scratch/debug files
+debug_*.txt
+temp_check.js
+query

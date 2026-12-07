@@ -1,0 +1,1218 @@
+/* ==========================================================================
+   OLDSOUL THEME  —  override for "Liquid Design Theme — BaseProject"
+   Reference: OldSoul Construction (monochrome editorial look: warm greige
+   paper canvas, near-black ink, huge heavy uppercase headings, tiny
+   tracked-out labels, hairline rules, pill CTAs, subtle film grain)
+
+   HOW TO USE
+   Load AFTER your original liquid theme css (and after Kendo theme css):
+       <link rel="stylesheet" href="liquid-theme.css">
+       <link rel="stylesheet" href="liquid-oldsoul-theme.css">
+
+   RULES FOLLOWED
+   - Only colours, borders, shadows, radii, backdrops, weights and text case
+     change. No display / position / width / height / flex / grid / z-index
+     changes on existing elements, so layouts, Kendo widgets and JS hooks
+     keep working exactly as before.
+   - Every selector group from the original file is covered.
+   - Use this file INSTEAD of the other theme files, not together with them.
+   ========================================================================== */
+
+:root {
+    /* ---- Screenshot palette (strictly monochrome) ---- */
+    --ink: #141414;
+    --ink-soft: #3d3d39;
+    --muted: #7b7a72;
+    --on-ink: #f1f0e9;           /* text on dark surfaces */
+
+    --paper: #dedcd3;            /* page canvas (greige) */
+    --card: #efeee7;             /* raised surfaces */
+    --card-hi: #f7f6f0;          /* inputs / popups */
+    --stone: #cfcdc2;            /* headers, chips */
+    --stone-deep: #bdbbaf;
+    --line: rgba(20, 20, 20, 0.16);
+    --line-strong: rgba(20, 20, 20, 0.55);
+
+    /* muted status tones so the page stays monochrome */
+    --ok: #3f6b4f;
+    --ok-bg: #d5dfd0;
+    --warn: #8a6a1f;
+    --warn-bg: #e6dcc0;
+    --bad: #8b2e2a;
+    --bad-bg: #e6d0cc;
+
+    /* ---- Flat, hairline depth ---- */
+    --flat-sm: 0 1px 0 rgba(20, 20, 20, 0.08);
+    --flat-md: 0 10px 24px -14px rgba(20, 20, 20, 0.28);
+    --flat-lg: 0 24px 48px -20px rgba(20, 20, 20, 0.38);
+    --ring: 0 0 0 3px rgba(20, 20, 20, 0.14);
+
+    /* ---- Remap original liquid tokens ---- */
+    --liquid-bg-base: var(--paper);
+    --liquid-bg-mesh: var(--paper);
+
+    --liquid-glass-clarity: 100%;
+    --liquid-glass-surface: var(--card);
+    --liquid-glass-surface-elevated: var(--card-hi);
+    --liquid-glass-border: var(--line);
+    --liquid-glass-border-light: var(--line);
+    --liquid-glass-blur: none;
+    --liquid-sidebar-bg: var(--card);
+    --liquid-card-bg: var(--card);
+    --liquid-aura-opacity: 0.7;
+
+    --liquid-primary: var(--ink);
+    --liquid-primary-hover: #000000;
+    --liquid-primary-active: #000000;
+    --liquid-primary-gradient: linear-gradient(var(--ink), var(--ink));
+    --liquid-primary-glow: var(--flat-md);
+
+    --liquid-accent-cyan: var(--ink-soft);
+    --liquid-accent-gradient: linear-gradient(var(--ink-soft), var(--ink));
+
+    --liquid-text-primary: var(--ink);
+    --liquid-text-secondary: var(--ink-soft);
+    --liquid-text-muted: var(--muted);
+    --liquid-divider: var(--line);
+
+    --liquid-success: var(--ok);
+    --liquid-warning: var(--warn);
+    --liquid-danger: var(--bad);
+    --liquid-info: var(--ink-soft);
+
+    --liquid-shadow-sm: var(--flat-sm);
+    --liquid-shadow-md: var(--flat-md);
+    --liquid-shadow-lg: var(--flat-lg);
+    --liquid-shadow-modal: 0 32px 64px -22px rgba(20, 20, 20, 0.5);
+
+    --liquid-radius-sm: 4px;
+    --liquid-radius-md: 6px;
+    --liquid-radius-lg: 8px;
+    --liquid-radius-xl: 12px;
+    --liquid-radius-pill: 9999px;
+
+    --liquid-sidebar-text: var(--ink);
+
+    /* Aura orbs -> faint light/dark tonal clouds like the photo gradient */
+    --liquid-aura-1: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, transparent 70%);
+    --liquid-aura-2: radial-gradient(circle, rgba(20, 20, 20, 0.14) 0%, transparent 70%);
+    --liquid-aura-3: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   1. GLOBAL CANVAS, GRAIN & SCROLLBARS
+   ========================================================================== */
+
+body {
+    background:
+        linear-gradient(180deg, #e6e4db 0%, var(--paper) 55%, #d3d1c7 100%) !important;
+    background-attachment: fixed !important;
+    color: var(--ink) !important;
+}
+
+/* Film grain (non-interactive, sits behind all content) */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Big, heavy, tight editorial headings */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.04em !important;
+    line-height: 1.02 !important;
+}
+h1, h2 { text-transform: uppercase !important; }
+
+::-webkit-scrollbar-thumb {
+    background: var(--stone-deep);
+    border-radius: var(--liquid-radius-pill);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+
+/* ==========================================================================
+   2. MASTER NAVBAR
+   ========================================================================== */
+
+.navbar.fixed-top {
+    background: var(--card) !important;
+    border-bottom: 1px solid var(--line-strong) !important;
+    box-shadow: none !important;
+}
+
+.brand-fallback-badge {
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    color: var(--on-ink);
+    border-radius: var(--liquid-radius-sm);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+.brand-fallback-badge:hover { border-color: var(--ink); box-shadow: var(--flat-md); }
+.brand-fallback-badge i {
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: var(--on-ink);
+    color: var(--on-ink);
+}
+.brand-fallback-badge span {
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: var(--on-ink);
+    color: var(--on-ink);
+}
+
+/* Hamburger */
+#toggle-btn,
+.navbar .k-i-menu {
+    background: transparent !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: none !important;
+}
+#toggle-btn:hover,
+.navbar .k-i-menu:hover {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    box-shadow: none !important;
+}
+
+/* User chip */
+#spnUser {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    box-shadow: none !important;
+}
+#NavUserName {
+    color: var(--ink) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    font-size: 12px !important;
+}
+.navbar .nav-item:has(#spnUser) {
+    background: transparent !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: none !important;
+}
+.navbar .nav-item:has(#spnUser):hover {
+    background: var(--stone) !important;
+    border-color: var(--ink) !important;
+    box-shadow: none !important;
+}
+
+/* Logout */
+.navbar a[onclick*="logoutUser"] {
+    background: transparent !important;
+    color: var(--bad) !important;
+    border: 1px solid var(--bad) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    font-size: 11.5px !important;
+}
+.navbar a[onclick*="logoutUser"]:hover {
+    background: var(--bad) !important;
+    color: var(--on-ink) !important;
+    box-shadow: none !important;
+}
+
+/* Context menu */
+.k-context-menu,
+#Contextmenu.ulContextMenu {
+    background: var(--card-hi) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: var(--flat-lg) !important;
+}
+.k-context-menu .k-item,
+#Contextmenu.ulContextMenu li { color: var(--ink) !important; font-weight: 600 !important; }
+.k-context-menu .k-item:hover,
+#Contextmenu.ulContextMenu li:hover {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+}
+
+/* ==========================================================================
+   2.1 USER POPOVER
+   ========================================================================== */
+
+.user-profile-chip {
+    background: transparent !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: none !important;
+}
+.user-profile-chip:hover {
+    background: var(--stone) !important;
+    border-color: var(--ink) !important;
+    box-shadow: none !important;
+}
+.user-avatar-dot { background: var(--ink) !important; color: var(--on-ink) !important; }
+.user-chip-name {
+    color: var(--ink) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    font-size: 12px !important;
+}
+.user-chip-caret,
+.user-profile-chip:hover .user-chip-caret { color: var(--ink) !important; }
+
+.liquid-user-popover {
+    background: var(--card-hi) !important;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--flat-lg) !important;
+}
+.user-popover-avatar {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    box-shadow: none !important;
+}
+.user-popover-name { color: var(--ink) !important; font-weight: 800 !important; text-transform: uppercase !important; letter-spacing: -0.01em !important; }
+.user-popover-role { color: var(--muted) !important; text-transform: uppercase !important; letter-spacing: 0.06em !important; font-size: 10.5px !important; }
+.user-status-dot { background: var(--ok) !important; box-shadow: 0 0 0 2px var(--card-hi) !important; }
+
+.user-popover-close { background: var(--stone) !important; color: var(--ink) !important; }
+.user-popover-close:hover { background: var(--ink) !important; color: var(--on-ink) !important; }
+.user-popover-divider { background: var(--line) !important; }
+
+.popover-appearance-box {
+    background: var(--card) !important;
+    border: 1px solid var(--line) !important;
+}
+.ctrl-title { color: var(--ink) !important; font-weight: 800 !important; letter-spacing: 0.08em !important; }
+.ctrl-title i { color: var(--ink) !important; }
+.ctrl-badge { background: var(--ink) !important; color: var(--on-ink) !important; }
+
+.depth-presets-group { background: var(--stone) !important; }
+.depth-preset-btn { color: var(--ink-soft) !important; }
+.depth-preset-btn:hover { color: var(--ink) !important; }
+.depth-preset-btn.active {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    box-shadow: none !important;
+}
+.depth-slider-labels { color: var(--ink-soft) !important; }
+.liquid-depth-slider { background: var(--stone-deep) !important; }
+.liquid-depth-slider::-webkit-slider-thumb {
+    background: var(--ink) !important;
+    border: 2px solid var(--card-hi) !important;
+    box-shadow: 0 1px 3px rgba(20, 20, 20, 0.4) !important;
+}
+
+.font-chips-row .font-option-btn,
+.font-option-btn {
+    background: transparent !important;
+    border: 1px solid var(--line-strong) !important;
+    color: var(--ink) !important;
+}
+.font-chips-row .font-option-btn:hover,
+.font-option-btn:hover {
+    background: var(--stone) !important;
+    border-color: var(--ink) !important;
+    color: var(--ink) !important;
+}
+.font-chips-row .font-option-btn.active,
+.font-option-btn.active {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    border-color: var(--ink) !important;
+    box-shadow: none !important;
+}
+.font-option-btn.active .font-preview { color: var(--on-ink) !important; }
+
+.popover-action-item { color: var(--ink) !important; }
+.popover-action-item:hover { background: var(--stone) !important; color: var(--ink) !important; }
+.action-icon-password,
+.action-icon-settings { background: var(--stone) !important; color: var(--ink) !important; }
+.action-icon-logout { background: var(--bad-bg) !important; color: var(--bad) !important; }
+.action-label { color: var(--ink) !important; font-weight: 700 !important; }
+.action-sublabel { color: var(--muted) !important; }
+.action-arrow { color: var(--muted) !important; }
+.popover-action-item:hover .action-arrow { color: var(--ink) !important; }
+.popover-action-logout .action-label { color: var(--bad) !important; }
+.popover-action-logout:hover { background: var(--bad-bg) !important; }
+
+/* ==========================================================================
+   3. SIDEBAR / PANELBAR  (menu reads like the tiny uppercase nav links)
+   ========================================================================== */
+
+.sidebar {
+    background: var(--card) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: var(--flat-md) !important;
+}
+.sidebar-header-kicker {
+    color: var(--muted) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.18em !important;
+}
+
+/* Root links */
+#panelBar > .k-panelbar-item > .k-link,
+#sidebarPanelBar > .k-panelbar-item > .k-link {
+    color: var(--ink) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.02em !important;
+    border-radius: 6px !important;
+}
+#panelBar > .k-panelbar-item > .k-link:hover,
+#sidebarPanelBar > .k-panelbar-item > .k-link:hover {
+    background: var(--stone) !important;
+    color: var(--ink) !important;
+    border-color: var(--line) !important;
+    box-shadow: none !important;
+}
+#panelBar > .k-panelbar-item.k-expanded > .k-link,
+#panelBar > .k-panelbar-item[aria-expanded="true"] > .k-link,
+#sidebarPanelBar > .k-panelbar-item.k-expanded > .k-link,
+#sidebarPanelBar > .k-panelbar-item[aria-expanded="true"] > .k-link {
+    background: var(--stone) !important;
+    color: var(--ink) !important;
+    border-color: var(--line-strong) !important;
+    font-weight: 800 !important;
+}
+
+/* Icon badges */
+#panelBar .menu-icon,
+#panelBar .k-image,
+#sidebarPanelBar .menu-icon,
+#sidebarPanelBar .k-icon {
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+/* Chevron */
+#panelBar .k-panelbar-toggle,
+#sidebarPanelBar .k-panelbar-toggle,
+.sidebar:not(.close) #panelBar .k-panelbar-toggle,
+.sidebar:not(.close) #sidebarPanelBar .k-panelbar-toggle {
+    color: var(--ink) !important;
+    opacity: 1 !important;
+}
+#panelBar .k-panelbar-toggle:hover,
+#sidebarPanelBar .k-panelbar-toggle:hover { background: var(--ink) !important; color: var(--on-ink) !important; }
+#panelBar .k-panelbar-toggle.expanded,
+#panelBar .k-panelbar-item.k-expanded > .k-link .k-panelbar-toggle,
+#panelBar .k-panelbar-item[aria-expanded="true"] > .k-link .k-panelbar-toggle { color: var(--ink) !important; }
+
+/* Sub-menu tree (hairline) */
+#panelBar .k-panelbar-group,
+#sidebarPanelBar .k-panelbar-group { border-left: 1px solid var(--line-strong) !important; }
+
+#panelBar .k-panelbar-group .k-link,
+#sidebarPanelBar .k-panelbar-group .k-link {
+    color: var(--ink-soft) !important;
+    font-weight: 500 !important;
+    border-radius: 4px !important;
+}
+#panelBar .k-panelbar-group .k-link:hover,
+#sidebarPanelBar .k-panelbar-group .k-link:hover {
+    background: var(--stone) !important;
+    border-color: transparent !important;
+    color: var(--ink) !important;
+    box-shadow: none !important;
+}
+#panelBar .k-panelbar-group .menu-icon,
+#panelBar .k-panelbar-group .k-image { color: var(--muted) !important; opacity: 1 !important; }
+#panelBar .k-panelbar-group .k-link:hover .menu-icon,
+#panelBar .k-panelbar-group .k-link:hover .k-image { color: var(--ink) !important; }
+
+/* ACTIVE — sub items (ink pill, like the dark "Contact us" button) */
+#panelBar .k-panelbar-group .active-menu-item > .k-link,
+#panelBar .k-panelbar-group .k-panelbar-item.active-menu-item > .k-link,
+#panelBar .k-panelbar-group .k-link.active-menu-item,
+#panelBar .k-panelbar-group .k-link.k-selected,
+#panelBar .k-panelbar-group .k-panelbar-item.k-selected > .k-link,
+#sidebarPanelBar .k-panelbar-group .k-state-active > .k-link,
+#sidebarPanelBar .k-panelbar-group .k-panelbar-item.k-state-active > .k-link {
+    background: var(--ink) !important;
+    background-color: var(--ink) !important;
+    color: var(--on-ink) !important;
+    font-weight: 700 !important;
+    border: 1px solid var(--ink) !important;
+    box-shadow: none !important;
+}
+#panelBar .k-panelbar-group .active-menu-item > .k-link::before,
+#panelBar .k-panelbar-group .k-panelbar-item.active-menu-item > .k-link::before,
+#panelBar .k-panelbar-group .k-link.active-menu-item::before,
+#panelBar .k-panelbar-group .k-link.k-selected::before,
+#panelBar .k-panelbar-group .k-panelbar-item.k-selected > .k-link::before {
+    background: var(--ink) !important;
+}
+#panelBar .k-panelbar-group .active-menu-item > .k-link span,
+#panelBar .k-panelbar-group .active-menu-item > .k-link .k-panelbar-item-text,
+#panelBar .k-panelbar-group .k-link.k-selected span,
+#panelBar .k-panelbar-group .k-link.k-selected .k-panelbar-item-text {
+    color: var(--on-ink) !important;
+    font-weight: 700 !important;
+}
+#panelBar .k-panelbar-group .active-menu-item > .k-link .menu-icon,
+#panelBar .k-panelbar-group .active-menu-item > .k-link .k-image,
+#panelBar .k-panelbar-group .k-link.k-selected .menu-icon,
+#panelBar .k-panelbar-group .k-link.k-selected .k-image,
+.sidebar .k-panelbar-group .active-menu-item > .k-link .menu-icon {
+    background: rgba(241, 240, 233, 0.18) !important;
+    color: var(--on-ink) !important;
+}
+
+/* ACTIVE — top-level items */
+#panelBar > .active-menu-item > .k-link,
+#panelBar > .k-panelbar-item.active-menu-item > .k-link,
+#panelBar > .k-panelbar-item.k-selected > .k-link {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    border: 1px solid var(--ink) !important;
+    box-shadow: none !important;
+    font-weight: 800 !important;
+}
+#panelBar > .active-menu-item > .k-link span,
+#panelBar > .k-panelbar-item.active-menu-item > .k-link span,
+#panelBar > .k-panelbar-item.k-selected > .k-link span { color: var(--on-ink) !important; font-weight: 800 !important; }
+
+/* Legacy k-state-active */
+#sidebarPanelBar .k-state-active,
+#sidebarPanelBar .k-panelbar-item.k-state-active,
+#sidebarPanelBar .k-state-active > .k-link,
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+}
+#sidebarPanelBar .k-state-active > .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-link span,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-link span:not(.k-icon),
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-panelbar-item-text { color: var(--on-ink) !important; }
+#sidebarPanelBar .k-state-active > .k-link .k-icon,
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link .k-icon,
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-icon {
+    background: rgba(241, 240, 233, 0.18) !important;
+    color: var(--on-ink) !important;
+    border: 1px solid rgba(241, 240, 233, 0.35) !important;
+}
+
+/* ---- Collapsed rail dock ---- */
+.sidebar.close {
+    background: var(--card) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: var(--flat-md) !important;
+}
+.sidebar.close #panelBar .k-link:hover,
+.sidebar.close #sidebarPanelBar .k-link:hover,
+.sidebar.close .k-panelbar .k-link:hover {
+    background: var(--stone) !important;
+    box-shadow: none !important;
+}
+.sidebar.close #panelBar .menu-icon,
+.sidebar.close #panelBar .custom-gradient-icon,
+.sidebar.close #panelBar .k-image,
+.sidebar.close #sidebarPanelBar .menu-icon,
+.sidebar.close #sidebarPanelBar .custom-gradient-icon,
+.sidebar.close .k-panelbar .menu-icon,
+.sidebar.close .k-panelbar .custom-gradient-icon { box-shadow: none !important; }
+.sidebar.close #panelBar .k-link.k-selected,
+.sidebar.close #panelBar .k-panelbar-item.k-selected > .k-link,
+.sidebar.close #panelBar .active-menu-item > .k-link,
+.sidebar.close #panelBar .k-panelbar-item.active-menu-item > .k-link,
+.sidebar.close #sidebarPanelBar .k-link.k-selected,
+.sidebar.close #sidebarPanelBar .k-panelbar-item.k-selected > .k-link,
+.sidebar.close #sidebarPanelBar .active-menu-item > .k-link,
+.sidebar.close #sidebarPanelBar .k-panelbar-item.active-menu-item > .k-link,
+.sidebar.close .k-panelbar .k-link.k-selected,
+.sidebar.close .k-panelbar .k-panelbar-item.k-selected > .k-link {
+    background: var(--ink) !important;
+    background-color: var(--ink) !important;
+    border: 1.5px solid var(--ink) !important;
+    box-shadow: var(--flat-md) !important;
+}
+
+/* ==========================================================================
+   4. MAIN CONTENT & BREADCRUMBS  (tiny uppercase tracked label)
+   ========================================================================== */
+
+#breadcrumb,
+.k-breadcrumb,
+.breadcrumb,
+.breadcrumb-nav {
+    background: transparent !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: none !important;
+    color: var(--ink) !important;
+}
+.breadcrumb a,
+.breadcrumb-item a,
+.k-breadcrumb-link,
+.k-breadcrumb .k-breadcrumb-item,
+.k-breadcrumb .k-breadcrumb-item-text,
+.k-breadcrumb .k-breadcrumb-link,
+.k-breadcrumb .k-breadcrumb-item a,
+.k-breadcrumb .k-breadcrumb-item:last-child a,
+.k-breadcrumb .k-breadcrumb-item:not(:last-child) a,
+.breadcrumb-item.active,
+.k-breadcrumb-item-current {
+    color: var(--ink) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    font-size: 11.5px !important;
+}
+.breadcrumb a:hover,
+.k-breadcrumb-link:hover,
+.k-breadcrumb .k-breadcrumb-item a:hover,
+.k-breadcrumb .k-breadcrumb-link:hover {
+    color: var(--ink) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+}
+.k-breadcrumb .k-icon,
+.k-breadcrumb .k-icon.k-i-home,
+.k-breadcrumb .k-svg-icon,
+.k-breadcrumb .k-svg-i-home,
+.k-breadcrumb .k-breadcrumb-icon,
+.k-breadcrumb svg,
+.k-breadcrumb path { color: var(--ink) !important; fill: var(--ink) !important; }
+.k-breadcrumb .k-breadcrumb-separator,
+.k-breadcrumb-separator .k-icon,
+.k-breadcrumb-separator svg { color: var(--muted) !important; fill: var(--muted) !important; }
+
+/* ==========================================================================
+   5. KENDO GRID
+   ========================================================================== */
+
+.k-grid {
+    background: var(--card) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: var(--flat-md) !important;
+}
+.k-grid-toolbar,
+.k-toolbar {
+    background: var(--card) !important;
+    border-bottom: 1px solid var(--line-strong) !important;
+}
+.k-grid-toolbar .k-searchbox,
+.k-grid-toolbar .k-textbox {
+    background: var(--card-hi) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: none !important;
+}
+.k-grid-toolbar .k-searchbox:focus-within,
+.k-grid-toolbar .k-textbox:focus-within {
+    border-color: var(--ink) !important;
+    box-shadow: var(--ring) !important;
+}
+
+.k-grid-header { background: var(--stone) !important; border-bottom: 1px solid var(--ink) !important; }
+.k-grid-header th.k-header {
+    background: var(--stone) !important;
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    font-size: 11.5px !important;
+    border-color: var(--line) !important;
+}
+.k-grid-table td {
+    color: var(--ink) !important;
+    border-color: var(--line) !important;
+}
+.k-grid-table tr:hover { background: rgba(20, 20, 20, 0.06) !important; }
+.k-grid-table tr.k-alt { background: rgba(255, 255, 255, 0.35) !important; }
+
+/* Row action buttons */
+.k-grid-table .btn-sm,
+.k-grid-table .k-grid-edit-command,
+.edit-btn, .edit-button, .delete-btn, .remove-button, .download-btn,
+.preview-button, .run-btn, .change-password, .child-button,
+.removechild-button, .excel-button, .extract-button {
+    box-shadow: none !important;
+    border-color: var(--line-strong) !important;
+}
+.edit-btn, .edit-button, .k-grid-edit-command,
+.btn-primary.edit-btn, .btn-primary.edit-button {
+    background: var(--stone) !important;
+    color: var(--ink) !important;
+    border-color: var(--line-strong) !important;
+}
+.edit-btn:hover, .edit-button:hover, .k-grid-edit-command:hover {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    box-shadow: var(--flat-md) !important;
+}
+.delete-btn, .remove-button, .btn-danger.delete-btn, .btn-danger.remove-button, .btn-danger {
+    background: var(--bad-bg) !important;
+    color: var(--bad) !important;
+    border-color: rgba(139, 46, 42, 0.4) !important;
+}
+.delete-btn:hover, .remove-button:hover, .btn-danger:hover {
+    background: var(--bad) !important;
+    color: var(--on-ink) !important;
+    box-shadow: var(--flat-md) !important;
+}
+.download-btn, .preview-button, .btn-success.download-btn, .btn-success {
+    background: var(--ok-bg) !important;
+    color: var(--ok) !important;
+    border-color: rgba(63, 107, 79, 0.4) !important;
+}
+.download-btn:hover, .preview-button:hover, .btn-success:hover {
+    background: var(--ok) !important;
+    color: var(--on-ink) !important;
+    box-shadow: var(--flat-md) !important;
+}
+
+/* Pager */
+.k-pager {
+    background: var(--card) !important;
+    border-top: 1px solid var(--line-strong) !important;
+    color: var(--ink-soft) !important;
+}
+.k-pager .k-pager-numbers .k-link { color: var(--ink-soft) !important; font-weight: 600 !important; }
+.k-pager .k-pager-numbers .k-link:hover { background: var(--stone) !important; color: var(--ink) !important; }
+.k-pager .k-pager-numbers .k-selected,
+.k-pager .k-pager-numbers .k-link.k-selected,
+.k-pager-numbers .k-selected,
+.k-pager .k-selected {
+    background: var(--ink) !important;
+    background-color: var(--ink) !important;
+    color: var(--on-ink) !important;
+    border-color: var(--ink) !important;
+    box-shadow: none !important;
+    font-weight: 800 !important;
+}
+.k-pager .k-pager-nav { color: var(--muted) !important; }
+.k-pager .k-pager-nav:hover:not(.k-disabled) { background: var(--stone) !important; color: var(--ink) !important; }
+.k-pager-sizes .k-dropdown,
+.k-pager-sizes .k-picker,
+.k-pager-sizes .k-dropdownlist {
+    background: var(--card-hi) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: none !important;
+}
+.k-pager-sizes .k-dropdown .k-input-inner,
+.k-pager-sizes .k-picker .k-input-inner { color: var(--ink) !important; font-weight: 700 !important; }
+.k-pager-info { color: var(--muted) !important; text-transform: uppercase !important; letter-spacing: 0.06em !important; font-size: 11px !important; }
+
+/* ==========================================================================
+   6. BUTTONS
+   ========================================================================== */
+
+/* Primary = dark "Contact us" pill */
+#textButton, .btn#textButton, .redirectbtn,
+.btn-primary:not(.edit-btn):not(.btn-sm),
+.k-button-solid-primary,
+.btn-primary, #applyFilters, .form-submit .btn-primary,
+button.btn-primary, .btn-search, button.search-btn {
+    background: var(--ink) !important;
+    background-color: var(--ink) !important;
+    color: var(--on-ink) !important;
+    border: 1px solid var(--ink) !important;
+    border-radius: 9999px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    font-size: 12px !important;
+    box-shadow: none !important;
+}
+#textButton:hover, .redirectbtn:hover, .btn-primary:hover, .k-button-solid-primary:hover,
+#applyFilters:hover, .form-submit .btn-primary:hover, button.btn-primary:hover,
+.btn-search:hover, button.search-btn:hover {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    border-color: #000000 !important;
+    color: var(--on-ink) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: var(--flat-md) !important;
+}
+
+/* Secondary = outlined "Get free consultation" pill */
+.cancel-form, .btn-secondary, .k-button-solid-base {
+    background: transparent !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--ink) !important;
+    border-radius: 9999px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    font-size: 12px !important;
+    box-shadow: none !important;
+}
+.cancel-form:hover, .btn-secondary:hover {
+    background: var(--ink) !important;
+    border-color: var(--ink) !important;
+    color: var(--on-ink) !important;
+}
+
+/* ==========================================================================
+   7. INPUTS & FORM CONTROLS
+   ========================================================================== */
+
+.k-input.k-textbox,
+.k-input.k-textarea,
+.k-input.k-numerictextbox,
+.k-picker,
+.form-control,
+.form-control1,
+.form-select {
+    background: var(--card-hi) !important;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    color: var(--ink) !important;
+}
+.k-input.k-textbox:focus-within,
+.k-input.k-textarea:focus-within,
+.k-picker:focus-within,
+.form-control:focus,
+.form-control1:focus,
+.form-select:focus {
+    border-color: var(--ink) !important;
+    box-shadow: var(--ring) !important;
+}
+.k-input-inner { color: var(--ink) !important; }
+.k-input-inner::placeholder { color: var(--muted) !important; }
+
+.form-label-text, .form-label,
+.language-form, label.language-form, .main-section label, label,
+.k-form-label, .listsection label, .form-label1, .field-label {
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.07em !important;
+    font-size: 11.5px !important;
+}
+
+.listsection {
+    background: var(--card) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: var(--flat-md) !important;
+}
+
+/* Popups */
+.k-popup:not(.k-tooltip),
+.k-animation-container .k-list-container {
+    background: var(--card-hi) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: var(--flat-lg) !important;
+}
+
+/* Tooltip — ink bubble */
+.k-tooltip,
+.k-widget.k-tooltip,
+div.k-tooltip.k-popup {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    border: 1px solid var(--ink) !important;
+    box-shadow: var(--flat-md) !important;
+    font-weight: 600 !important;
+}
+.k-tooltip .k-tooltip-content,
+div.k-tooltip.k-popup .k-tooltip-content { color: var(--on-ink) !important; }
+.k-tooltip .k-callout,
+div.k-tooltip.k-popup .k-callout { color: var(--ink) !important; }
+.k-tooltip .k-callout-n, div.k-tooltip.k-popup .k-callout-n { border-bottom-color: var(--ink) !important; }
+.k-tooltip .k-callout-s, div.k-tooltip.k-popup .k-callout-s { border-top-color: var(--ink) !important; }
+.k-tooltip .k-callout-w, div.k-tooltip.k-popup .k-callout-w { border-right-color: var(--ink) !important; }
+.k-tooltip .k-callout-e, div.k-tooltip.k-popup .k-callout-e { border-left-color: var(--ink) !important; }
+
+/* List items */
+.k-popup .k-list-item { color: var(--ink) !important; font-weight: 500 !important; }
+.k-popup .k-list-item:hover,
+.k-popup .k-list-item.k-state-hover { background: var(--stone) !important; color: var(--ink) !important; }
+.k-popup .k-list-item.k-selected,
+.k-popup .k-list-item.k-state-selected {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    font-weight: 700 !important;
+}
+
+/* Chips */
+.k-chip-solid-base,
+.k-multiselect .k-chip {
+    background: var(--stone) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--line-strong) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    font-size: 11px !important;
+}
+
+/* ==========================================================================
+   8. WINDOWS, MODALS & DIALOGS
+   ========================================================================== */
+
+.k-overlay {
+    background: rgba(20, 20, 20, 0.55) !important;
+    backdrop-filter: grayscale(1) blur(3px) !important;
+    -webkit-backdrop-filter: grayscale(1) blur(3px) !important;
+}
+
+.k-window,
+.k-window:has(#deleteConfirmationPopup),
+.k-dialog {
+    background: var(--card-hi) !important;
+    border: 1px solid var(--ink) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--liquid-shadow-modal) !important;
+    color: var(--ink) !important;
+}
+.k-window::before,
+.k-dialog::before { background: none !important; }
+
+.k-window-titlebar,
+.k-dialog-titlebar,
+.k-window:has(#deleteConfirmationPopup) .k-window-titlebar {
+    background: var(--ink) !important;
+    background-color: var(--ink) !important;
+    color: var(--on-ink) !important;
+    border-bottom: 1px solid var(--ink) !important;
+    border-top-left-radius: 11px !important;
+    border-top-right-radius: 11px !important;
+}
+.k-window-title,
+.k-dialog-title,
+.k-window:has(#deleteConfirmationPopup) .k-window-title {
+    color: var(--on-ink) !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+}
+
+.k-window-actions .k-window-action,
+.k-window-titlebar-action,
+.k-window-titlebar-actions button,
+.k-dialog-titlebar-actions button,
+.k-window-actions .k-link {
+    background: transparent !important;
+    border: 1px solid rgba(241, 240, 233, 0.45) !important;
+    color: var(--on-ink) !important;
+}
+.k-window-actions .k-window-action:hover,
+.k-window-titlebar-action:hover,
+.k-window-titlebar-actions button:hover,
+.k-dialog-titlebar-actions button:hover,
+.k-window-actions .k-link:hover {
+    background: var(--on-ink) !important;
+    color: var(--ink) !important;
+    border-color: var(--on-ink) !important;
+}
+
+.k-window-content,
+.k-window:has(#deleteConfirmationPopup) .k-window-content,
+.k-dialog-content { color: var(--ink) !important; }
+
+#ConfirmMessage { color: var(--ink) !important; font-weight: 700 !important; }
+#ConfirmMessage::before {
+    background: var(--bad-bg) !important;
+    color: var(--bad) !important;
+    border: 1px solid rgba(139, 46, 42, 0.4) !important;
+    box-shadow: none !important;
+}
+#relatedRecordsWarning {
+    background: var(--warn-bg) !important;
+    border: 1px solid rgba(138, 106, 31, 0.45) !important;
+    color: #5c4510 !important;
+}
+#deleteConfirmationPopup .mt-4,
+.deletepopup .mt-4,
+.k-dialog-buttongroup { border-top: 1px solid var(--line-strong) !important; }
+
+#confirmDeleteBtn,
+#deleteConfirmationPopup #confirmDeleteBtn,
+.k-window:has(#deleteConfirmationPopup) .k-button-primary,
+.k-dialog-button-primary {
+    background: var(--bad) !important;
+    background-image: none !important;
+    color: var(--on-ink) !important;
+    border: 1px solid var(--bad) !important;
+    box-shadow: none !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    font-size: 12px !important;
+}
+#confirmDeleteBtn:hover,
+#deleteConfirmationPopup #confirmDeleteBtn:hover {
+    background: #6f2420 !important;
+    background-image: none !important;
+    box-shadow: var(--flat-md) !important;
+}
+#cancelDeleteBtn,
+#deleteConfirmationPopup #cancelDeleteBtn,
+.k-window:has(#deleteConfirmationPopup) .k-button-secondary,
+.k-dialog-button-secondary {
+    background: transparent !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--ink) !important;
+    box-shadow: none !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    font-size: 12px !important;
+}
+#cancelDeleteBtn:hover,
+#deleteConfirmationPopup #cancelDeleteBtn:hover {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    border-color: var(--ink) !important;
+}
+
+/* ==========================================================================
+   9. TILELAYOUT & DASHBOARD CARDS
+   ========================================================================== */
+
+.k-tilelayout-item {
+    background: var(--card) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: var(--flat-md) !important;
+}
+.k-tilelayout-item:hover {
+    border-color: var(--ink) !important;
+    box-shadow: var(--flat-lg) !important;
+}
+.k-tilelayout-item-header {
+    background: var(--stone) !important;
+    border-bottom: 1px solid var(--line-strong) !important;
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    font-size: 12.5px !important;
+}
+.k-tilelayout-item-body { background: transparent !important; }
+
+.kpi-box .query-text,
+.notification-box .query-text {
+    color: var(--ink) !important;
+    background: transparent !important;
+    border: 1px solid var(--line-strong) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    font-size: 11px !important;
+}
+.kpi-box:hover .query-text,
+.notification-box:hover .query-text { background: var(--ink) !important; color: var(--on-ink) !important; }
+
+/* Big numbers = the hero typography */
+.kpi-box .count-value,
+.notification-box .count-value { font-weight: 800 !important; letter-spacing: -0.06em !important; }
+.kpi-box.success .count-value, .kpi-box.success .status-icon { color: var(--ok) !important; }
+.kpi-box.warning .count-value, .kpi-box.warning .status-icon { color: var(--warn) !important; }
+.kpi-box.fail .count-value, .kpi-box.fail .status-icon,
+.notification-box .count-value { color: var(--bad) !important; }
+
+.kpi-links { border-top: 1px solid var(--line-strong) !important; }
+.kpi-report-anchor,
+.kpi-form-anchor {
+    color: var(--ink) !important;
+    background: transparent !important;
+    border: 1px solid var(--line-strong) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    font-size: 11px !important;
+}
+.kpi-report-anchor:hover,
+.kpi-form-anchor:hover {
+    background: var(--ink) !important;
+    border-color: var(--ink) !important;
+    color: var(--on-ink) !important;
+}
+.kpi-title-text { color: var(--ink) !important; font-weight: 800 !important; }
+.kpi-sub-link, .permission-link {
+    color: var(--ink-soft) !important;
+    font-weight: 600 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+}
+.kpi-sub-link:hover, .permission-link:hover { color: var(--ink) !important; }
+
+.tile-box .k-grid { box-shadow: none !important; border: none !important; }
+.tile-box .k-grid-header { background: var(--stone) !important; border-bottom: 1px solid var(--ink) !important; }
+.tile-box .k-grid-toolbar { background: transparent !important; border-bottom: 1px solid var(--line-strong) !important; }
+
+.save-indicator {
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    box-shadow: var(--flat-lg);
+    color: var(--on-ink);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   10. TABSTRIP
+   ========================================================================== */
+
+.k-tabstrip-items-wrapper {
+    background: transparent !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: none !important;
+}
+.k-tabstrip-items .k-item {
+    color: var(--ink-soft) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    font-size: 12px !important;
+}
+.k-tabstrip-items .k-item:hover { background: var(--stone) !important; color: var(--ink) !important; }
+.k-tabstrip-items .k-item.k-active {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    box-shadow: none !important;
+    font-weight: 800 !important;
+}
+.k-tabstrip-content {
+    background: var(--card) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: var(--flat-md) !important;
+}
+
+/* ==========================================================================
+   11. NOTIFICATIONS / TOASTS
+   ========================================================================== */
+
+.k-notification-group .k-notification,
+.k-notification,
+.error-message-item {
+    background: var(--card-hi) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: var(--flat-lg) !important;
+    color: var(--ink) !important;
+}
+.k-notification-group .k-notification:hover,
+.error-message-item:hover { box-shadow: 0 28px 56px -20px rgba(20, 20, 20, 0.5) !important; }
+.k-notification::before,
+.error-message-item::before { background: none !important; }
+
+.k-notification-content { color: var(--ink) !important; font-weight: 600 !important; }
+.liquid-toast .toast-message,
+.error-message-item .toast-message { color: var(--ink-soft) !important; }
+
+.k-notification-success, .liquid-toast-success-card { border-left: 6px solid var(--ok) !important; }
+.k-notification-error, .error-message-item        { border-left: 6px solid var(--bad) !important; }
+.k-notification-warning                            { border-left: 6px solid var(--warn) !important; }
+.k-notification-info                               { border-left: 6px solid var(--ink) !important; }
+
+.k-notification-success::after,
+.k-notification-error::after,
+.error-message-item::after,
+.k-notification-warning::after,
+.k-notification-info::after { background: none !important; }
+
+.k-notification-success .k-icon, .k-notification-success .toast-icon-badge {
+    background: var(--ok-bg) !important; color: var(--ok) !important;
+    border: 1px solid rgba(63, 107, 79, 0.4) !important; box-shadow: none !important;
+}
+.k-notification-error .k-icon, .k-notification-error .toast-icon-badge, .error-message-item .toast-icon-badge {
+    background: var(--bad-bg) !important; color: var(--bad) !important;
+    border: 1px solid rgba(139, 46, 42, 0.4) !important; box-shadow: none !important;
+}
+.k-notification-warning .k-icon, .k-notification-warning .toast-icon-badge {
+    background: var(--warn-bg) !important; color: var(--warn) !important;
+    border: 1px solid rgba(138, 106, 31, 0.45) !important; box-shadow: none !important;
+}
+.k-notification-info .k-icon, .k-notification-info .toast-icon-badge {
+    background: var(--stone) !important; color: var(--ink) !important;
+    border: 1px solid var(--line-strong) !important; box-shadow: none !important;
+}
+.k-notification-success .toast-title,
+.k-notification-error .toast-title,
+.error-message-item .toast-title,
+.k-notification-warning .toast-title,
+.k-notification-info .toast-title {
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+}
+
+.k-notification .k-notification-actions,
+.k-notification .k-notification-button,
+.k-notification .k-i-close,
+.error-close-btn {
+    background: transparent !important;
+    border: 1px solid var(--line-strong) !important;
+    color: var(--ink) !important;
+}
+.k-notification .k-notification-actions:hover,
+.k-notification .k-notification-button:hover,
+.k-notification .k-i-close:hover,
+.error-close-btn:hover {
+    background: var(--ink) !important;
+    color: var(--on-ink) !important;
+    border-color: var(--ink) !important;
+}
+.error-line { color: var(--bad) !important; font-weight: 600 !important; }
+
+/* ==========================================================================
+   12. MISC OVERRIDES FROM LATER SECTIONS
+   ========================================================================== */
+
+.text-muted, small.text-muted { color: var(--muted) !important; }
+.card {
+    background: var(--card) !important;
+    border: 1px solid var(--line-strong) !important;
+    box-shadow: var(--flat-md) !important;
+    border-radius: 8px !important;
+}
+.modal-content {
+    background: var(--card-hi) !important;
+    border: 1px solid var(--ink) !important;
+    box-shadow: var(--liquid-shadow-modal) !important;
+}
+
+/* ==========================================================================
+   13. OPTIONAL UTILITY CLASSES (from the screenshot — use if you want them)
+   ========================================================================== */
+
+/* Giant hero headline: "VINTAGE LOOK / MODERN BUILD" */
+.oldsoul-display {
+    font-weight: 800; text-transform: uppercase;
+    letter-spacing: -0.06em; line-height: 0.88;
+    font-size: clamp(48px, 9vw, 150px); color: var(--ink);
+}
+
+/* "[ 2002 ]" bracketed micro label */
+.oldsoul-kicker {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+}
+.oldsoul-kicker::before { content: "[ "; }
+.oldsoul-kicker::after  { content: " ]"; }
+
+/* Outlined pill CTA ("Get free consultation") */
+.oldsoul-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 26px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+    color: var(--ink); background: rgba(239, 238, 231, 0.6);
+    border: 1px solid var(--ink); border-radius: 9999px; cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+.oldsoul-pill:hover { background: var(--ink); color: var(--on-ink); }
+
+/* Greyscale photo treatment (the building shot) */
+.oldsoul-photo { filter: grayscale(1) contrast(1.08); }
+
+/* ==========================================================================
+   14. REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

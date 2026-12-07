@@ -1,0 +1,5816 @@
+/* ==========================================================================
+
+   LIQUID DESIGN THEME — BaseProject
+
+   Premium Organic Glassmorphism & Liquid UI System
+
+   ========================================================================== */
+
+
+
+:root {
+
+    /* --- Liquid Palette & Canvas Tokens --- */
+
+    --liquid-bg-base: #f6f8fc;
+
+    --liquid-bg-mesh: 
+
+        radial-gradient(at 0% 0%, rgba(24, 24, 27, 0.08) 0px, transparent 50%),
+
+        radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
+
+        radial-gradient(at 50% 100%, rgba(39, 39, 42, 0.05) 0px, transparent 50%),
+
+        #f6f8fc;
+
+
+
+        /* --- Glassmorphic Surfaces & Liquid Depth --- */
+
+    --liquid-glass-clarity: 86%;
+
+    --liquid-glass-surface: rgba(255, 255, 255, 0.86);
+
+    --liquid-glass-surface-elevated: rgba(255, 255, 255, 0.94);
+
+    --liquid-glass-border: rgba(226, 232, 240, 0.85);
+
+    --liquid-glass-border-light: rgba(255, 255, 255, 0.85);
+
+    --liquid-glass-blur: blur(20px) saturate(190%);
+
+    --liquid-sidebar-bg: rgba(255, 255, 255, 0.80);
+
+    --liquid-card-bg: rgba(255, 255, 255, 0.86);
+
+    --liquid-aura-opacity: 0.60;
+
+    /* unified --sidebar-collapsed-width below */
+
+
+
+    /* --- Brand & Primary Liquid Colors --- */
+
+    --liquid-primary: #18181b;           /* Electric Indigo */
+
+    --liquid-primary-hover: #09090b;
+
+    --liquid-primary-active: #000000;
+
+    --liquid-primary-gradient: linear-gradient(135deg, #27272a 0%, #18181b 50%, #09090b 100%);
+
+    --liquid-primary-glow: 0 8px 24px -4px rgba(0, 0, 0, 0.35);
+
+
+
+    /* --- Liquid Accents --- */
+
+    --liquid-accent-cyan: #0ea5e9;
+
+    --liquid-accent-gradient: linear-gradient(135deg, #0ea5e9 0%, #18181b 100%);
+
+
+
+    /* --- Neutrals & Text --- */
+
+    --liquid-text-primary: #09090b;      /* Deep Slate */
+
+    --liquid-text-secondary: #27272a;    /* Muted Slate */
+
+    --liquid-text-muted: #94a3b8;        /* Placeholder / Subtext */
+
+    --liquid-divider: rgba(226, 232, 240, 0.8);
+
+
+
+    /* --- State Colors --- */
+
+    --liquid-success: #10b981;
+
+    --liquid-warning: #f59e0b;
+
+    --liquid-danger: #ef4444;
+
+    --liquid-info: #0ea5e9;
+
+
+
+    /* --- Elevation & Depth --- */
+
+    --liquid-shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 4px -1px rgba(15, 23, 42, 0.03);
+
+    --liquid-shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+
+    --liquid-shadow-lg: 0 20px 40px -12px rgba(24, 24, 27, 0.12), 0 8px 16px -4px rgba(15, 23, 42, 0.04);
+
+    --liquid-shadow-modal: 0 25px 60px -15px rgba(15, 23, 42, 0.22);
+
+
+
+    /* --- Border Radii --- */
+
+    --liquid-radius-sm: 8px;
+
+    --liquid-radius-md: 12px;
+
+    --liquid-radius-lg: 18px;
+
+    --liquid-radius-xl: 24px;
+
+    --liquid-radius-pill: 9999px;
+
+
+
+    /* --- Transitions --- */
+
+    --liquid-transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --liquid-transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+
+
+    /* --- Structural Dimensions --- */
+
+    --sidebar-width: 268px;
+
+    --sidebar-collapsed-width: 76px;
+
+    --navbar-height: 72px;
+
+}
+
+
+
+/* ==========================================================================
+
+   1. GLOBAL CANVAS & SCROLLBARS
+
+   ========================================================================== */
+
+
+
+:root {
+
+    --liquid-app-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+}
+
+
+
+/* Universal Liquid Typography System across all dynamic and static elements */
+
+html, body, button, input, select, textarea, label, span, p, a, h1, h2, h3, h4, h5, h6,
+
+table, th, td, div, form, legend, optgroup, option,
+
+.form-label-text, .form-control, .inputcontrol, .required_field,
+
+.k-widget, .k-input, .k-grid, .k-button, .sidebar, .navbar, .card,
+
+.k-panelbar, .k-link, .k-header, .k-cell, .k-expander, .k-expander-title, .k-expander-content,
+
+.user-popover-name, .depth-title, .action-label, .action-sublabel, .breadcrumb, .k-breadcrumb,
+
+.tile-box, .query-text, .count-value, .kpi-box, .notification-box {
+
+    font-family: var(--liquid-app-font) !important;
+
+}
+
+
+
+body {
+
+    background: var(--liquid-bg-mesh) !important;
+
+    font-family: var(--liquid-app-font) !important;
+
+    color: var(--liquid-text-primary) !important;
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+}
+
+
+
+/* Custom Smooth Thin Scrollbar */
+
+::-webkit-scrollbar {
+
+    width: 6px;
+
+    height: 6px;
+
+}
+
+
+
+::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+
+
+::-webkit-scrollbar-thumb {
+
+    background: rgba(148, 163, 184, 0.4);
+
+    border-radius: var(--liquid-radius-pill);
+
+}
+
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: rgba(24, 24, 27, 0.6);
+
+}
+
+
+
+/* ==========================================================================
+
+   1.1 VISIONOS AMBIENT LIQUID AURA LIGHTING (Refractive Liquid Glass Mesh)
+
+   ========================================================================== */
+
+
+
+.liquid-ambient-aura {
+
+    position: fixed !important;
+
+    top: 0 !important;
+
+    left: 0 !important;
+
+    width: 100vw !important;
+
+    height: 100vh !important;
+
+    pointer-events: none !important;
+
+    z-index: -1 !important;
+
+    overflow: hidden !important;
+
+    opacity: var(--liquid-aura-opacity, 0.60) !important;
+
+    transition: opacity 0.35s ease !important;
+
+}
+
+
+
+.liquid-aura-orb {
+
+    position: absolute !important;
+
+    border-radius: 50% !important;
+
+
+    pointer-events: none !important;
+
+
+}
+
+
+
+.liquid-aura-orb-1 {
+
+    width: 650px !important;
+
+    height: 650px !important;
+
+    top: -180px !important;
+
+    left: -120px !important;
+
+    background: radial-gradient(circle, rgba(24, 24, 27, 0.35) 0%, rgba(14, 165, 233, 0.18) 55%, transparent 75%) !important;
+
+}
+
+
+
+.liquid-aura-orb-2 {
+
+    width: 750px !important;
+
+    height: 750px !important;
+
+    bottom: -220px !important;
+
+    right: -160px !important;
+
+    background: radial-gradient(circle, rgba(244, 114, 182, 0.32) 0%, rgba(251, 146, 60, 0.22) 55%, transparent 75%) !important;
+
+}
+
+
+
+.liquid-aura-orb-3 {
+
+    width: 550px !important;
+
+    height: 550px !important;
+
+    top: 35% !important;
+
+    left: 45% !important;
+
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, rgba(24, 24, 27, 0.12) 55%, transparent 75%) !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   2. MASTER NAVBAR (HEADER)
+
+   ========================================================================== */
+
+
+
+.navbar.fixed-top {
+
+    height: var(--navbar-height) !important;
+
+    background: var(--liquid-glass-surface) !important;
+
+    backdrop-filter: var(--liquid-glass-blur) !important;
+
+    -webkit-backdrop-filter: var(--liquid-glass-blur) !important;
+
+    border-bottom: 1px solid var(--liquid-glass-border) !important;
+
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04) !important;
+
+    padding: 0 24px !important;
+
+    transition: transform var(--liquid-transition-smooth), opacity var(--liquid-transition-smooth), background-color var(--liquid-transition-smooth), border-color var(--liquid-transition-smooth), box-shadow var(--liquid-transition-smooth);
+
+    z-index: 1040 !important;
+
+}
+
+
+
+.navbar-brand {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    padding: 0 !important;
+
+    margin-right: 18px !important;
+
+}
+
+
+
+.navbar-brand img,
+
+.navbar-brand .imges {
+
+    height: 58px !important;
+
+    max-width: 220px !important;
+
+    object-fit: contain !important;
+
+    border-radius: var(--liquid-radius-sm);
+
+    transition: transform var(--liquid-transition-fast);
+
+}
+
+
+
+.navbar-brand:hover img {
+
+    transform: scale(1.02);
+
+}
+
+
+
+/* If logo image is broken/missing, display a clean fallback indicator */
+
+.navbar-brand img:not([src]),
+
+.navbar-brand img[src=""],
+
+.navbar-brand img[src*="undefined"],
+
+.navbar-brand img[src$="/"] {
+
+    display: none !important;
+
+}
+
+
+
+/* Brand Fallback Liquid Badge */
+
+.brand-fallback-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    color: var(--liquid-text-primary);
+
+    background: rgba(24, 24, 27, 0.06);
+
+    border: 1px solid rgba(24, 24, 27, 0.15);
+
+    padding: 6px 16px;
+
+    border-radius: var(--liquid-radius-md);
+
+    letter-spacing: -0.2px;
+
+    text-decoration: none !important;
+
+    transition: transform var(--liquid-transition-fast), opacity var(--liquid-transition-fast), background-color var(--liquid-transition-fast), border-color var(--liquid-transition-fast), box-shadow var(--liquid-transition-fast);
+
+}
+
+
+
+.brand-fallback-badge:hover {
+
+    transform: translateY(-1px);
+
+    border-color: rgba(24, 24, 27, 0.4);
+
+    box-shadow: 0 4px 14px rgba(24, 24, 27, 0.15);
+
+}
+
+
+
+.brand-fallback-badge i {
+
+    font-size: 18px;
+
+    background: var(--liquid-primary-gradient);
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+}
+
+
+
+.brand-fallback-badge span {
+
+    background: linear-gradient(135deg, #09090b 30%, #27272a 100%);
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+}
+
+
+
+/* Hamburger Toggle Button */
+
+#toggle-btn,
+
+.navbar .k-i-menu {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    width: 38px !important;
+
+    height: 38px !important;
+
+    border-radius: var(--liquid-radius-md) !important;
+
+    background: rgba(24, 24, 27, 0.06) !important;
+
+    color: var(--liquid-primary, #18181b) !important;
+
+    font-size: 18px !important;
+
+    cursor: pointer !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+    border: 1px solid rgba(24, 24, 27, 0.15) !important;
+
+}
+
+
+
+#toggle-btn:hover,
+
+.navbar .k-i-menu:hover {
+
+    background: var(--liquid-primary-gradient) !important;
+
+    color: #ffffff !important;
+
+    transform: scale(1.06);
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+
+}
+
+
+
+/* User Profile Chip in Navbar */
+
+.navbar .navbar-nav {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 16px !important;
+
+}
+
+
+
+.navbar .nav-item {
+
+    margin: 0 !important;
+
+}
+
+
+
+#spnUser {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    width: 34px !important;
+
+    height: 34px !important;
+
+    border-radius: var(--liquid-radius-pill) !important;
+
+    background: var(--liquid-primary-gradient) !important;
+
+    color: #ffffff !important;
+
+    font-size: 16px !important;
+
+    box-shadow: 0 2px 8px rgba(24, 24, 27, 0.3) !important;
+
+    cursor: pointer !important;
+
+    transition: transform var(--liquid-transition-fast);
+
+}
+
+
+
+#spnUser:hover {
+
+    transform: scale(1.08);
+
+}
+
+
+
+#NavUserName {
+
+    font-size: 14px !important;
+
+    font-weight: 600 !important;
+
+    color: var(--liquid-text-primary) !important;
+
+    margin-left: 8px !important;
+
+    cursor: pointer !important;
+
+    padding: 0 !important;
+
+}
+
+
+
+/* Wrap user info into a subtle glass chip */
+
+.navbar .nav-item:has(#spnUser) {
+
+    background: rgba(255, 255, 255, 0.7) !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    padding: 4px 14px 4px 6px !important;
+
+    border-radius: var(--liquid-radius-pill) !important;
+
+    box-shadow: var(--liquid-shadow-sm) !important;
+
+    cursor: pointer !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.navbar .nav-item:has(#spnUser):hover {
+
+    background: #ffffff !important;
+
+    border-color: rgba(24, 24, 27, 0.3) !important;
+
+    box-shadow: 0 4px 14px rgba(24, 24, 27, 0.12) !important;
+
+}
+
+
+
+/* Logout Button */
+
+.navbar a[onclick*="logoutUser"] {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+
+    padding: 7px 16px !important;
+
+    border-radius: var(--liquid-radius-pill) !important;
+
+    background: rgba(239, 68, 68, 0.08) !important;
+
+    color: var(--liquid-danger) !important;
+
+    font-size: 13px !important;
+
+    font-weight: 600 !important;
+
+    text-decoration: none !important;
+
+    border: 1px solid rgba(239, 68, 68, 0.18) !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.navbar a[onclick*="logoutUser"]:hover {
+
+    background: var(--liquid-danger) !important;
+
+    color: #ffffff !important;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+
+}
+
+
+
+.navbar a[onclick*="logoutUser"] .k-i-logout {
+
+    font-size: 14px !important;
+
+}
+
+
+
+/* Profile Context Menu */
+
+.k-context-menu,
+
+#Contextmenu.ulContextMenu {
+
+    background: var(--liquid-glass-surface-elevated) !important;
+
+    backdrop-filter: var(--liquid-glass-blur) !important;
+
+    -webkit-backdrop-filter: var(--liquid-glass-blur) !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-md) !important;
+
+    box-shadow: var(--liquid-shadow-modal) !important;
+
+    padding: 8px !important;
+
+    min-width: 190px !important;
+
+}
+
+
+
+.k-context-menu .k-item,
+
+#Contextmenu.ulContextMenu li {
+
+    border-radius: var(--liquid-radius-sm) !important;
+
+    padding: 10px 14px !important;
+
+    font-size: 13px !important;
+
+    font-weight: 500 !important;
+
+    color: var(--liquid-text-primary) !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 10px !important;
+
+    cursor: pointer !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.k-context-menu .k-item:hover,
+
+#Contextmenu.ulContextMenu li:hover {
+
+    background: rgba(24, 24, 27, 0.08) !important;
+
+    color: var(--liquid-primary) !important;
+
+}
+
+
+
+/* ==========================================================================
+   2.1 APPLE VISIONOS LIQUID GLASS USER POPOVER (COMPACT & SIMPLE)
+   ========================================================================== */
+
+/* User Profile Chip Button in Top Navbar */
+.user-profile-chip {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 6px 14px 6px 8px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+    cursor: pointer !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    user-select: none !important;
+}
+
+    .user-profile-chip:hover {
+        background: rgba(255, 255, 255, 0.95) !important;
+        border-color: rgba(0, 0, 0, 0.16) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+        transform: translateY(-1px) !important;
+    }
+
+    .user-profile-chip:active {
+        transform: translateY(0) scale(0.98) !important;
+    }
+
+.user-avatar-dot {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+    background: #18181b !important;
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+    flex-shrink: 0 !important;
+}
+
+.user-chip-name {
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #09090b !important;
+    letter-spacing: -0.15px !important;
+}
+
+.user-chip-caret {
+    font-size: 10px !important;
+    color: #71717a !important;
+    transition: transform 0.2s ease !important;
+}
+
+.user-profile-chip:hover .user-chip-caret {
+    color: #09090b !important;
+}
+
+/* User Popover Surface — Compact, Simple, Proper */
+.liquid-user-popover {
+    position: fixed !important;
+    top: calc(var(--navbar-height) + 10px) !important;
+    right: 20px !important;
+    width: 288px !important;
+    max-width: calc(100vw - 32px) !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(28px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 20px 50px -10px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.8) !important;
+    z-index: 1060 !important;
+    padding: 8px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-sizing: border-box !important;
+    animation: liquidPopoverIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes liquidPopoverIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* User Header */
+.user-popover-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 8px 8px 6px !important;
+}
+
+.user-popover-avatar {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    background: #18181b !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    box-shadow: 0 2px 8px rgba(24, 24, 27, 0.25) !important;
+    flex-shrink: 0 !important;
+}
+
+.user-popover-info {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.user-popover-name {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #09090b !important;
+    letter-spacing: -0.2px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.user-popover-role {
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: #71717a !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin-top: 1px !important;
+}
+
+.user-status-dot {
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background: #10b981 !important;
+    box-shadow: 0 0 6px #10b981 !important;
+}
+
+.user-popover-close {
+    margin-left: auto !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: rgba(15, 23, 42, 0.05) !important;
+    color: #71717a !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: transform 0.2s !important, opacity 0.2s !important, background-color 0.2s !important, border-color 0.2s !important, box-shadow 0.2s !important;
+    font-size: 11px !important;
+}
+
+    .user-popover-close:hover {
+        background: rgba(15, 23, 42, 0.1) !important;
+        color: #09090b !important;
+    }
+
+.user-popover-divider {
+    height: 1px !important;
+    background: rgba(0, 0, 0, 0.06) !important;
+    margin: 4px 6px !important;
+}
+
+/* Compact Appearance Controls Box (Clarity & Font) */
+.popover-appearance-box {
+    background: rgba(244, 244, 245, 0.7) !important;
+    border: 1px solid rgba(228, 228, 231, 0.85) !important;
+    border-radius: 12px !important;
+    padding: 8px 9px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+.popover-ctrl-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    line-height: 1 !important;
+}
+
+.ctrl-title {
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    color: #3f3f46 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+
+    .ctrl-title i {
+        font-size: 10px !important;
+        color: #18181b !important;
+    }
+
+.ctrl-badge {
+    font-size: 9.5px !important;
+    font-weight: 600 !important;
+    padding: 2px 6px !important;
+    border-radius: 9999px !important;
+    background: rgba(24, 24, 27, 0.08) !important;
+    color: #18181b !important;
+    line-height: 1 !important;
+}
+
+/* Clarity Presets */
+.depth-presets-group {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr !important;
+    gap: 3px !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    padding: 2px !important;
+    border-radius: 8px !important;
+}
+
+.depth-preset-btn {
+    padding: 4px 2px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    color: #71717a !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    transition: transform 0.15s ease !important, opacity 0.15s ease !important, background-color 0.15s ease !important, border-color 0.15s ease !important, box-shadow 0.15s ease !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+}
+
+    .depth-preset-btn:hover {
+        color: #09090b !important;
+    }
+
+    .depth-preset-btn.active {
+        background: #ffffff !important;
+        color: #09090b !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+        font-weight: 700 !important;
+    }
+
+.depth-slider-labels {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-size: 9.5px !important;
+    font-weight: 600 !important;
+    color: #71717a !important;
+    margin: 4px 1px 2px 1px !important;
+}
+
+.depth-slider-container {
+    padding: 1px 1px 2px !important;
+}
+
+.liquid-depth-slider {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 100% !important;
+    height: 4px !important;
+    border-radius: 9999px !important;
+    background: #d4d4d8 !important;
+    outline: none !important;
+    cursor: pointer !important;
+    margin: 3px 0 !important;
+}
+
+    .liquid-depth-slider::-webkit-slider-thumb {
+        -webkit-appearance: none !important;
+        width: 13px !important;
+        height: 13px !important;
+        border-radius: 50% !important;
+        background: #18181b !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+        cursor: pointer !important;
+        transition: transform 0.15s !important;
+    }
+
+        .liquid-depth-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15) !important;
+        }
+
+/* Font Chips Row - 5 compact options */
+.font-chips-row {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 3px !important;
+}
+
+    .font-chips-row .font-option-btn {
+        padding: 4px 1px !important;
+        border: 1px solid rgba(0, 0, 0, 0.08) !important;
+        border-radius: 6px !important;
+        font-size: 10px !important;
+        font-weight: 600 !important;
+        color: #52525b !important;
+        background: #ffffff !important;
+        cursor: pointer !important;
+        transition: transform 0.15s ease !important, opacity 0.15s ease !important, background-color 0.15s ease !important, border-color 0.15s ease !important, box-shadow 0.15s ease !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        box-shadow: none !important;
+        transform: none !important;
+        line-height: 1.2 !important;
+    }
+
+        .font-chips-row .font-option-btn:hover {
+            border-color: rgba(0, 0, 0, 0.2) !important;
+            color: #09090b !important;
+        }
+
+        .font-chips-row .font-option-btn.active {
+            background: #18181b !important;
+            color: #ffffff !important;
+            border-color: #18181b !important;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18) !important;
+        }
+
+/* Navigation Actions */
+.user-popover-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+}
+
+.popover-action-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 6px 8px !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    color: #27272a !important;
+    transition: transform 0.15s ease !important, opacity 0.15s ease !important, background-color 0.15s ease !important, border-color 0.15s ease !important, box-shadow 0.15s ease !important;
+}
+
+    .popover-action-item:hover {
+        background: rgba(0, 0, 0, 0.05) !important;
+        color: #09090b !important;
+        transform: none !important;
+    }
+
+.action-icon-badge {
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+    flex-shrink: 0 !important;
+}
+
+.action-icon-password {
+    background: rgba(24, 24, 27, 0.06) !important;
+    color: #18181b !important;
+}
+
+.action-icon-settings {
+    background: rgba(24, 24, 27, 0.06) !important;
+    color: #18181b !important;
+}
+
+.action-icon-logout {
+    background: rgba(239, 68, 68, 0.1) !important;
+    color: #ef4444 !important;
+}
+
+.action-text {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    overflow: hidden !important;
+    flex: 1 !important;
+}
+
+.action-label {
+    display: block !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #18181b !important;
+    letter-spacing: -0.1px !important;
+    line-height: 1.25 !important;
+}
+
+.action-sublabel {
+    display: block !important;
+    font-size: 10.5px !important;
+    font-weight: 400 !important;
+    color: #71717a !important;
+    line-height: 1.25 !important;
+    margin-top: 1px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.action-arrow {
+    font-size: 9px !important;
+    color: #a1a1aa !important;
+    margin-left: auto !important;
+    transition: transform 0.15s ease !important;
+}
+
+.popover-action-item:hover .action-arrow {
+    transform: translateX(2px) !important;
+    color: #09090b !important;
+}
+
+.popover-action-logout .action-label {
+    color: #ef4444 !important;
+    font-weight: 600 !important;
+}
+
+.popover-action-logout:hover {
+    background: rgba(239, 68, 68, 0.08) !important;
+}
+
+/* ==========================================================================
+   3. DYNAMIC NAVIGATION SIDEBAR (PANELBAR) — PROFESSIONAL MODERN SAAS SYSTEM
+   ========================================================================== */
+
+.sidebar {
+    position: fixed !important;
+    top: calc(var(--navbar-height) + 14px) !important;
+    left: 16px !important;
+    height: calc(100vh - var(--navbar-height) - 28px) !important;
+    width: var(--sidebar-width, 270px) !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1px solid rgba(226, 232, 240, 0.85) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.03) !important;
+    z-index: 1030 !important;
+    padding: 14px 10px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scroll-behavior: smooth !important;
+    overscroll-behavior: contain !important;
+    transition: width var(--liquid-transition-smooth), transform var(--liquid-transition-smooth), box-shadow var(--liquid-transition-smooth), left var(--liquid-transition-smooth), border-radius var(--liquid-transition-smooth) !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+    .sidebar::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        background: transparent !important;
+    }
+
+/* Sidebar Header Kicker */
+.sidebar-header-kicker {
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+    color: #94a3b8 !important;
+    padding: 4px 12px 10px 12px !important;
+    user-select: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    transition: opacity var(--liquid-transition-fast) !important;
+}
+
+.sidebar.close .sidebar-header-kicker {
+    display: none !important;
+}
+
+#panelbar-container {
+    width: 100% !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+    #panelbar-container::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+
+/* Kendo PanelBar Modern Base */
+#panelBar, #sidebarPanelBar, .sidebar .k-panelbar {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    padding-bottom: 60px !important;
+    margin: 0 !important;
+}
+
+    #panelBar .k-panelbar-item, #sidebarPanelBar .k-panelbar-item {
+        margin: 2px 0 !important;
+        border: none !important;
+        background: transparent !important;
+    }
+
+    /* Root Menu Links */
+    #panelBar > .k-panelbar-item > .k-link,
+    #sidebarPanelBar > .k-panelbar-item > .k-link {
+        display: flex !important;
+        align-items: center !important;
+        padding: 8px 12px !important;
+        font-size: 13.5px !important;
+        font-weight: 500 !important;
+        letter-spacing: -0.15px !important;
+        color: #334155 !important;
+        border-radius: 8px !important;
+        background: transparent !important;
+        transition: transform 0.18s ease !important, opacity 0.18s ease !important, background-color 0.18s ease !important, border-color 0.18s ease !important, box-shadow 0.18s ease !important;
+        border: 1px solid transparent !important;
+        text-decoration: none !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        position: relative !important;
+    }
+
+    /* Defuse default Kendo focus/selection box shadows & background */
+    #panelBar .k-link:focus, #sidebarPanelBar .k-link:focus,
+    #panelBar .k-link.k-state-focused,
+    #panelBar .k-link.k-state-selected {
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    /* Root Item Hover */
+    #panelBar > .k-panelbar-item > .k-link:hover,
+    #sidebarPanelBar > .k-panelbar-item > .k-link:hover {
+        background: rgba(241, 245, 249, 0.85) !important;
+        color: #0f172a !important;
+        border-color: rgba(226, 232, 240, 0.6) !important;
+        transform: none !important;
+    }
+
+    /* Root Item Expanded State */
+    #panelBar > .k-panelbar-item.k-expanded > .k-link,
+    #panelBar > .k-panelbar-item[aria-expanded="true"] > .k-link,
+    #sidebarPanelBar > .k-panelbar-item.k-expanded > .k-link,
+    #sidebarPanelBar > .k-panelbar-item[aria-expanded="true"] > .k-link {
+        background: rgba(241, 245, 249, 0.65) !important;
+        color: #0f172a !important;
+        font-weight: 600 !important;
+        border-color: rgba(226, 232, 240, 0.6) !important;
+    }
+
+    /* Top-Level Menu Icons — Refined 22x22 Badges */
+    #panelBar .menu-icon,
+    #panelBar .k-image,
+    #sidebarPanelBar .menu-icon,
+    #sidebarPanelBar .k-icon {
+        width: 22px !important;
+        height: 22px !important;
+        max-width: 22px !important;
+        max-height: 22px !important;
+        object-fit: contain !important;
+        margin-right: 10px !important;
+        flex-shrink: 0 !important;
+        padding: 4px !important;
+        border-radius: 6px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 12px !important;
+        box-sizing: content-box !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+        transition: transform 0.18s ease !important, opacity 0.18s ease !important, background-color 0.18s ease !important, border-color 0.18s ease !important, box-shadow 0.18s ease !important;
+        opacity: 0.95 !important;
+    }
+
+    #panelBar .k-link:hover .menu-icon,
+    #panelBar .k-link:hover .k-image {
+        opacity: 1 !important;
+        transform: scale(1.04) !important;
+    }
+
+    /* Suppress Kendo Default Expand/Collapse Icons */
+    #panelBar .k-panelbar-collapse:not(.k-panelbar-toggle),
+    #panelBar .k-panelbar-expand:not(.k-panelbar-toggle),
+    #panelBar .k-icon.k-panelbar-item-icon {
+        display: none !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+
+    
+    /* Menu Item Text — Clean Truncation with Ellipsis */
+    #panelBar .k-panelbar-item-text,
+    #sidebarPanelBar .k-panelbar-item-text,
+    #panelBar .k-link > span:not(.menu-icon):not(.k-image):not(.k-panelbar-toggle),
+    #sidebarPanelBar .k-link > span:not(.menu-icon):not(.k-image):not(.k-panelbar-toggle) {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        text-align: left !important;
+    }
+
+    /* Clean Custom Chevron Indicator (Expand/Collapse) */
+    #panelBar .k-panelbar-toggle, #sidebarPanelBar .k-panelbar-toggle {
+        margin-left: auto !important;
+        flex: 0 0 20px !important;
+        flex-shrink: 0 !important;
+        color: var(--liquid-sidebar-text, #64748b) !important;
+        opacity: 0.75 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 20px !important;
+        height: 20px !important;
+        border-radius: 4px !important;
+        background: transparent !important;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s !important;
+        font-size: 11px !important;
+    }
+
+        #panelBar .k-panelbar-toggle:hover, #sidebarPanelBar .k-panelbar-toggle:hover {
+            color: #0f172a !important;
+            background: rgba(0, 0, 0, 0.05) !important;
+        }
+
+        #panelBar .k-panelbar-toggle.expanded,
+        #panelBar .k-panelbar-item.k-expanded > .k-link .k-panelbar-toggle,
+        #panelBar .k-panelbar-item[aria-expanded="true"] > .k-link .k-panelbar-toggle {
+            transform: rotate(90deg) !important;
+            color: #0f172a !important;
+        }
+
+    /* Submenu Group — Modern Connected Tree Guide */
+    #panelBar .k-panelbar-group, #sidebarPanelBar .k-panelbar-group {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-left: 1.5px solid #e2e8f0 !important;
+        margin: 2px 0 6px 23px !important;
+        padding: 2px 0 2px 10px !important;
+        position: relative !important;
+    }
+
+        #panelBar .k-panelbar-group::before {
+            display: none !important;
+        }
+
+        #panelBar .k-panelbar-group .k-panelbar-item {
+            margin: 1px 0 !important;
+        }
+
+        #panelBar .k-panelbar-group .k-link, #sidebarPanelBar .k-panelbar-group .k-link {
+            padding: 6px 10px !important;
+            font-size: 13px !important;
+            font-weight: 450 !important;
+            color: #64748b !important;
+            border-radius: 6px !important;
+            background: transparent !important;
+            transition: transform 0.15s ease !important, opacity 0.15s ease !important, background-color 0.15s ease !important, border-color 0.15s ease !important, box-shadow 0.15s ease !important;
+            box-sizing: border-box !important;
+            border: 1px solid transparent !important;
+            position: relative !important;
+        }
+
+            #panelBar .k-panelbar-group .k-link:hover, #sidebarPanelBar .k-panelbar-group .k-link:hover {
+                background: rgba(241, 245, 249, 0.85) !important;
+                color: #0f172a !important;
+                transform: none !important;
+            }
+
+        /* Submenu Mini Icons */
+        #panelBar .k-panelbar-group .menu-icon,
+        #panelBar .k-panelbar-group .k-image {
+            width: 14px !important;
+            height: 14px !important;
+            max-width: 14px !important;
+            max-height: 14px !important;
+            padding: 2px !important;
+            border-radius: 4px !important;
+            margin-right: 8px !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            color: #94a3b8 !important;
+            opacity: 0.85 !important;
+        }
+
+        #panelBar .k-panelbar-group .k-link:hover .menu-icon,
+        #panelBar .k-panelbar-group .k-link:hover .k-image {
+            opacity: 1 !important;
+            color: #0f172a !important;
+        }
+
+        /* Submenu Active Item (Modern Soft Blue SaaS Pill — NO HARSH BLACK!) */
+        #panelBar .k-panelbar-group .active-menu-item > .k-link,
+        #panelBar .k-panelbar-group .k-panelbar-item.active-menu-item > .k-link,
+        #panelBar .k-panelbar-group .k-link.active-menu-item,
+        #panelBar .k-panelbar-group .k-link.k-selected,
+        #panelBar .k-panelbar-group .k-panelbar-item.k-selected > .k-link,
+        #sidebarPanelBar .k-panelbar-group .k-state-active > .k-link,
+        #sidebarPanelBar .k-panelbar-group .k-panelbar-item.k-state-active > .k-link {
+            background: #eff6ff !important;
+            background-color: #eff6ff !important;
+            color: #1d4ed8 !important;
+            font-weight: 600 !important;
+            border-radius: 6px !important;
+            border: 1px solid rgba(59, 130, 246, 0.25) !important;
+            box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08) !important;
+            transform: none !important;
+            position: relative !important;
+        }
+
+            /* Left Accent Indicator Bar on Active Tree Node */
+            #panelBar .k-panelbar-group .active-menu-item > .k-link::before,
+            #panelBar .k-panelbar-group .k-panelbar-item.active-menu-item > .k-link::before,
+            #panelBar .k-panelbar-group .k-link.active-menu-item::before,
+            #panelBar .k-panelbar-group .k-link.k-selected::before,
+            #panelBar .k-panelbar-group .k-panelbar-item.k-selected > .k-link::before {
+                content: "" !important;
+                position: absolute !important;
+                left: -11.5px !important;
+                top: 3px !important;
+                bottom: 3px !important;
+                width: 3px !important;
+                background: #2563eb !important;
+                border-radius: 999px !important;
+            }
+
+            #panelBar .k-panelbar-group .active-menu-item > .k-link span,
+            #panelBar .k-panelbar-group .active-menu-item > .k-link .k-panelbar-item-text,
+            #panelBar .k-panelbar-group .k-link.k-selected span,
+            #panelBar .k-panelbar-group .k-link.k-selected .k-panelbar-item-text {
+                color: #1d4ed8 !important;
+                font-weight: 600 !important;
+            }
+
+            #panelBar .k-panelbar-group .active-menu-item > .k-link .menu-icon,
+            #panelBar .k-panelbar-group .active-menu-item > .k-link .k-image,
+            #panelBar .k-panelbar-group .k-link.k-selected .menu-icon,
+            #panelBar .k-panelbar-group .k-link.k-selected .k-image {
+                filter: none !important;
+                background: rgba(37, 99, 235, 0.12) !important;
+                color: #2563eb !important;
+                border-color: transparent !important;
+                opacity: 1 !important;
+            }
+
+    /* Active Top-Level Item (If a top-level menu without children is active) */
+    #panelBar > .active-menu-item > .k-link,
+    #panelBar > .k-panelbar-item.active-menu-item > .k-link,
+    #panelBar > .k-panelbar-item.k-selected > .k-link {
+        background: #eff6ff !important;
+        color: #1d4ed8 !important;
+        font-weight: 600 !important;
+        border-radius: 8px !important;
+        border: 1px solid rgba(59, 130, 246, 0.25) !important;
+        box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08) !important;
+    }
+
+        #panelBar > .active-menu-item > .k-link span,
+        #panelBar > .k-panelbar-item.active-menu-item > .k-link span,
+        #panelBar > .k-panelbar-item.k-selected > .k-link span {
+            color: #1d4ed8 !important;
+            font-weight: 600 !important;
+        }
+
+/* ==========================================================================
+   SIDEBAR COLLAPSED (APPLE VISIONOS FLOATING CAPSULE DOCK)
+   ========================================================================== */
+
+.sidebar.close {
+    width: var(--sidebar-collapsed-width, 72px) !important;
+    min-width: var(--sidebar-collapsed-width, 72px) !important;
+    max-width: var(--sidebar-collapsed-width, 72px) !important;
+    padding: 16px 0 !important; /* Zero horizontal padding so items are perfectly centered */
+    border-radius: 36px !important; /* Pure Floating Pill Capsule */
+    left: 16px !important;
+    top: calc(var(--navbar-height) + 14px) !important;
+    height: auto !important;
+    max-height: calc(100vh - var(--navbar-height) - 28px) !important;
+    background: var(--liquid-sidebar-bg) !important;
+    backdrop-filter: var(--liquid-glass-blur) !important;
+    -webkit-backdrop-filter: var(--liquid-glass-blur) !important;
+    border: 1px solid var(--liquid-glass-border-light) !important;
+    box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.75) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+    .sidebar.close #panelbar-container {
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    .sidebar.close #panelBar,
+    .sidebar.close #sidebarPanelBar,
+    .sidebar.close .k-panelbar {
+        width: 100% !important;
+        padding: 0 0 30px 0 !important;
+        margin: 0 !important;
+        list-style: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+        .sidebar.close #panelBar .k-panelbar-item,
+        .sidebar.close #panelBar > .k-panelbar-item,
+        .sidebar.close #sidebarPanelBar .k-panelbar-item,
+        .sidebar.close .k-panelbar .k-panelbar-item {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 6px 0 !important;
+            padding: 0 !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            list-style: none !important;
+            box-sizing: border-box !important;
+        }
+
+        /* Perfect 46x46 Centered Link Button */
+        .sidebar.close #panelBar .k-link,
+        .sidebar.close #sidebarPanelBar .k-link,
+        .sidebar.close .k-panelbar .k-link {
+            width: 46px !important;
+            min-width: 46px !important;
+            max-width: 46px !important;
+            height: 46px !important;
+            min-height: 46px !important;
+            max-height: 46px !important;
+            padding: 0 !important;
+            margin: 0 auto !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 14px !important;
+            text-align: center !important;
+            box-sizing: border-box !important;
+            position: relative !important;
+            transform: none !important;
+            float: none !important;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important, opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important, background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important, border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important, box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
+            .sidebar.close #panelBar .k-link:hover,
+            .sidebar.close #sidebarPanelBar .k-link:hover,
+            .sidebar.close .k-panelbar .k-link:hover {
+                background: rgba(24, 24, 27, 0.08) !important;
+                transform: scale(1.08) !important;
+                box-shadow: 0 4px 12px rgba(24, 24, 27, 0.15) !important;
+            }
+
+        /* HIDE all text content in rail mode so it occupies NO flex space */
+        .sidebar.close #panelBar .k-panelbar-item-text,
+        .sidebar.close #sidebarPanelBar .k-panelbar-item-text,
+        .sidebar.close .k-panelbar .k-panelbar-item-text {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            visibility: hidden !important;
+            font-size: 0 !important;
+            line-height: 0 !important;
+            color: transparent !important;
+        }
+
+        /* HIDE all toggles and chevrons in rail mode */
+        .sidebar.close #panelBar .k-panelbar-toggle,
+        .sidebar.close #panelBar .k-panelbar-toggle-icon,
+        .sidebar.close #panelBar .k-panelbar-collapse,
+        .sidebar.close #panelBar .k-panelbar-expand,
+        .sidebar.close #panelBar .k-icon:not(.menu-icon),
+        .sidebar.close #panelBar .k-svg-icon,
+        .sidebar.close #sidebarPanelBar .k-panelbar-toggle,
+        .sidebar.close #sidebarPanelBar .k-icon:not(.menu-icon),
+        .sidebar.close #sidebarPanelBar .k-svg-icon,
+        .sidebar.close .k-panelbar .k-panelbar-toggle,
+        .sidebar.close .k-panelbar .k-icon:not(.menu-icon),
+        .sidebar.close .k-panelbar .k-svg-icon {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        /* Submenu indentation reset in rail mode */
+        .sidebar.close #panelBar .k-panelbar-group,
+        .sidebar.close #sidebarPanelBar .k-panelbar-group,
+        .sidebar.close .k-panelbar .k-panelbar-group {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        /* Minimized Dock Squircle Badges - Perfectly Centered 32x32 */
+        .sidebar.close #panelBar .menu-icon,
+        .sidebar.close #panelBar .custom-gradient-icon,
+        .sidebar.close #panelBar .k-image,
+        .sidebar.close #sidebarPanelBar .menu-icon,
+        .sidebar.close #sidebarPanelBar .custom-gradient-icon,
+        .sidebar.close .k-panelbar .menu-icon,
+        .sidebar.close .k-panelbar .custom-gradient-icon {
+            width: 32px !important;
+            height: 32px !important;
+            min-width: 32px !important;
+            min-height: 32px !important;
+            max-width: 32px !important;
+            max-height: 32px !important;
+            object-fit: contain !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 10px !important;
+            box-sizing: border-box !important;
+            flex-shrink: 0 !important;
+            position: static !important;
+            transform: none !important;
+            filter: none !important;
+            opacity: 1 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+        }
+
+            .sidebar.close #panelBar .menu-icon i,
+            .sidebar.close #panelBar .custom-gradient-icon i,
+            .sidebar.close #sidebarPanelBar .menu-icon i,
+            .sidebar.close .k-panelbar .menu-icon i {
+                font-size: 15px !important;
+                line-height: 1 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                color: #ffffff !important;
+            }
+
+        /* Active item in collapsed mode - Perfectly Centered Liquid Halo */
+        .sidebar.close #panelBar .k-link.k-selected,
+        .sidebar.close #panelBar .k-panelbar-item.k-selected > .k-link,
+        .sidebar.close #panelBar .active-menu-item > .k-link,
+        .sidebar.close #panelBar .k-panelbar-item.active-menu-item > .k-link,
+        .sidebar.close #sidebarPanelBar .k-link.k-selected,
+        .sidebar.close #sidebarPanelBar .k-panelbar-item.k-selected > .k-link,
+        .sidebar.close #sidebarPanelBar .active-menu-item > .k-link,
+        .sidebar.close #sidebarPanelBar .k-panelbar-item.active-menu-item > .k-link,
+        .sidebar.close .k-panelbar .k-link.k-selected,
+        .sidebar.close .k-panelbar .k-panelbar-item.k-selected > .k-link {
+            background: rgba(14, 165, 233, 0.16) !important;
+            background-color: rgba(14, 165, 233, 0.16) !important;
+            border: 1.5px solid rgba(14, 165, 233, 0.38) !important;
+            box-shadow: 0 4px 14px -2px rgba(14, 165, 233, 0.3) !important;
+            border-radius: 14px !important;
+            width: 44px !important;
+            height: 44px !important;
+            margin: 0 auto !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+            .sidebar.close #panelBar .k-link.k-selected .menu-icon,
+            .sidebar.close #panelBar .k-panelbar-item.k-selected > .k-link .menu-icon,
+            .sidebar.close #panelBar .active-menu-item > .k-link .menu-icon,
+            .sidebar.close #sidebarPanelBar .k-link.k-selected .menu-icon,
+            .sidebar.close .k-panelbar .k-link.k-selected .menu-icon {
+                margin: 0 auto !important;
+                filter: none !important;
+                transform: none !important;
+            }
+
+/* ==========================================================================
+
+   4. MAIN CONTENT & BREADCRUMBS
+
+   ========================================================================== */
+
+
+
+.main-content {
+
+    margin-left: calc(var(--sidebar-width, 268px) + 28px) !important;
+
+    width: calc(100% - var(--sidebar-width, 268px) - 44px) !important;
+
+    min-height: calc(100vh - var(--navbar-height) - 30px);
+
+    padding: 16px 0 40px 0;
+
+    transition: transform var(--liquid-transition-smooth) !important, opacity var(--liquid-transition-smooth) !important, background-color var(--liquid-transition-smooth) !important, border-color var(--liquid-transition-smooth) !important, box-shadow var(--liquid-transition-smooth) !important;
+
+}
+
+
+
+.sidebar.close ~ .main-content {
+
+    margin-left: calc(var(--sidebar-collapsed-width, 68px) + 28px) !important;
+
+    width: calc(100% - var(--sidebar-collapsed-width, 68px) - 44px) !important;
+
+}
+
+
+
+.dashboard-content {
+
+    margin-top: calc(var(--navbar-height) + 16px) !important;
+
+    margin-left: 0 !important;
+
+}
+
+
+
+/* Breadcrumb Styling */
+
+#breadcrumb,
+
+.breadcrumb {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+
+    background: var(--liquid-glass-surface) !important;
+
+    backdrop-filter: var(--liquid-glass-blur) !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-pill) !important;
+
+    padding: 8px 18px !important;
+
+    margin-bottom: 20px !important;
+
+    box-shadow: var(--liquid-shadow-sm) !important;
+
+    width: fit-content !important;
+
+}
+
+
+
+.breadcrumb a,
+
+.breadcrumb-item a,
+
+.k-breadcrumb-link {
+
+    color: var(--liquid-text-secondary) !important;
+
+    font-size: 13px !important;
+
+    font-weight: 500 !important;
+
+    text-decoration: none !important;
+
+    transition: color var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.breadcrumb a:hover,
+
+.k-breadcrumb-link:hover {
+
+    color: var(--liquid-primary) !important;
+
+}
+
+
+
+.breadcrumb-item.active,
+
+.k-breadcrumb-item-current {
+
+    color: var(--liquid-primary) !important;
+
+    font-weight: 600 !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   5. KENDO GRID LIQUID STYLING
+
+   ========================================================================== */
+
+
+
+.k-grid {
+
+    background: var(--liquid-glass-surface) !important;
+
+    backdrop-filter: var(--liquid-glass-blur) !important;
+
+    -webkit-backdrop-filter: var(--liquid-glass-blur) !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-lg) !important;
+
+    box-shadow: var(--liquid-shadow-md) !important;
+
+    overflow: hidden !important;
+
+}
+
+
+
+/* Grid Toolbar */
+
+.k-grid-toolbar,
+
+.k-toolbar {
+
+    background: rgba(255, 255, 255, 0.6) !important;
+
+    border-bottom: 1px solid var(--liquid-glass-border) !important;
+
+    padding: 12px 18px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+}
+
+
+
+/* Grid Search Input inside Toolbar */
+
+.k-grid-toolbar .k-searchbox,
+
+.k-grid-toolbar .k-textbox {
+
+    background: #ffffff !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-pill) !important;
+
+    padding: 6px 14px !important;
+
+    box-shadow: var(--liquid-shadow-sm) !important;
+
+    width: 240px !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.k-grid-toolbar .k-searchbox:focus-within,
+
+.k-grid-toolbar .k-textbox:focus-within {
+
+    border-color: var(--liquid-primary) !important;
+
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.15) !important;
+
+    width: 280px !important;
+
+}
+
+
+
+/* Table Header */
+
+.k-grid-header {
+
+    background: #f8fafc !important;
+
+    border-bottom: 1px solid var(--liquid-glass-border) !important;
+
+}
+
+
+
+.k-grid-header th.k-header {
+
+    background: #f8fafc !important;
+
+    color: var(--liquid-text-primary) !important;
+
+    font-size: 13px !important;
+
+    font-weight: 600 !important;
+
+    padding: 12px 16px !important;
+
+    border-color: var(--liquid-glass-border) !important;
+
+    text-transform: capitalize !important;
+
+}
+
+
+
+/* Table Body Rows */
+
+.k-grid-table td {
+
+    padding: 12px 16px !important;
+
+    font-size: 13.5px !important;
+
+    color: var(--liquid-text-primary) !important;
+
+    border-color: rgba(226, 232, 240, 0.6) !important;
+
+    vertical-align: middle !important;
+
+}
+
+
+
+.k-grid-table tr:hover {
+
+    background: rgba(24, 24, 27, 0.04) !important;
+
+}
+
+
+
+.k-grid-table tr.k-alt {
+
+    background: rgba(248, 250, 252, 0.5) !important;
+
+}
+
+
+
+/* Row Action Buttons (Apple iOS Tinted Glass Squircles) */
+
+.k-grid-table .btn-sm,
+
+.k-grid-table .k-grid-edit-command,
+
+.edit-btn,
+
+.edit-button,
+
+.delete-btn,
+
+.remove-button,
+
+.download-btn,
+
+.preview-button,
+
+.run-btn,
+
+.change-password,
+
+.child-button,
+
+.removechild-button,
+
+.excel-button,
+
+.extract-button {
+
+    width: 34px !important;
+
+    height: 34px !important;
+
+    min-width: 34px !important;
+
+    padding: 0 !important;
+
+    border-radius: 9px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    font-size: 13.5px !important;
+
+    margin: 0 3px !important;
+
+    cursor: pointer !important;
+
+    box-shadow: var(--liquid-shadow-sm) !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+    border-width: 1px !important;
+
+    border-style: solid !important;
+
+}
+
+
+
+/* Edit Button - Apple Indigo Tint */
+
+.edit-btn,
+
+.edit-button,
+
+.k-grid-edit-command,
+
+.btn-primary.edit-btn,
+
+.btn-primary.edit-button {
+
+    background: rgba(24, 24, 27, 0.1) !important;
+
+    color: #18181b !important;
+
+    border-color: rgba(24, 24, 27, 0.22) !important;
+
+}
+
+
+
+.edit-btn:hover,
+
+.edit-button:hover,
+
+.k-grid-edit-command:hover {
+
+    background: #18181b !important;
+
+    color: #ffffff !important;
+
+    transform: translateY(-2px) scale(1.06) !important;
+
+    box-shadow: 0 6px 16px -2px rgba(24, 24, 27, 0.4) !important;
+
+}
+
+
+
+/* Delete / Remove Button - Apple Rose Tint */
+
+.delete-btn,
+
+.remove-button,
+
+.btn-danger.delete-btn,
+
+.btn-danger.remove-button,
+
+.btn-danger {
+
+    background: rgba(239, 68, 68, 0.1) !important;
+
+    color: #ef4444 !important;
+
+    border-color: rgba(239, 68, 68, 0.22) !important;
+
+}
+
+
+
+.delete-btn:hover,
+
+.remove-button:hover,
+
+.btn-danger:hover {
+
+    background: #ef4444 !important;
+
+    color: #ffffff !important;
+
+    transform: translateY(-2px) scale(1.06) !important;
+
+    box-shadow: 0 6px 16px -2px rgba(239, 68, 68, 0.4) !important;
+
+}
+
+
+
+/* Download / Preview / Success Button - Apple Emerald Tint */
+
+.download-btn,
+
+.preview-button,
+
+.btn-success.download-btn,
+
+.btn-success {
+
+    background: rgba(16, 185, 129, 0.1) !important;
+
+    color: #10b981 !important;
+
+    border-color: rgba(16, 185, 129, 0.22) !important;
+
+}
+
+
+
+.download-btn:hover,
+
+.preview-button:hover,
+
+.btn-success:hover {
+
+    background: #10b981 !important;
+
+    color: #ffffff !important;
+
+    transform: translateY(-2px) scale(1.06) !important;
+
+    box-shadow: 0 6px 16px -2px rgba(16, 185, 129, 0.4) !important;
+
+}
+
+
+
+/* Grid Pager — Apple iOS Segmented Control & Frosted Bar */
+
+.k-pager {
+
+    background: rgba(255, 255, 255, 0.8) !important;
+
+    backdrop-filter: blur(12px) !important;
+
+    -webkit-backdrop-filter: blur(12px) !important;
+
+    border-top: 1px solid var(--liquid-glass-border) !important;
+
+    padding: 10px 18px !important;
+
+    font-size: 13px !important;
+
+    color: var(--liquid-text-secondary) !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+
+}
+
+
+
+.k-pager .k-pager-numbers .k-link {
+
+    border-radius: 9px !important;
+
+    margin: 0 3px !important;
+
+    color: var(--liquid-text-secondary) !important;
+
+    min-width: 32px !important;
+
+    height: 32px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    font-weight: 500 !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+    border: 1px solid transparent !important;
+
+}
+
+
+
+.k-pager .k-pager-numbers .k-link:hover {
+
+    background: rgba(24, 24, 27, 0.08) !important;
+
+    color: var(--liquid-primary) !important;
+
+}
+
+
+
+.k-pager .k-pager-numbers .k-selected,
+
+.k-pager .k-pager-numbers .k-link.k-selected {
+
+    background: var(--liquid-primary-gradient) !important;
+
+    color: #ffffff !important;
+
+    font-weight: 600 !important;
+
+    border-radius: 9px !important;
+
+    min-width: 32px !important;
+
+    height: 32px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    box-shadow: 0 3px 10px rgba(24, 24, 27, 0.35) !important;
+
+}
+
+
+
+/* Navigation arrows (|<<, <, >, >>|) */
+
+.k-pager .k-pager-nav {
+
+    border-radius: 9px !important;
+
+    min-width: 32px !important;
+
+    height: 32px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    color: var(--liquid-text-muted) !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.k-pager .k-pager-nav:hover:not(.k-disabled) {
+
+    background: rgba(24, 24, 27, 0.08) !important;
+
+    color: var(--liquid-primary) !important;
+
+}
+
+
+
+/* Page Size Dropdown Capsule */
+
+.k-pager-sizes {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+
+}
+
+
+
+.k-pager-sizes .k-dropdown,
+
+.k-pager-sizes .k-picker,
+
+.k-pager-sizes .k-dropdownlist {
+
+    background: #ffffff !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-pill) !important;
+
+    box-shadow: var(--liquid-shadow-sm) !important;
+
+    padding: 2px 6px !important;
+
+}
+
+
+
+.k-pager-sizes .k-dropdown .k-input-inner,
+
+.k-pager-sizes .k-picker .k-input-inner {
+
+    padding: 4px 8px !important;
+
+    font-weight: 600 !important;
+
+    font-size: 13px !important;
+
+    color: var(--liquid-text-primary) !important;
+
+}
+
+
+
+.k-pager-info {
+
+    color: var(--liquid-text-muted) !important;
+
+    font-size: 12.5px !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   6. KENDO BUTTONS & FORM ACTION TOOLBARS
+
+   ========================================================================== */
+
+
+
+/* Primary Action Buttons (Unified Apple Capsule) */
+
+#textButton,
+
+.btn#textButton,
+
+.redirectbtn,
+
+.btn-primary:not(.edit-btn):not(.btn-sm),
+
+.k-button-solid-primary,
+
+button:contains("New"),
+
+.btn:contains("New") {
+
+    background: var(--liquid-primary-gradient) !important;
+
+    color: #ffffff !important;
+
+    border: none !important;
+
+    border-radius: 12px !important;
+
+    padding: 9px 22px !important;
+
+    font-size: 13.5px !important;
+
+    font-weight: 600 !important;
+
+    letter-spacing: 0.2px !important;
+
+    box-shadow: var(--liquid-primary-glow) !important;
+
+    cursor: pointer !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+
+}
+
+
+
+#textButton:hover,
+
+.redirectbtn:hover,
+
+.btn-primary:hover,
+
+.k-button-solid-primary:hover {
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 10px 28px -4px rgba(24, 24, 27, 0.45) !important;
+
+}
+
+
+
+#textButton:active,
+
+.btn-primary:active {
+
+    transform: translateY(1px);
+
+}
+
+
+
+/* Cancel / Secondary Form Buttons */
+
+.cancel-form,
+
+.btn-secondary,
+
+.k-button-solid-base {
+
+    background: #ffffff !important;
+
+    color: var(--liquid-text-secondary) !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-md) !important;
+
+    padding: 9px 20px !important;
+
+    font-size: 13.5px !important;
+
+    font-weight: 500 !important;
+
+    cursor: pointer !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.cancel-form:hover,
+
+.btn-secondary:hover {
+
+    background: #f8fafc !important;
+
+    border-color: #cbd5e1 !important;
+
+    color: var(--liquid-text-primary) !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   7. KENDO INPUTS & FORM CONTROLS
+
+   ========================================================================== */
+
+
+
+/* Text inputs, TextAreas, Pickers */
+
+.k-input.k-textbox,
+
+.k-input.k-textarea,
+
+.k-input.k-numerictextbox,
+
+.k-picker,
+
+.form-control,
+
+.form-control1 {
+
+    background: #ffffff !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-md) !important;
+
+    padding: 3px 8px !important;
+
+    box-shadow: var(--liquid-shadow-sm) !important;
+
+    transition: border-color var(--liquid-transition-fast), box-shadow var(--liquid-transition-fast) !important;
+
+    font-size: 13.5px !important;
+
+}
+
+
+
+.k-input.k-textbox:focus-within,
+
+.k-input.k-textarea:focus-within,
+
+.k-picker:focus-within,
+
+.form-control:focus,
+
+.form-control1:focus {
+
+    border-color: var(--liquid-primary) !important;
+
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.16) !important;
+
+}
+
+
+
+.k-input-inner {
+
+    padding: 8px 10px !important;
+
+    font-size: 13.5px !important;
+
+    color: var(--liquid-text-primary) !important;
+
+}
+
+
+
+.k-input-inner::placeholder {
+
+    color: var(--liquid-text-muted) !important;
+
+}
+
+
+
+/* Form Labels */
+
+.form-label-text,
+
+.form-label {
+
+    font-size: 13px !important;
+
+    font-weight: 600 !important;
+
+    color: var(--liquid-text-primary) !important;
+
+    margin-bottom: 6px !important;
+
+    display: inline-block !important;
+
+}
+
+
+
+/* Form Card Container (.listsection) */
+
+.listsection {
+
+    background: var(--liquid-glass-surface) !important;
+
+    backdrop-filter: var(--liquid-glass-blur) !important;
+
+    -webkit-backdrop-filter: var(--liquid-glass-blur) !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-lg) !important;
+
+    box-shadow: var(--liquid-shadow-md) !important;
+
+    padding: 24px !important;
+
+    margin-bottom: 24px !important;
+
+}
+
+
+
+/* Dropdown & Autocomplete Popups (Strictly excluding tooltips) */
+
+.k-popup:not(.k-tooltip),
+
+.k-animation-container .k-list-container {
+
+    background: var(--liquid-glass-surface-elevated) !important;
+
+    backdrop-filter: var(--liquid-glass-blur) !important;
+
+    -webkit-backdrop-filter: var(--liquid-glass-blur) !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-md) !important;
+
+    box-shadow: var(--liquid-shadow-modal) !important;
+
+    padding: 6px !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   LIQUID iOS TOOLTIP STYLING (Apple Dynamic Obsidian Dark Glass)
+
+   ========================================================================== */
+
+
+
+.k-tooltip,
+
+.k-widget.k-tooltip,
+
+div.k-tooltip.k-popup {
+
+    background: rgba(15, 23, 42, 0.93) !important;
+
+    backdrop-filter: blur(20px) saturate(190%) !important;
+
+    -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+
+    border-radius: 9px !important;
+
+    box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.45), 0 4px 10px -2px rgba(0, 0, 0, 0.25) !important;
+
+    padding: 6px 14px !important;
+
+    font-size: 12px !important;
+
+    font-weight: 500 !important;
+
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+
+    letter-spacing: 0.2px !important;
+
+    z-index: 12000 !important;
+
+    pointer-events: none !important;
+
+}
+
+
+
+.k-tooltip .k-tooltip-content,
+
+div.k-tooltip.k-popup .k-tooltip-content {
+
+    color: #ffffff !important;
+
+    font-size: 12px !important;
+
+    font-weight: 500 !important;
+
+    padding: 0 !important;
+
+    line-height: 1.4 !important;
+
+    text-align: center !important;
+
+}
+
+
+
+/* Callout Arrows (Matching Apple Dark Glass) */
+
+.k-tooltip .k-callout,
+
+div.k-tooltip.k-popup .k-callout {
+
+    color: rgba(15, 23, 42, 0.93) !important;
+
+    border-color: transparent !important;
+
+}
+
+
+
+.k-tooltip .k-callout-n,
+
+div.k-tooltip.k-popup .k-callout-n {
+
+    border-bottom-color: rgba(15, 23, 42, 0.93) !important;
+
+}
+
+
+
+.k-tooltip .k-callout-s,
+
+div.k-tooltip.k-popup .k-callout-s {
+
+    border-top-color: rgba(15, 23, 42, 0.93) !important;
+
+}
+
+
+
+.k-tooltip .k-callout-w,
+
+div.k-tooltip.k-popup .k-callout-w {
+
+    border-right-color: rgba(15, 23, 42, 0.93) !important;
+
+}
+
+
+
+.k-tooltip .k-callout-e,
+
+div.k-tooltip.k-popup .k-callout-e {
+
+    border-left-color: rgba(15, 23, 42, 0.93) !important;
+
+}
+
+
+
+.k-popup .k-list-item {
+
+    border-radius: var(--liquid-radius-sm) !important;
+
+    padding: 8px 12px !important;
+
+    font-size: 13px !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.k-popup .k-list-item:hover,
+
+.k-popup .k-list-item.k-state-hover {
+
+    background: rgba(24, 24, 27, 0.08) !important;
+
+    color: var(--liquid-primary) !important;
+
+}
+
+
+
+.k-popup .k-list-item.k-selected,
+
+.k-popup .k-list-item.k-state-selected {
+
+    background: var(--liquid-primary-gradient) !important;
+
+    color: #ffffff !important;
+
+}
+
+
+
+/* MultiSelect Tags */
+
+.k-chip-solid-base,
+
+.k-multiselect .k-chip {
+
+    background: rgba(24, 24, 27, 0.1) !important;
+
+    color: var(--liquid-primary) !important;
+
+    border: 1px solid rgba(24, 24, 27, 0.2) !important;
+
+    border-radius: var(--liquid-radius-pill) !important;
+
+    font-size: 12px !important;
+
+    font-weight: 500 !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   8. KENDO WINDOWS, MODALS & POPUPS
+
+   ========================================================================== */
+
+
+
+.k-window {
+
+    background: var(--liquid-glass-surface-elevated) !important;
+
+    backdrop-filter: blur(20px) !important;
+
+    -webkit-backdrop-filter: blur(20px) !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-lg) !important;
+
+    box-shadow: var(--liquid-shadow-modal) !important;
+
+    overflow: hidden !important;
+
+}
+
+
+
+.k-window-titlebar {
+
+    background: #f8fafc !important;
+
+    border-bottom: 1px solid var(--liquid-glass-border) !important;
+
+    padding: 14px 20px !important;
+
+    font-size: 15px !important;
+
+    font-weight: 600 !important;
+
+    color: var(--liquid-text-primary) !important;
+
+}
+
+
+
+.k-window-content {
+
+    padding: 20px !important;
+
+}
+
+
+
+/* Modal Backdrop Blur */
+
+.k-overlay {
+
+    background: rgba(15, 23, 42, 0.45) !important;
+
+    backdrop-filter: blur(8px) !important;
+
+    -webkit-backdrop-filter: blur(8px) !important;
+
+}
+
+
+
+/* Delete Popup Dialog */
+
+.deletepopup {
+
+    padding: 10px 4px !important;
+
+}
+
+
+
+#ConfirmMessage {
+
+    font-size: 15px !important;
+
+    color: var(--liquid-text-primary) !important;
+
+    margin-bottom: 16px !important;
+
+}
+
+
+
+#confirmDeleteBtn {
+
+    background: var(--liquid-danger) !important;
+
+    color: #ffffff !important;
+
+    border: none !important;
+
+    border-radius: var(--liquid-radius-md) !important;
+
+    padding: 8px 22px !important;
+
+    font-weight: 600 !important;
+
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+
+}
+
+
+
+#cancelDeleteBtn {
+
+    background: #ffffff !important;
+
+    color: var(--liquid-text-secondary) !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-md) !important;
+
+    padding: 8px 20px !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   9. KENDO TILELAYOUT & DASHBOARD CARDS (LIQUID HARMONIZATION)
+
+   ========================================================================== */
+
+
+
+#Dashboard {
+
+    background: transparent !important;
+
+    padding: 0 !important;
+
+    border: none !important;
+
+}
+
+
+
+.k-tilelayout {
+
+    align-items: stretch !important;
+
+}
+
+
+
+.k-tilelayout-item {
+
+    background: var(--liquid-glass-surface) !important;
+
+    backdrop-filter: var(--liquid-glass-blur) !important;
+
+    -webkit-backdrop-filter: var(--liquid-glass-blur) !important;
+
+    border: 1px solid rgba(148, 163, 184, 0.28) !important;
+
+    border-radius: var(--liquid-radius-lg) !important;
+
+    box-shadow: var(--liquid-shadow-md) !important;
+
+    overflow: visible !important;
+
+    min-height: 0 !important;
+
+    transition: box-shadow var(--liquid-transition-fast), border-color var(--liquid-transition-fast) !important;
+
+    display: flex;
+
+    flex-direction: column !important;
+
+}
+
+.k-tilelayout-item[style*="display: none"],
+.k-tilelayout-item.k-hidden {
+    display: none !important;
+}
+
+
+
+.k-tilelayout-item:hover {
+
+    box-shadow: var(--liquid-shadow-lg) !important;
+
+    border-color: rgba(24, 24, 27, 0.28) !important;
+
+}
+
+
+
+.k-tilelayout-item-header {
+    cursor: grab !important;
+    user-select: none !important;
+
+    background: rgba(248, 250, 252, 0.8) !important;
+
+    backdrop-filter: blur(10px) !important;
+
+    -webkit-backdrop-filter: blur(10px) !important;
+
+    border-bottom: 1px solid var(--liquid-glass-border) !important;
+
+    padding: 12px 18px !important;
+
+    font-size: 14.5px !important;
+
+    font-weight: 600 !important;
+
+    color: var(--liquid-text-primary) !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+}
+
+
+
+.k-tilelayout-item-body {
+
+    padding: 12px 14px !important;
+
+    flex: 1 1 auto !important;
+
+    min-height: 0 !important;
+
+    overflow: hidden !important;
+
+    border-radius: 0 0 var(--liquid-radius-lg) var(--liquid-radius-lg) !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    background: transparent !important;
+
+}
+
+
+
+/* Base Tile Container inside Item Body */
+
+.tile-box {
+
+    background: transparent !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+
+    height: 100% !important;
+
+    width: 100% !important;
+
+    padding: 0 !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+}
+
+
+
+/* KPI Box, Notification Box, Link Box */
+
+.kpi-box,
+
+.notification-box,
+
+.link-box {
+
+    background: transparent !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    justify-content: center !important;
+
+    align-items: center !important;
+
+    height: 100% !important;
+
+    padding: 10px !important;
+
+    text-align: center !important;
+
+}
+
+
+
+/* Query Text Badge Pill */
+
+.kpi-box .query-text,
+
+.notification-box .query-text {
+
+    font-size: 13px !important;
+
+    font-weight: 600 !important;
+
+    color: var(--liquid-primary) !important;
+
+    background: rgba(24, 24, 27, 0.08) !important;
+
+    border: 1px solid rgba(24, 24, 27, 0.16) !important;
+
+    border-radius: var(--liquid-radius-pill) !important;
+
+    padding: 5px 16px !important;
+
+    margin-bottom: 12px !important;
+
+    display: inline-block !important;
+
+    max-width: 90% !important;
+
+    word-break: break-word !important;
+
+    letter-spacing: 0.2px !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.kpi-box:hover .query-text,
+
+.notification-box:hover .query-text {
+
+    background: rgba(24, 24, 27, 0.15) !important;
+
+    transform: translateY(-1px);
+
+}
+
+
+
+/* Count Value Number */
+
+.kpi-box .count-value,
+
+.notification-box .count-value {
+
+    font-size: 2.8rem !important;
+
+    font-weight: 700 !important;
+
+    line-height: 1.1 !important;
+
+    letter-spacing: -1px !important;
+
+    font-variant-numeric: tabular-nums !important;
+
+}
+
+
+
+.kpi-box .count-status {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    gap: 10px !important;
+
+    margin-top: 6px !important;
+
+}
+
+
+
+.kpi-box .status-icon {
+
+    font-size: 1.8rem !important;
+
+    line-height: 1 !important;
+
+    transition: transform var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.kpi-box:hover .status-icon {
+
+    transform: scale(1.15);
+
+}
+
+
+
+/* Status Variations */
+
+.kpi-box.success .count-value,
+
+.kpi-box.success .status-icon {
+
+    color: var(--liquid-success) !important;
+
+}
+
+
+
+.kpi-box.warning .count-value,
+
+.kpi-box.warning .status-icon {
+
+    color: var(--liquid-warning) !important;
+
+}
+
+
+
+.kpi-box.fail .count-value,
+
+.kpi-box.fail .status-icon,
+
+.notification-box .count-value {
+
+    color: var(--liquid-danger) !important;
+
+}
+
+
+
+/* KPI Links Section */
+
+.kpi-links {
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: center !important;
+
+    gap: 6px !important;
+
+    margin-top: 12px !important;
+
+    padding: 10px 14px !important;
+
+    border-top: 1px solid var(--liquid-glass-border) !important;
+
+    width: 100% !important;
+
+}
+
+
+
+.kpi-report-anchor,
+
+.kpi-form-anchor {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    gap: 6px !important;
+
+    font-weight: 500 !important;
+
+    font-size: 13px !important;
+
+    color: var(--liquid-primary) !important;
+
+    text-decoration: none !important;
+
+    padding: 4px 12px !important;
+
+    border-radius: var(--liquid-radius-pill) !important;
+
+    background: rgba(24, 24, 27, 0.06) !important;
+
+    border: 1px solid rgba(24, 24, 27, 0.12) !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.kpi-report-anchor:hover,
+
+.kpi-form-anchor:hover {
+
+    background: rgba(24, 24, 27, 0.14) !important;
+
+    color: var(--liquid-primary-hover) !important;
+
+    transform: translateY(-1px);
+
+}
+
+
+
+.kpi-report-anchor .kpi-link-label,
+
+.kpi-form-anchor .kpi-link-label {
+
+    color: inherit !important;
+
+    text-decoration: none !important;
+
+}
+
+
+
+/* KPI Sub-Links inside Grid Cells */
+
+.kpi-title-cell {
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 4px !important;
+
+    padding: 4px 0 !important;
+
+}
+
+
+
+.kpi-title-text {
+
+    font-weight: 600 !important;
+
+    font-size: 13px !important;
+
+    color: var(--liquid-text-primary) !important;
+
+}
+
+
+
+.kpi-sub-links {
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 4px !important;
+
+}
+
+
+
+.kpi-sub-link {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    gap: 6px !important;
+
+    font-size: 12px !important;
+
+    color: var(--liquid-primary) !important;
+
+    text-decoration: none !important;
+
+    transition: color var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.kpi-sub-link:hover {
+
+    color: var(--liquid-primary-hover) !important;
+
+    text-decoration: underline !important;
+
+}
+
+
+
+/* Embedded Grids inside Tile Containers */
+
+.tile-box .k-grid {
+
+    border: none !important;
+
+    border-radius: 0 !important;
+
+    background: transparent !important;
+
+    box-shadow: none !important;
+
+    height: 100% !important;
+
+}
+
+
+
+.tile-box .k-grid-header {
+
+    background: rgba(248, 250, 252, 0.7) !important;
+
+    border-bottom: 1px solid var(--liquid-glass-border) !important;
+
+}
+
+
+
+.tile-box .k-grid-toolbar {
+
+    background: transparent !important;
+
+    border-bottom: 1px solid var(--liquid-glass-border) !important;
+
+    padding: 6px 12px !important;
+
+}
+
+
+
+/* Links Grid List Items */
+
+.permission-link {
+
+    color: var(--liquid-primary) !important;
+
+    font-weight: 500 !important;
+
+    text-decoration: none !important;
+
+    transition: color var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.permission-link:hover {
+
+    color: var(--liquid-primary-hover) !important;
+
+    text-decoration: underline !important;
+
+}
+
+
+
+.save-indicator {
+
+    position: fixed;
+
+    bottom: 24px;
+
+    right: 24px;
+
+    background: var(--liquid-glass-surface-elevated);
+
+    backdrop-filter: var(--liquid-glass-blur);
+
+    -webkit-backdrop-filter: var(--liquid-glass-blur);
+
+    border: 1px solid var(--liquid-glass-border);
+
+    padding: 10px 20px;
+
+    border-radius: var(--liquid-radius-pill);
+
+    box-shadow: var(--liquid-shadow-lg);
+
+    font-size: 13.5px;
+
+    font-weight: 600;
+
+    color: var(--liquid-success);
+
+    z-index: 9999;
+
+    display: none;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+
+/* ==========================================================================
+
+   10. TABSTRIP LIQUID STYLING
+
+   ========================================================================== */
+
+
+
+.k-tabstrip {
+
+    background: transparent !important;
+
+    border: none !important;
+
+}
+
+
+
+.k-tabstrip-items-wrapper {
+
+    background: var(--liquid-glass-surface) !important;
+
+    border-radius: var(--liquid-radius-pill) !important;
+
+    padding: 6px !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    display: inline-flex !important;
+
+    box-shadow: var(--liquid-shadow-sm) !important;
+
+    margin-bottom: 18px !important;
+
+}
+
+
+
+.k-tabstrip-items .k-item {
+
+    border: none !important;
+
+    border-radius: var(--liquid-radius-pill) !important;
+
+    padding: 8px 18px !important;
+
+    font-size: 13px !important;
+
+    font-weight: 500 !important;
+
+    color: var(--liquid-text-secondary) !important;
+
+    background: transparent !important;
+
+    transition: transform var(--liquid-transition-fast) !important, opacity var(--liquid-transition-fast) !important, background-color var(--liquid-transition-fast) !important, border-color var(--liquid-transition-fast) !important, box-shadow var(--liquid-transition-fast) !important;
+
+}
+
+
+
+.k-tabstrip-items .k-item.k-active {
+
+    background: var(--liquid-primary-gradient) !important;
+
+    color: #ffffff !important;
+
+    box-shadow: var(--liquid-primary-glow) !important;
+
+}
+
+
+
+.k-tabstrip-content {
+
+    background: var(--liquid-glass-surface) !important;
+
+    backdrop-filter: var(--liquid-glass-blur) !important;
+
+    border: 1px solid var(--liquid-glass-border) !important;
+
+    border-radius: var(--liquid-radius-lg) !important;
+
+    box-shadow: var(--liquid-shadow-md) !important;
+
+    padding: 24px !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   11. RESPONSIVE BREAKPOINTS
+
+   ========================================================================== */
+
+
+
+@media (max-width: 992px) {
+
+    .sidebar {
+
+        left: -300px !important;
+
+    }
+
+
+
+    .sidebar.open {
+
+        left: 14px !important;
+
+    }
+
+
+
+    .main-content,
+
+    .sidebar.close ~ .main-content {
+
+        margin-left: 14px !important;
+
+        width: calc(100% - 28px) !important;
+
+    }
+
+}
+
+
+
+/* ==========================================================================
+
+   17. COMPLETE ERADICATION OF LEGACY DARK BLUE (#2e37a4 / #1a237e / #283593)
+
+   ========================================================================== */
+
+
+
+/* Crisp Jet Black Form Labels */
+
+.language-form,
+
+label.language-form,
+
+.main-section label,
+
+.form-label,
+
+label,
+
+.k-form-label,
+
+.listsection label,
+
+.form-label1,
+
+.field-label {
+
+    color: #09090b !important;
+
+    font-weight: 600 !important;
+
+    letter-spacing: -0.1px !important;
+
+}
+
+
+
+/* Solid Jet Black Primary & Search Buttons */
+
+.btn-primary,
+
+#applyFilters,
+
+.form-submit .btn-primary,
+
+button.btn-primary,
+
+.k-button-solid-primary,
+
+.btn-search,
+
+button.search-btn {
+
+    background: #18181b !important;
+
+    background-color: #18181b !important;
+
+    border-color: #18181b !important;
+
+    color: #ffffff !important;
+
+    border-radius: 12px !important;
+
+    font-weight: 500 !important;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
+
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+}
+
+
+
+.btn-primary:hover,
+
+#applyFilters:hover,
+
+.form-submit .btn-primary:hover,
+
+button.btn-primary:hover,
+
+.k-button-solid-primary:hover,
+
+.btn-search:hover,
+
+button.search-btn:hover {
+
+    background: #000000 !important;
+
+    background-color: #000000 !important;
+
+    border-color: #000000 !important;
+
+    color: #ffffff !important;
+
+    transform: translateY(-1px) !important;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+
+}
+
+
+
+.btn-primary:active,
+
+#applyFilters:active,
+
+.form-submit .btn-primary:active {
+
+    transform: translateY(0) scale(0.98) !important;
+
+}
+
+
+
+/* Remove Blue Tint from All Sidebar & Menu SVG Icons */
+
+#panelBar .menu-icon,
+
+#panelBar .k-image,
+
+.sidebar .menu-icon,
+
+.sidebar img.menu-icon {
+
+    filter: none !important;
+
+    opacity: 0.85 !important;
+
+}
+
+
+
+#panelBar .k-link:hover .menu-icon,
+
+#panelBar .k-link:hover .k-image,
+
+.sidebar .k-link:hover .menu-icon {
+
+    filter: none !important;
+
+    opacity: 1 !important;
+
+}
+
+
+
+#panelBar > .active-menu-item > .k-link .menu-icon,
+
+#panelBar > .active-menu-item > .k-link .k-image {
+
+    filter: none !important;
+
+    opacity: 1 !important;
+
+}
+
+
+
+#panelBar .k-panelbar-group .active-menu-item > .k-link .menu-icon,
+
+#panelBar .k-panelbar-group .active-menu-item > .k-link .k-image,
+
+#panelBar .k-panelbar-group .k-link.k-selected .menu-icon,
+
+#panelBar .k-panelbar-group .k-link.k-selected .k-image,
+
+.sidebar .k-panelbar-group .active-menu-item > .k-link .menu-icon {
+
+    filter: none !important;
+
+    opacity: 1 !important;
+
+    color: #2563eb !important;
+
+}
+
+
+
+/* Eradicate #2e37a4 / dark blue from active sidebar menu items */
+
+#sidebarPanelBar .k-state-active,
+
+#sidebarPanelBar .k-panelbar-item.k-state-active,
+
+#sidebarPanelBar .k-state-active > .k-link,
+
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link {
+
+    color: #ffffff !important;
+
+}
+
+
+
+#sidebarPanelBar .k-state-active > .k-link span,
+
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link span,
+
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-link span,
+
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-link span:not(.k-icon),
+
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-panelbar-item-text {
+
+    color: #ffffff !important;
+
+    font-weight: 600 !important;
+
+}
+
+
+
+#sidebarPanelBar .k-state-active > .k-link .k-icon,
+
+#sidebarPanelBar .k-panelbar-item.k-state-active > .k-link .k-icon,
+
+#sidebarPanelBar .k-panelbar-item.k-state-active .k-icon {
+
+    background: rgba(255, 255, 255, 0.22) !important;
+
+    background-color: rgba(255, 255, 255, 0.22) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+
+    filter: none !important;
+
+}
+
+
+
+/* Dialog & Window Titlebars — Sleek Apple Jet Black Surface */
+
+.k-dialog-titlebar,
+
+.k-window-titlebar {
+
+    background: #18181b !important;
+
+    background-color: #18181b !important;
+
+    color: #ffffff !important;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+
+}
+
+
+
+/* Kendo Grid Pager Active Selection Pill */
+
+.k-pager .k-pager-numbers .k-selected,
+
+.k-pager-numbers .k-selected,
+
+.k-pager .k-selected {
+
+    background: #18181b !important;
+
+    background-color: #18181b !important;
+
+    color: #ffffff !important;
+
+    border-color: #18181b !important;
+
+}
+
+
+
+
+
+/* ==========================================================================
+
+   18. VISIONOS BREADCRUMB LIQUID CAPSULE (ERADICATE #2e37a4 & #5f5ebf)
+
+   ========================================================================== */
+
+#breadcrumb,
+
+.k-breadcrumb,
+
+.breadcrumb,
+
+.breadcrumb-nav {
+
+    background: rgba(255, 255, 255, 0.75) !important;
+
+    backdrop-filter: var(--liquid-glass-blur, blur(28px) saturate(190%)) !important;
+
+    -webkit-backdrop-filter: var(--liquid-glass-blur, blur(28px) saturate(190%)) !important;
+
+    border: 1px solid var(--liquid-glass-border, rgba(226, 232, 240, 0.85)) !important;
+
+    border-radius: 9999px !important;
+
+    padding: 7px 18px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+
+    color: #09090b !important;
+
+    box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.85) !important;
+
+    width: auto !important;
+
+    margin-bottom: 18px !important;
+
+}
+
+
+
+.k-breadcrumb .k-breadcrumb-container {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    gap: 6px !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+}
+
+
+
+.k-breadcrumb .k-breadcrumb-item,
+
+.k-breadcrumb .k-breadcrumb-item-text,
+
+.k-breadcrumb .k-breadcrumb-link,
+
+.k-breadcrumb .k-breadcrumb-item a,
+
+.k-breadcrumb .k-breadcrumb-item:last-child a,
+
+.k-breadcrumb .k-breadcrumb-item:not(:last-child) a,
+
+.breadcrumb a,
+
+.breadcrumb-item a,
+
+.breadcrumb-item.active {
+
+    color: #09090b !important;
+
+    font-size: 13.5px !important;
+
+    font-weight: 600 !important;
+
+    text-decoration: none !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    gap: 6px !important;
+
+}
+
+
+
+.k-breadcrumb .k-breadcrumb-item a:hover,
+
+.k-breadcrumb .k-breadcrumb-link:hover {
+
+    color: #000000 !important;
+
+    text-decoration: none !important;
+
+}
+
+
+
+/* Breadcrumb Icons (Home / Chevrons) — Crisp Jet Black */
+
+.k-breadcrumb .k-icon,
+
+.k-breadcrumb .k-icon.k-i-home,
+
+.k-breadcrumb .k-svg-icon,
+
+.k-breadcrumb .k-svg-i-home,
+
+.k-breadcrumb .k-breadcrumb-icon,
+
+.k-breadcrumb svg,
+
+.k-breadcrumb path {
+
+    color: #09090b !important;
+
+    fill: #09090b !important;
+
+    font-size: 14px !important;
+
+}
+
+
+
+.k-breadcrumb .k-breadcrumb-separator,
+
+.k-breadcrumb-separator .k-icon,
+
+.k-breadcrumb-separator svg {
+
+    color: #a1a1aa !important;
+
+    fill: #a1a1aa !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   19. ERADICATE ALL SIDEBAR & MENU SCROLLBARS (FULL SMOOTH SCROLL RETAINED)
+
+   ========================================================================== */
+
+.sidebar,
+
+.sidebar.close,
+
+#panelbar-container,
+
+#panelBar,
+
+.k-panelbar,
+
+.k-panelbar:hover,
+
+.sidebar:hover,
+
+#panelbar-container:hover,
+
+#panelBar:hover,
+
+.sidebar * {
+
+    scrollbar-width: none !important; /* Firefox */
+
+    -ms-overflow-style: none !important; /* IE / Edge */
+
+}
+
+
+
+.sidebar::-webkit-scrollbar,
+
+.sidebar.close::-webkit-scrollbar,
+
+#panelbar-container::-webkit-scrollbar,
+
+#panelBar::-webkit-scrollbar,
+
+.k-panelbar::-webkit-scrollbar,
+
+.k-panelbar:hover::-webkit-scrollbar,
+
+.sidebar:hover::-webkit-scrollbar,
+
+#panelbar-container:hover::-webkit-scrollbar,
+
+#panelBar:hover::-webkit-scrollbar,
+
+.sidebar *::-webkit-scrollbar {
+
+    display: none !important; /* Chrome / Safari / Edge */
+
+    width: 0 !important;
+
+    height: 0 !important;
+
+    background: transparent !important;
+
+}
+
+
+
+#panelBar.k-panelbar {
+
+    padding-right: 0 !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   20. TYPOGRAPHY FONT CONTROLLER IN LIQUID USER POPOVER
+
+   ========================================================================== */
+
+.liquid-font-controller {
+
+    padding: 0 4px;
+
+}
+
+
+
+.font-options-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 6px;
+
+    margin-top: 10px;
+
+}
+
+
+
+.font-option-btn {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 7px 3px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(0, 0, 0, 0.08);
+
+    background: rgba(255, 255, 255, 0.6);
+
+    color: #27272a;
+
+    cursor: pointer;
+
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    outline: none;
+
+    user-select: none;
+
+}
+
+
+
+.font-option-btn:hover {
+
+    background: rgba(255, 255, 255, 0.95);
+
+    border-color: rgba(0, 0, 0, 0.2);
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+
+}
+
+
+
+.font-option-btn.active {
+
+    background: #18181b !important;
+
+    color: #ffffff !important;
+
+    border-color: #18181b !important;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+
+}
+
+
+
+.font-option-btn .font-preview {
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    line-height: 1.1;
+
+    margin-bottom: 2px;
+
+}
+
+
+
+.font-option-btn.active .font-preview {
+
+    color: #ffffff !important;
+
+}
+
+
+
+.font-option-btn .font-name {
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: -0.2px;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+    overflow: hidden;
+
+    max-width: 100%;
+
+}
+
+
+
+
+
+/* ==========================================================================
+
+   Apple VisionOS Liquid Glass Toaster & Notification System
+
+   ========================================================================== */
+
+
+
+/* The floating container that holds notifications */
+
+.k-notification-group {
+
+    z-index: 100000 !important;
+
+    pointer-events: none !important;
+
+    padding: 20px !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 12px !important;
+
+    right: 24px !important;
+
+    top: 80px !important;
+
+}
+
+
+
+/* Individual Toast Cards */
+
+.k-notification-group .k-notification,
+
+.k-notification,
+
+.error-message-item {
+
+    pointer-events: auto !important;
+
+    position: relative !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    min-width: 330px !important;
+
+    max-width: 480px !important;
+
+    padding: 14px 18px !important;
+
+    margin: 0 0 10px 0 !important;
+
+    background: var(--liquid-glass-surface-elevated, rgba(255, 255, 255, 0.88)) !important;
+
+    backdrop-filter: var(--liquid-glass-blur, blur(28px) saturate(190%)) !important;
+
+    -webkit-backdrop-filter: var(--liquid-glass-blur, blur(28px) saturate(190%)) !important;
+
+    border: 1px solid var(--liquid-glass-border, rgba(255, 255, 255, 0.75)) !important;
+
+    border-radius: 18px !important;
+
+    font-family: var(--liquid-app-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+
+    box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.16),
+
+                0 8px 18px -4px rgba(15, 23, 42, 0.08),
+
+                inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.95) !important;
+
+    color: #09090b !important;
+
+    overflow: hidden !important;
+
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+
+                opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+}
+
+
+
+.k-notification-group .k-notification:hover,
+
+.error-message-item:hover {
+
+    transform: translateY(-2px) scale(1.01) !important;
+
+    box-shadow: 0 26px 55px -10px rgba(15, 23, 42, 0.20),
+
+                0 10px 22px -4px rgba(15, 23, 42, 0.10),
+
+                inset 0 1px 1.5px 0 rgba(255, 255, 255, 1) !important;
+
+}
+
+
+
+/* Glass Surface Top Reflection Beam */
+
+.k-notification::before,
+
+.error-message-item::before {
+
+    content: "" !important;
+
+    position: absolute !important;
+
+    top: 0 !important;
+
+    left: 0 !important;
+
+    right: 0 !important;
+
+    height: 1px !important;
+
+    background: linear-gradient(90deg, 
+
+        rgba(255, 255, 255, 0) 0%, 
+
+        rgba(255, 255, 255, 0.9) 35%, 
+
+        rgba(255, 255, 255, 0.9) 65%, 
+
+        rgba(255, 255, 255, 0) 100%) !important;
+
+    pointer-events: none !important;
+
+    z-index: 1 !important;
+
+}
+
+
+
+/* Internal Wrap Layout */
+
+.k-notification .k-notification-wrap {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 13px !important;
+
+    width: 100% !important;
+
+    padding: 0 !important;
+
+    border: none !important;
+
+    background: transparent !important;
+
+    color: inherit !important;
+
+}
+
+
+
+.k-notification-content {
+
+    flex: 1 1 auto !important;
+
+    font-size: 13.5px !important;
+
+    font-weight: 500 !important;
+
+    line-height: 1.45 !important;
+
+    color: #0f172a !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+}
+
+
+
+/* Template Toast Structure (When custom template is used) */
+
+.liquid-toast {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 13px !important;
+
+    width: 100% !important;
+
+}
+
+
+
+.liquid-toast .toast-icon-badge,
+
+.error-message-item .toast-icon-badge {
+
+    width: 36px !important;
+
+    height: 36px !important;
+
+    min-width: 36px !important;
+
+    border-radius: 11px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    font-size: 17px !important;
+
+}
+
+
+
+.liquid-toast .toast-body,
+
+.error-message-item .toast-body {
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 2px !important;
+
+    flex: 1 1 auto !important;
+
+}
+
+
+
+.liquid-toast .toast-title,
+
+.error-message-item .toast-title {
+
+    font-size: 13.5px !important;
+
+    font-weight: 700 !important;
+
+    letter-spacing: -0.01em !important;
+
+    line-height: 1.2 !important;
+
+    text-transform: capitalize !important;
+
+}
+
+
+
+.liquid-toast .toast-message,
+
+.error-message-item .toast-message {
+
+    font-size: 13px !important;
+
+    font-weight: 450 !important;
+
+    color: #334155 !important;
+
+    line-height: 1.4 !important;
+
+    word-break: break-word !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   STATUS FLAVORS & GLOWS
+
+   ========================================================================== */
+
+
+
+/* 1. SUCCESS */
+
+.k-notification-success,
+
+.liquid-toast-success-card {
+
+    border-left: 4px solid #10b981 !important;
+
+}
+
+.k-notification-success::after {
+
+    content: "" !important;
+
+    position: absolute !important;
+
+    left: 0; top: 0; bottom: 0; width: 80px;
+
+    background: radial-gradient(circle at left, rgba(16, 185, 129, 0.16), transparent 70%) !important;
+
+    pointer-events: none !important;
+
+}
+
+.k-notification-success .k-icon,
+
+.k-notification-success .toast-icon-badge {
+
+    background: rgba(16, 185, 129, 0.12) !important;
+
+    color: #059669 !important;
+
+    border: 1px solid rgba(16, 185, 129, 0.25) !important;
+
+    border-radius: 11px !important;
+
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.20) !important;
+
+}
+
+.k-notification-success .toast-title {
+
+    color: #065f46 !important;
+
+}
+
+
+
+/* 2. ERROR */
+
+.k-notification-error,
+
+.error-message-item {
+
+    border-left: 4px solid #ef4444 !important;
+
+}
+
+.k-notification-error::after,
+
+.error-message-item::after {
+
+    content: "" !important;
+
+    position: absolute !important;
+
+    left: 0; top: 0; bottom: 0; width: 80px;
+
+    background: radial-gradient(circle at left, rgba(239, 68, 68, 0.16), transparent 70%) !important;
+
+    pointer-events: none !important;
+
+}
+
+.k-notification-error .k-icon,
+
+.k-notification-error .toast-icon-badge,
+
+.error-message-item .toast-icon-badge {
+
+    background: rgba(239, 68, 68, 0.12) !important;
+
+    color: #dc2626 !important;
+
+    border: 1px solid rgba(239, 68, 68, 0.25) !important;
+
+    border-radius: 11px !important;
+
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.20) !important;
+
+}
+
+.k-notification-error .toast-title,
+
+.error-message-item .toast-title {
+
+    color: #991b1b !important;
+
+}
+
+
+
+/* 3. WARNING */
+
+.k-notification-warning {
+
+    border-left: 4px solid #f59e0b !important;
+
+}
+
+.k-notification-warning::after {
+
+    content: "" !important;
+
+    position: absolute !important;
+
+    left: 0; top: 0; bottom: 0; width: 80px;
+
+    background: radial-gradient(circle at left, rgba(245, 158, 11, 0.16), transparent 70%) !important;
+
+    pointer-events: none !important;
+
+}
+
+.k-notification-warning .k-icon,
+
+.k-notification-warning .toast-icon-badge {
+
+    background: rgba(245, 158, 11, 0.12) !important;
+
+    color: #d97706 !important;
+
+    border: 1px solid rgba(245, 158, 11, 0.25) !important;
+
+    border-radius: 11px !important;
+
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.20) !important;
+
+}
+
+.k-notification-warning .toast-title {
+
+    color: #92400e !important;
+
+}
+
+
+
+/* 4. INFO */
+
+.k-notification-info {
+
+    border-left: 4px solid #6366f1 !important;
+
+}
+
+.k-notification-info::after {
+
+    content: "" !important;
+
+    position: absolute !important;
+
+    left: 0; top: 0; bottom: 0; width: 80px;
+
+    background: radial-gradient(circle at left, rgba(99, 102, 241, 0.16), transparent 70%) !important;
+
+    pointer-events: none !important;
+
+}
+
+.k-notification-info .k-icon,
+
+.k-notification-info .toast-icon-badge {
+
+    background: rgba(99, 102, 241, 0.12) !important;
+
+    color: #4f46e5 !important;
+
+    border: 1px solid rgba(99, 102, 241, 0.25) !important;
+
+    border-radius: 11px !important;
+
+    box-shadow: 0 0 14px rgba(99, 102, 241, 0.20) !important;
+
+}
+
+.k-notification-info .toast-title {
+
+    color: #3730a3 !important;
+
+}
+
+
+
+/* ==========================================================================
+
+   GLASS CLOSE BUTTON (Apple VisionOS Pill)
+
+   ========================================================================== */
+
+.k-notification .k-notification-actions,
+
+.k-notification .k-notification-button,
+
+.k-notification .k-i-close,
+
+.error-close-btn {
+
+    width: 26px !important;
+
+    height: 26px !important;
+
+    min-width: 26px !important;
+
+    min-height: 26px !important;
+
+    border-radius: 50% !important;
+
+    background: rgba(15, 23, 42, 0.05) !important;
+
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+
+    color: #64748b !important;
+
+    font-size: 13px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    cursor: pointer !important;
+
+    padding: 0 !important;
+
+    margin-left: auto !important;
+
+    line-height: 1 !important;
+
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+}
+
+
+
+.k-notification .k-notification-actions:hover,
+
+.k-notification .k-notification-button:hover,
+
+.k-notification .k-i-close:hover,
+
+.error-close-btn:hover {
+
+    background: rgba(15, 23, 42, 0.12) !important;
+
+    color: #09090b !important;
+
+    border-color: rgba(15, 23, 42, 0.15) !important;
+
+    transform: scale(1.12) !important;
+
+}
+
+
+
+/* Error Container Lines */
+
+.error-message-content {
+
+    flex: 1 1 auto !important;
+
+}
+
+.error-line {
+
+    font-size: 13px !important;
+
+    font-weight: 500 !important;
+
+    color: #991b1b !important;
+
+    line-height: 1.45 !important;
+
+    margin: 2px 0 !important;
+
+}
+
+
+
+
+
+/* ==========================================================================
+
+   Apple VisionOS Liquid Glass Modals, Windows & Confirmation Popups
+
+   ========================================================================== */
+
+
+
+/* 1. Modal Glass Backdrop Overlay */
+
+.k-overlay {
+
+    background: rgba(15, 23, 42, 0.40) !important;
+
+    backdrop-filter: blur(12px) !important;
+
+    -webkit-backdrop-filter: blur(12px) !important;
+
+    opacity: 1 !important;
+
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important, opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important, background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important, border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important, box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+}
+
+
+
+/* 2. Root Window / Modal Container */
+
+.k-window,
+
+.k-window:has(#deleteConfirmationPopup),
+
+.k-dialog {
+
+    background: var(--liquid-glass-surface-elevated, rgba(255, 255, 255, 0.92)) !important;
+
+    backdrop-filter: var(--liquid-glass-blur, blur(32px) saturate(200%)) !important;
+
+    -webkit-backdrop-filter: var(--liquid-glass-blur, blur(32px) saturate(200%)) !important;
+
+    border: 1px solid var(--liquid-glass-border, rgba(255, 255, 255, 0.80)) !important;
+
+    border-radius: 24px !important;
+
+    box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.25),
+
+                0 10px 24px -6px rgba(15, 23, 42, 0.12),
+
+                inset 0 1px 2px 0 rgba(255, 255, 255, 0.95) !important;
+
+    font-family: var(--liquid-app-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+
+    color: #09090b !important;
+
+    overflow: hidden !important;
+
+    padding: 0 !important;
+
+}
+
+
+
+/* Top Glass Reflection Beam on Modals */
+
+.k-window::before,
+
+.k-dialog::before {
+
+    content: "" !important;
+
+    position: absolute !important;
+
+    top: 0 !important;
+
+    left: 0 !important;
+
+    right: 0 !important;
+
+    height: 1px !important;
+
+    background: linear-gradient(90deg, 
+
+        rgba(255, 255, 255, 0) 0%, 
+
+        rgba(255, 255, 255, 0.95) 30%, 
+
+        rgba(255, 255, 255, 0.95) 70%, 
+
+        rgba(255, 255, 255, 0) 100%) !important;
+
+    pointer-events: none !important;
+
+    z-index: 10 !important;
+
+}
+
+
+
+/* 3. Window Titlebar / Header */
+
+.k-window-titlebar,
+
+.k-dialog-titlebar,
+
+.k-window:has(#deleteConfirmationPopup) .k-window-titlebar {
+
+    background: rgba(255, 255, 255, 0.65) !important;
+
+    border-bottom: 1px solid var(--liquid-glass-border, rgba(226, 232, 240, 0.8)) !important;
+
+    padding: 16px 22px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    color: #09090b !important;
+
+    border-top-left-radius: 24px !important;
+
+    border-top-right-radius: 24px !important;
+
+    border-bottom-left-radius: 0 !important;
+
+    border-bottom-right-radius: 0 !important;
+
+    backdrop-filter: blur(16px) !important;
+
+    -webkit-backdrop-filter: blur(16px) !important;
+
+}
+
+
+
+.k-window-title,
+
+.k-dialog-title,
+
+.k-window:has(#deleteConfirmationPopup) .k-window-title {
+
+    font-size: 15.5px !important;
+
+    font-weight: 700 !important;
+
+    letter-spacing: -0.02em !important;
+
+    color: #09090b !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 10px !important;
+
+}
+
+
+
+/* Close & Window Actions (Apple VisionOS Circular Glass Button) */
+
+.k-window-actions,
+
+.k-window-titlebar-actions,
+
+.k-dialog-titlebar-actions {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+
+}
+
+
+
+.k-window-actions .k-window-action,
+
+.k-window-titlebar-action,
+
+.k-window-titlebar-actions button,
+
+.k-dialog-titlebar-actions button,
+
+.k-window-actions .k-link {
+
+    width: 28px !important;
+
+    height: 28px !important;
+
+    min-width: 28px !important;
+
+    min-height: 28px !important;
+
+    border-radius: 50% !important;
+
+    background: rgba(15, 23, 42, 0.05) !important;
+
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+
+    color: #64748b !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    cursor: pointer !important;
+
+    padding: 0 !important;
+
+    text-decoration: none !important;
+
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+}
+
+
+
+.k-window-actions .k-window-action:hover,
+
+.k-window-titlebar-action:hover,
+
+.k-window-titlebar-actions button:hover,
+
+.k-dialog-titlebar-actions button:hover,
+
+.k-window-actions .k-link:hover {
+
+    background: rgba(15, 23, 42, 0.12) !important;
+
+    color: #09090b !important;
+
+    border-color: rgba(15, 23, 42, 0.15) !important;
+
+    transform: scale(1.1) !important;
+
+}
+
+
+
+.k-window-actions .k-icon,
+
+.k-window-titlebar-action .k-icon {
+
+    font-size: 12px !important;
+
+    color: inherit !important;
+
+}
+
+
+
+/* 4. Window Content Body */
+
+.k-window-content,
+
+.k-window:has(#deleteConfirmationPopup) .k-window-content,
+
+.k-dialog-content {
+
+    background: transparent !important;
+
+    padding: 24px !important;
+
+    color: #0f172a !important;
+
+    font-size: 14.5px !important;
+
+    line-height: 1.5 !important;
+
+}
+
+
+
+/* 5. Confirmation Dialog (#deleteConfirmationPopup) Specifics */
+
+.deletepopup,
+
+#deleteConfirmationPopup {
+
+    padding: 4px !important;
+
+    background: transparent !important;
+
+}
+
+
+
+#ConfirmMessage {
+
+    font-size: 15px !important;
+
+    font-weight: 550 !important;
+
+    color: #0f172a !important;
+
+    line-height: 1.5 !important;
+
+    margin: 0 0 20px 0 !important;
+
+    padding: 0 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 14px !important;
+
+}
+
+
+
+#ConfirmMessage::before {
+
+    content: "\f071" !important;
+
+    font-family: "Font Awesome 6 Free" !important;
+
+    font-weight: 900 !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    width: 40px !important;
+
+    height: 40px !important;
+
+    min-width: 40px !important;
+
+    border-radius: 12px !important;
+
+    background: rgba(239, 68, 68, 0.12) !important;
+
+    color: #dc2626 !important;
+
+    border: 1px solid rgba(239, 68, 68, 0.25) !important;
+
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.18) !important;
+
+    font-size: 17px !important;
+
+    flex-shrink: 0 !important;
+
+}
+
+
+
+#relatedRecordsWarning {
+
+    background: rgba(245, 158, 11, 0.08) !important;
+
+    border: 1px solid rgba(245, 158, 11, 0.25) !important;
+
+    border-radius: 14px !important;
+
+    padding: 14px 18px !important;
+
+    color: #78350f !important;
+
+    font-size: 13.5px !important;
+
+    line-height: 1.5 !important;
+
+    margin-bottom: 20px !important;
+
+    max-height: 240px !important;
+
+    overflow-y: auto !important;
+
+}
+
+
+
+/* Modal Buttons Footer */
+
+#deleteConfirmationPopup .mt-4,
+
+.deletepopup .mt-4,
+
+.k-dialog-buttongroup {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+    gap: 10px !important;
+
+    margin-top: 24px !important;
+
+    padding-top: 14px !important;
+
+    border-top: 1px solid var(--liquid-glass-border, rgba(226, 232, 240, 0.7)) !important;
+
+}
+
+
+
+/* Confirm / Yes Button (Red Pill Capsule) */
+
+#confirmDeleteBtn,
+
+#deleteConfirmationPopup #confirmDeleteBtn,
+
+.k-window:has(#deleteConfirmationPopup) .k-button-primary,
+
+.k-dialog-button-primary {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+
+    border-radius: 9999px !important;
+
+    padding: 9px 24px !important;
+
+    font-weight: 600 !important;
+
+    font-size: 13.5px !important;
+
+    cursor: pointer !important;
+
+    box-shadow: 0 6px 18px -2px rgba(239, 68, 68, 0.40),
+
+                inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+    height: auto !important;
+
+    min-width: 80px !important;
+
+}
+
+
+
+#confirmDeleteBtn:hover,
+
+#deleteConfirmationPopup #confirmDeleteBtn:hover {
+
+    background: linear-gradient(135deg, #f87171 0%, #ef4444 100%) !important;
+
+    transform: translateY(-1px) scale(1.02) !important;
+
+    box-shadow: 0 10px 24px -2px rgba(239, 68, 68, 0.50) !important;
+
+}
+
+
+
+/* Cancel / No Button (Frosted Glass Pill Capsule) */
+
+#cancelDeleteBtn,
+
+#deleteConfirmationPopup #cancelDeleteBtn,
+
+.k-window:has(#deleteConfirmationPopup) .k-button-secondary,
+
+.k-dialog-button-secondary {
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    background: rgba(255, 255, 255, 0.85) !important;
+
+    color: #0f172a !important;
+
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+
+    border-radius: 9999px !important;
+
+    padding: 9px 24px !important;
+
+    font-weight: 600 !important;
+
+    font-size: 13.5px !important;
+
+    cursor: pointer !important;
+
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04),
+
+                inset 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important, box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+    height: auto !important;
+
+    min-width: 80px !important;
+
+}
+
+
+
+#cancelDeleteBtn:hover,
+
+#deleteConfirmationPopup #cancelDeleteBtn:hover {
+
+    background: #ffffff !important;
+
+    color: #000000 !important;
+
+    border-color: rgba(203, 213, 225, 1) !important;
+
+    transform: translateY(-1px) scale(1.02) !important;
+
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+
+}
+
+
+
+/* 6. Form Windows (e.g. Change Password Modal) */
+
+#changePasswordWindow {
+
+    background: transparent !important;
+
+    padding: 6px !important;
+
+}
+
+
+
+#changePasswordWindow .k-textbox,
+
+#changePasswordWindow input {
+
+    border-radius: 12px !important;
+
+}
+
+
+
+
+
+/* ==========================================================================
+
+   FORM CONTROLS & CRUD FIELD FULL-WIDTH HARMONIZATION
+
+   ========================================================================== */
+
+#roleForm .col-md-10 > input:not([type="checkbox"]):not([type="radio"]),
+
+#roleForm .col-md-10 > .k-widget,
+
+#roleForm .col-md-10 > .k-dropdownlist,
+
+#roleForm .col-md-10 > .k-dropdown,
+
+#roleForm .col-md-10 > .k-textbox,
+
+#roleForm .col-md-10 > .k-textarea,
+
+#roleForm .col-md-10 > .k-multiselect,
+
+#roleForm .col-md-10 > .k-picker,
+
+#roleForm input:not([type="checkbox"]):not([type="radio"]),
+
+.col-md-10 > input:not([type="checkbox"]):not([type="radio"]),
+
+.col-md-10 > .k-widget,
+
+.col-md-10 > .k-dropdownlist,
+
+.col-md-10 > .k-dropdown,
+
+.col-md-10 > .k-textbox,
+
+.col-md-10 > .k-textarea,
+
+.col-md-10 > .k-multiselect,
+
+.col-md-10 > .k-picker {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    box-sizing: border-box !important;
+
+}
+
+
+
+#roleForm .k-dropdownlist,
+
+#roleForm .k-dropdown,
+
+#chartDropdownWrapper .k-dropdownlist,
+
+#chartDropdownWrapper .k-dropdown {
+
+    width: 100% !important;
+
+    display: inline-flex !important;
+
+}
+
+
+
+#categoryField,
+
+#valueField,
+
+#xField,
+
+#yField {
+
+    width: 100% !important;
+
+}
+
+
+
+
+
+/* ==========================================================================
+
+   ENHANCED RAIL DOCK & ACTIVE CAPSULE ALIGNMENT (VisionOS Centering & Clean Flow)
+
+   ========================================================================== */
+
+
+/* === Enhanced Liquid Glass Theme Overrides (Sidebar, Menus, Colors, Breadcrumb) === */
+#breadcrumb:empty {
+    display: none !important;
+}
+body, .card, .form-label, .k-grid, .k-textbox, .form-control {
+    font-size: var(--liquid-font-size, 14px);
+    color: var(--liquid-text-primary, #0f172a);
+}
+.text-muted, small.text-muted {
+    color: var(--liquid-text-secondary, #64748b) !important;
+}
+.card {
+    border-radius: var(--liquid-card-radius, 16px) !important;
+}
+#panelBar > .k-panelbar-item > .k-link,
+#sidebarPanelBar > .k-panelbar-item > .k-link {
+    color: var(--liquid-sidebar-text, #1e293b) !important;
+    border-radius: 12px !important;
+}
+#panelBar > .k-panelbar-item > .k-link:hover,
+#sidebarPanelBar > .k-panelbar-item > .k-link:hover,
+#panelBar .k-panelbar-group .k-link:hover,
+#sidebarPanelBar .k-panelbar-group .k-link:hover {
+    background: rgba(255, 255, 255, 0.68) !important;
+    border-color: rgba(255, 255, 255, 0.75) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+    color: var(--liquid-primary, #007aff) !important;
+}
+#panelBar .k-panelbar-group .k-link,
+#sidebarPanelBar .k-panelbar-group .k-link {
+    color: var(--liquid-sidebar-text, #475569) !important;
+    border-radius: 10px !important;
+}
+#panelBar .k-panelbar-group .active-menu-item > .k-link,
+#panelBar .k-panelbar-group .k-link.active-menu-item,
+#panelBar .k-panelbar-group .k-link.k-selected,
+#sidebarPanelBar .k-panelbar-group .k-state-active > .k-link {
+    background: color-mix(in srgb, var(--liquid-primary, #007aff) 14%, rgba(255,255,255,0.65)) !important;
+    color: var(--liquid-primary, #007aff) !important;
+    border: 1px solid color-mix(in srgb, var(--liquid-primary, #007aff) 30%, rgba(255,255,255,0.7)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 4px 14px color-mix(in srgb, var(--liquid-primary, #007aff) 15%, transparent) !important;
+}
+.liquid-aura-orb-1 { background: var(--liquid-aura-1, #e0f2fe) !important; }
+.liquid-aura-orb-2 { background: var(--liquid-aura-2, #dbeafe) !important; }
+.liquid-aura-orb-3 { background: var(--liquid-aura-3, #f0f9ff) !important; }
+
+/* === Sidebar Menu Wrapping & Guaranteed SVG Chevron Alignment === */
+.sidebar:not(.close) #panelBar,
+.sidebar:not(.close) #sidebarPanelBar,
+.sidebar:not(.close) .k-panelbar {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 0 60px 0 !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    box-sizing: border-box !important;
+}
+.sidebar:not(.close) #panelBar .k-panelbar-item,
+.sidebar:not(.close) #sidebarPanelBar .k-panelbar-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+.sidebar:not(.close) #panelBar .k-panelbar-group,
+.sidebar:not(.close) #sidebarPanelBar .k-panelbar-group {
+    width: auto !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+.sidebar:not(.close) #panelBar .k-link,
+.sidebar:not(.close) #panelBar > .k-panelbar-header > .k-link,
+.sidebar:not(.close) #sidebarPanelBar .k-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+}
+.sidebar:not(.close) #panelBar > .k-panelbar-item > .k-link,
+.sidebar:not(.close) #sidebarPanelBar > .k-panelbar-item > .k-link {
+    font-size: 12.75px !important;
+    line-height: 1.3 !important;
+    padding: 8px 10px !important;
+}
+.sidebar:not(.close) #panelBar .k-panelbar-group .k-link,
+.sidebar:not(.close) #sidebarPanelBar .k-panelbar-group .k-link {
+    font-size: 12.5px !important;
+    line-height: 1.3 !important;
+    padding: 6px 10px !important;
+}
+.sidebar:not(.close) #panelBar .k-link .k-panelbar-item-text,
+.sidebar:not(.close) #sidebarPanelBar .k-link .k-panelbar-item-text,
+.sidebar:not(.close) #panelBar .k-link > span:not(.menu-icon):not(.k-image):not(.k-panelbar-toggle):not(.custom-gradient-icon),
+.sidebar:not(.close) #sidebarPanelBar .k-link > span:not(.menu-icon):not(.k-image):not(.k-panelbar-toggle):not(.custom-gradient-icon) {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    text-align: left !important;
+}
+.sidebar:not(.close) #panelBar .menu-icon,
+.sidebar:not(.close) #panelBar .custom-gradient-icon,
+.sidebar:not(.close) #panelBar .k-image,
+.sidebar:not(.close) #sidebarPanelBar .menu-icon,
+.sidebar:not(.close) #sidebarPanelBar .custom-gradient-icon {
+    flex-shrink: 0 !important;
+    margin-right: 0 !important;
+}
+.sidebar:not(.close) #panelBar .k-panelbar-toggle,
+.sidebar:not(.close) #sidebarPanelBar .k-panelbar-toggle {
+    flex: 0 0 20px !important;
+    flex-shrink: 0 !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin-left: auto !important;
+    align-self: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--liquid-sidebar-text, #475569) !important;
+    opacity: 0.85 !important;
+    visibility: visible !important;
+}
+#panelBar .k-panelbar-toggle svg,
+#sidebarPanelBar .k-panelbar-toggle svg {
+    width: 12px !important;
+    height: 12px !important;
+    display: block !important;
+    transition: transform 0.2s ease !important;
+}
+#panelBar .k-panelbar-item.k-expanded > .k-link .k-panelbar-toggle,
+#panelBar .k-panelbar-item[aria-expanded="true"] > .k-link .k-panelbar-toggle,
+#panelBar .k-panelbar-toggle.expanded {
+    transform: rotate(90deg) !important;
+    color: var(--liquid-primary, #007aff) !important;
+    opacity: 1 !important;
+}
+
+/* ==========================================================================
+   APPLE-GRADE GPU MOTION & ZERO-LAG PERFORMANCE LAYER
+   ========================================================================== */
+:root {
+    --apple-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --apple-fast: 150ms;
+    --apple-smooth: 220ms;
+}
+
+/* Promote fixed glass layers to GPU compositor without per-frame repaint */
+.sidebar,
+.navbar,
+.liquid-user-popover,
+.modal-content {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Keep ambient aura orbs static so scrolling & typing never drop frames */
+.liquid-aura-orb,
+.liquid-aura-orb-1,
+.liquid-aura-orb-2,
+.liquid-aura-orb-3 {
+    animation: none !important;
+    will-change: auto !important;
+}
+
+/* Snappy macOS-style sidebar & menu transitions (no layout-thrashing 'all') */
+.sidebar {
+    transition: width 220ms var(--apple-ease), transform 220ms var(--apple-ease) !important;
+    will-change: width, transform;
+}
+#panelBar > .k-panelbar-item > .k-link,
+#sidebarPanelBar > .k-panelbar-item > .k-link,
+#panelBar .k-panelbar-group .k-link,
+#sidebarPanelBar .k-panelbar-group .k-link {
+    transition: background-color 140ms var(--apple-ease), color 140ms var(--apple-ease), transform 120ms var(--apple-ease) !important;
+}
+#panelBar > .k-panelbar-item > .k-link:active,
+#panelBar .k-panelbar-group .k-link:active {
+    transform: scale(0.985) !important;
+}
+
+/* Tactile iOS/macOS button & interactive element feedback */
+.btn,
+.k-button,
+.popover-action-item,
+.ui-font-btn,
+.ui-size-btn,
+.ui-radius-btn,
+.ui-aura-btn,
+.ui-preset-btn {
+    transition: transform 120ms var(--apple-ease), background-color 150ms var(--apple-ease), border-color 150ms var(--apple-ease), box-shadow 150ms var(--apple-ease), color 140ms var(--apple-ease) !important;
+}
+.btn:active:not(:disabled),
+.k-button:active:not(:disabled),
+.popover-action-item:active {
+    transform: scale(0.975) !important;
+}
+
+/* Crisp popover & modal entrance */
+.liquid-user-popover.open {
+    animation: applePopIn 180ms var(--apple-ease) both;
+}
+@keyframes applePopIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -6px, 0) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+/* Subtle content entrance on navigation (fast 180ms, no sluggish fade) */
+.dashboard-content > *:not(.modal):not(.k-window) {
+    animation: appleContentIn 180ms var(--apple-ease) both;
+}
+@keyframes appleContentIn {
+    from {
+        opacity: 0.92;
+        transform: translate3d(0, 4px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* Smooth focus rings & grid row hover without lag */
+.form-control,
+.form-select,
+.k-input,
+.k-textbox,
+.k-dropdownlist,
+.k-numerictextbox {
+    transition: border-color 150ms var(--apple-ease), box-shadow 150ms var(--apple-ease) !important;
+}
+.k-grid tbody tr,
+.table tbody tr {
+    transition: background-color 110ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,693 @@
+:root {
+  --uko-primary: var(--liquid-primary, #6950e8);
+  --uko-primary-hover: var(--liquid-primary-hover, #583fd6);
+  --uko-primary-soft: rgba(105, 80, 232, 0.10);
+  --uko-primary-ring: 0 0 0 3px rgba(105, 80, 232, 0.16);
+  --uko-bg: var(--liquid-bg-base, #f4f5f8);
+  --uko-surface: var(--liquid-glass-surface, rgba(255, 255, 255, 0.80));
+  --uko-surface-solid: #ffffff;
+  --uko-surface-alt: rgba(248, 250, 252, 0.72);
+  --uko-border: var(--liquid-glass-border, rgba(226, 232, 240, 0.78));
+  --uko-input-border: #dde2ea;
+  --uko-text: var(--liquid-text-primary, #111827);
+  --uko-text-secondary: var(--liquid-text-secondary, #6b7280);
+  --uko-sidebar-text: var(--liquid-sidebar-text, #374151);
+  --uko-text-muted: #9ca3af;
+  --uko-success: #10b981;
+  --uko-success-soft: rgba(16, 185, 129, 0.12);
+  --uko-danger: #ef4444;
+  --uko-danger-soft: rgba(239, 68, 68, 0.12);
+  --uko-warning: #f59e0b;
+  --uko-radius: var(--liquid-card-radius, 16px);
+  --uko-radius-sm: 10px;
+  --uko-shadow: 0 8px 28px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --uko-shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --uko-glass-blur: var(--liquid-glass-blur, blur(20px) saturate(190%));
+  --uko-font: var(--liquid-app-font, 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+  --uko-font-size: var(--liquid-font-size, 14px);
+  --uko-sidebar-w: 264px;
+  --uko-sidebar-collapsed-w: 74px;
+  --uko-header-h: 68px;
+}
+
+[data-color-mode="dark"] {
+  --uko-bg: #0f172a;
+  --uko-surface: var(--liquid-glass-surface, rgba(30, 41, 59, 0.78));
+  --uko-surface-solid: #1e293b;
+  --uko-surface-alt: rgba(40, 50, 68, 0.72);
+  --uko-border: var(--liquid-glass-border, rgba(255, 255, 255, 0.10));
+  --uko-input-border: #475569;
+  --uko-text: #f9fafb;
+  --uko-text-secondary: #cbd5e1;
+  --uko-sidebar-text: #e2e8f0;
+  --uko-text-muted: #94a3b8;
+  --uko-shadow: 0 10px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --uko-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--uko-bg);
+  color: var(--uko-text);
+  font-family: var(--uko-font);
+  font-size: var(--uko-font-size);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* iOS Liquid Ambient Aura Orbs */
+.liquid-ambient-aura {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--liquid-aura-opacity, 0.65);
+  transition: opacity 0.35s ease;
+}
+
+.liquid-aura-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(78px);
+}
+
+.liquid-aura-orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -140px;
+  left: -100px;
+  background: var(--liquid-aura-1, #e0f2fe);
+}
+
+.liquid-aura-orb-2 {
+  width: 560px;
+  height: 560px;
+  bottom: -180px;
+  right: -120px;
+  background: var(--liquid-aura-2, #dbeafe);
+}
+
+.liquid-aura-orb-3 {
+  width: 400px;
+  height: 400px;
+  top: 32%;
+  left: 42%;
+  background: var(--liquid-aura-3, #ede9fe);
+}
+
+/* App Shell */
+.uko-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--liquid-bg-mesh, var(--uko-bg));
+  position: relative;
+}
+
+/* Frosted Glass Sidebar */
+.uko-sidebar {
+  width: var(--uko-sidebar-w);
+  background: var(--liquid-sidebar-bg, var(--uko-surface));
+  backdrop-filter: var(--uko-glass-blur);
+  -webkit-backdrop-filter: var(--uko-glass-blur);
+  border-right: 1px solid var(--uko-border);
+  box-shadow: var(--uko-shadow);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.22s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.uko-sidebar.collapsed {
+  width: var(--uko-sidebar-collapsed-w);
+}
+
+.uko-sidebar-header {
+  height: var(--uko-header-h);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--uko-border);
+  flex-shrink: 0;
+}
+
+.uko-brand-logo {
+  height: 44px;
+  max-width: 170px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.uko-sidebar.collapsed .uko-brand-logo {
+  height: 36px;
+  max-width: 40px;
+}
+
+.uko-collapse-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--uko-border);
+  background: var(--uko-surface);
+  color: var(--uko-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.uko-collapse-btn:hover {
+  background: var(--uko-primary-soft);
+  color: var(--uko-primary);
+}
+
+.uko-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 14px 12px;
+}
+
+.uko-sidebar-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.uko-nav-section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--uko-text-muted);
+  padding: 10px 12px 6px;
+}
+
+.uko-nav-btn,
+.uko-nav-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 3px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--uko-sidebar-text);
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+  line-height: 1.35;
+}
+
+.uko-nav-btn:focus:not(:focus-visible),
+.uko-nav-link:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+.uko-nav-btn:focus-visible,
+.uko-nav-link:focus-visible {
+  box-shadow: var(--uko-primary-ring);
+}
+
+/* Frosted Glass Breadcrumb Pill */
+.uko-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--uko-surface);
+  backdrop-filter: var(--uko-glass-blur);
+  -webkit-backdrop-filter: var(--uko-glass-blur);
+  border: 1px solid var(--uko-border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  font-size: 0.82rem;
+  max-width: 100%;
+}
+
+.uko-breadcrumb a {
+  color: var(--uko-text-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.uko-breadcrumb a:hover {
+  color: var(--uko-primary);
+}
+
+.uko-breadcrumb-current {
+  color: var(--uko-text);
+  font-weight: 600;
+}
+
+.uko-nav-btn:hover,
+.uko-nav-link:hover {
+  background: var(--uko-surface-alt);
+  color: var(--uko-text);
+}
+
+.uko-nav-btn.active,
+.uko-nav-link.active {
+  background: var(--uko-primary-soft);
+  color: var(--uko-primary);
+  font-weight: 600;
+}
+
+.uko-nav-sublist {
+  list-style: none;
+  margin: 2px 0 6px 0;
+  padding: 0 0 0 14px;
+}
+
+.uko-nav-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.uko-nav-link.active .uko-nav-dot {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+/* Main Area */
+.uko-main-wrap {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+  margin-left: var(--uko-sidebar-w);
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.22s ease;
+}
+
+.uko-main-wrap.sidebar-collapsed {
+  margin-left: var(--uko-sidebar-collapsed-w);
+}
+
+.uko-main-wrap.top-menu-mode {
+  margin-left: 0;
+}
+
+/* Frosted Glass Top Header */
+.uko-topbar {
+  height: var(--uko-header-h);
+  background: var(--uko-surface);
+  backdrop-filter: var(--uko-glass-blur);
+  -webkit-backdrop-filter: var(--uko-glass-blur);
+  border-bottom: 1px solid var(--uko-border);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.uko-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--uko-border);
+  background: var(--uko-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--uko-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.uko-icon-btn:hover {
+  background: var(--uko-primary-soft);
+  color: var(--uko-primary);
+  border-color: transparent;
+}
+
+.uko-avatar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--uko-border);
+  background: var(--uko-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--uko-text);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.uko-avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--uko-primary), var(--uko-primary-hover));
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgba(105, 80, 232, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.uko-content {
+  padding: 24px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* iOS Liquid Frosted Uko Cards */
+.uko-card {
+  background: var(--liquid-card-bg, var(--uko-surface));
+  backdrop-filter: var(--uko-glass-blur);
+  -webkit-backdrop-filter: var(--uko-glass-blur);
+  border: 1px solid var(--uko-border);
+  border-radius: var(--uko-radius);
+  box-shadow: var(--uko-shadow);
+  color: var(--uko-text);
+  transition: background-color 0.22s ease, border-radius 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* Glossy Primary Buttons */
+.uko-btn-primary {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 60%), var(--uko-primary);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--uko-radius-sm);
+  padding: 9px 18px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(105, 80, 232, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition: filter 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+}
+
+.uko-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(105, 80, 232, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.uko-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.uko-btn-outline {
+  background: var(--uko-surface);
+  color: var(--uko-text-secondary);
+  border: 1px solid var(--uko-input-border);
+  border-radius: var(--uko-radius-sm);
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.uko-btn-outline:hover:not(:disabled) {
+  border-color: var(--uko-primary);
+  color: var(--uko-primary);
+}
+
+/* Inputs & Selects */
+.uko-input,
+.uko-select,
+.uko-textarea,
+.uko-content .form-control,
+.uko-content .form-select {
+  background-color: var(--uko-surface);
+  color: var(--uko-text);
+  border: 1px solid var(--uko-input-border);
+  border-radius: 10px !important;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  min-height: 40px;
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.uko-content .form-control-sm,
+.uko-content .form-select-sm {
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 8px !important;
+}
+
+.uko-content textarea.form-control {
+  min-height: 92px;
+  height: auto;
+}
+
+.uko-search-field-compact > div {
+  margin-bottom: 0 !important;
+}
+
+.uko-content .form-control:focus,
+.uko-content .form-select:focus {
+  border-color: var(--uko-primary);
+  box-shadow: var(--uko-primary-ring);
+  background-color: var(--uko-surface);
+  color: var(--uko-text);
+}
+
+.uko-field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--uko-text-secondary);
+  margin-bottom: 5px;
+  display: block;
+}
+
+/* Dropzone Uploader */
+.uko-dropzone {
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
+  background: var(--uko-surface-alt);
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.uko-dropzone:hover {
+  border-color: var(--uko-primary);
+  background: var(--uko-primary-soft);
+}
+
+/* Uko Data Table */
+.uko-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.uko-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.865rem;
+}
+
+.uko-table thead th {
+  background: var(--uko-surface-alt);
+  color: var(--uko-text-secondary);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  padding: 13px 16px;
+  border-top: 1px solid var(--uko-border);
+  border-bottom: 1px solid var(--uko-border);
+  white-space: nowrap;
+}
+
+.uko-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--uko-border);
+  color: var(--uko-text);
+  vertical-align: middle;
+}
+
+.uko-table tbody tr:hover {
+  background: var(--uko-surface-alt);
+}
+
+.uko-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.uko-pill-badge.success {
+  background: var(--uko-success-soft);
+  color: var(--uko-success);
+}
+
+.uko-pill-badge.danger {
+  background: var(--uko-danger-soft);
+  color: var(--uko-danger);
+}
+
+.uko-pill-badge.primary {
+  background: var(--uko-primary-soft);
+  color: var(--uko-primary);
+}
+
+.uko-pill-badge.muted {
+  background: var(--uko-surface-alt);
+  color: var(--uko-text-secondary);
+}
+
+/* Form Section Tabs */
+.uko-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--uko-border);
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.uko-tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 4px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--uko-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.uko-tab-btn.active {
+  color: var(--uko-primary);
+  border-bottom-color: var(--uko-primary);
+}
+
+/* Mobile Card Stack for Grids on narrow phones */
+.uko-mobile-cards {
+  display: none;
+}
+
+/* Backdrop */
+.uko-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1035;
+}
+
+/* Login Uko Frosted Glass Theme */
+.uko-login-shell {
+  min-height: 100vh;
+  background: var(--liquid-bg-mesh, var(--uko-bg));
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.uko-login-card {
+  width: 100%;
+  max-width: 1020px;
+  position: relative;
+  z-index: 1;
+  background: var(--liquid-card-bg, var(--uko-surface));
+  backdrop-filter: var(--uko-glass-blur);
+  -webkit-backdrop-filter: var(--uko-glass-blur);
+  border: 1px solid var(--uko-border);
+  border-radius: var(--uko-radius);
+  box-shadow: var(--uko-shadow-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 991.98px) {
+  .uko-sidebar {
+    transform: translateX(-100%);
+    width: 270px !important;
+  }
+  .uko-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .uko-main-wrap,
+  .uko-main-wrap.sidebar-collapsed {
+    margin-left: 0 !important;
+  }
+  .uko-topbar {
+    padding: 0 16px;
+  }
+  .uko-content {
+    padding: 16px;
+  }
+  .uko-login-card {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+  .uko-login-illustration-side {
+    display: none !important;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .uko-desktop-table-wrap {
+    display: none;
+  }
+  .uko-mobile-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .uko-avatar-name {
+    display: none;
+  }
+}

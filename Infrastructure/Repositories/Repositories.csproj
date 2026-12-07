@@ -1,0 +1,74 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="16.1.1" />
+		<PackageReference Include="Dapper" Version="2.1.66" />
+		<PackageReference Include="FluentAssertions" Version="8.5.0" />
+		<PackageReference Include="itext7" Version="9.5.0" />
+		<PackageReference Include="JWT" Version="11.0.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Hosting.Abstractions" Version="2.3.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.14" />
+		<PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.2" />
+		<PackageReference Include="Microsoft.Extensions.Identity.Core" Version="9.0.3" />
+		<PackageReference Include="System.Net.Http" Version="4.3.4" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Application\Application\Application.csproj" />
+		<ProjectReference Include="..\..\Application\DTOs\DTOs.csproj" />
+		<ProjectReference Include="..\..\Domain\Entities\Entities.csproj" />
+		<ProjectReference Include="..\..\Domain\Interfaces\Interfaces.csproj" />
+		<ProjectReference Include="..\DapperDB\DapperDB.csproj" />
+		<ProjectReference Include="..\Services\Services.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="Telerik.Documents.Core">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Core.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Documents.Spreadsheet">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Spreadsheet.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Documents.Spreadsheet.FormatProviders.OpenXml">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Spreadsheet.FormatProviders.OpenXml.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Documents.Spreadsheet.FormatProviders.Xls">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.Spreadsheet.FormatProviders.Xls.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Documents.SpreadsheetStreaming">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Documents.SpreadsheetStreaming.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Licensing.Runtime">
+			<HintPath>..\..\Domain\Entities\Models\DLL\Telerik.Licensing.Runtime.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting">
+		  <HintPath>..\..\Presentation\ClientAdmin.Api\wwwroot\Packages\Telerik.Reporting.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting.Cache.Database">
+		  <HintPath>..\..\Presentation\ClientAdmin.Api\wwwroot\Packages\Telerik.Reporting.Cache.Database.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting.Data.Schema">
+		  <HintPath>..\..\Presentation\ClientAdmin.Api\wwwroot\Packages\Telerik.Reporting.Data.Schema.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting.OpenXmlRendering">
+		  <HintPath>..\..\Presentation\ClientAdmin.Api\wwwroot\Packages\Telerik.Reporting.OpenXmlRendering.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting.Services.AspNetCore">
+		  <HintPath>..\..\Presentation\ClientAdmin.Api\wwwroot\Packages\Telerik.Reporting.Services.AspNetCore.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.Reporting.XpsRendering">
+		  <HintPath>..\..\Presentation\ClientAdmin.Api\wwwroot\Packages\Telerik.Reporting.XpsRendering.dll</HintPath>
+		</Reference>
+		<Reference Include="Telerik.WebReportDesigner.Services">
+		  <HintPath>..\..\Presentation\ClientAdmin.Api\wwwroot\Packages\Telerik.WebReportDesigner.Services.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+</Project>
